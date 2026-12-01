@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 {{-- Web Development, SEO, Email Marketing, Data Center and Investor Relations.
-     Content: config/service_pages.php, by $service (set on the route). --}}
+Content: config/service_pages.php, by $service (set on the route). --}}
 @php
     $page = config('service_pages.' . $service);
     $design = config('page_design.' . $service);
@@ -46,14 +46,16 @@
                         </div>
 
                         <div class="cmds-hero-actions">
-                            <a href="{{ $ctaUrl }}" class="cmds-btn cmds-btn-primary">{{ $page['cta'][0] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="{{ $ctaUrl }}" class="cmds-btn cmds-btn-primary">{{ $page['cta'][0] }} <i
+                                    class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             <a href="#cmpp-why" class="cmds-btn cmds-btn-outline">{{ $page['cta'][1] }}</a>
                         </div>
                     </div>
 
                     <div class="cmds-hero-visual">
                         <img src="{{ asset('assets/images/' . $design['image'][0]) }}" {!! \App\Support\ImageSize::attr(public_path('assets/images/' . $design['image'][0])) !!}
-                             class="cmds-hero-img cmpp-hero-img" alt="{{ $design['image'][1] }}" fetchpriority="high" decoding="async">
+                            class="cmds-hero-img cmpp-hero-img" alt="{{ $design['image'][1] }}" fetchpriority="high"
+                            decoding="async">
                     </div>
                 </div>
 
@@ -70,7 +72,8 @@
         <section class="cmds-section cmds-bento-section" id="cmpp-why" aria-labelledby="cmpp-why-title">
             <div class="cmds-container">
                 <header class="cmds-heading cmds-heading-center">
-                    <span class="cmds-bento-eyebrow"><i class="fa-solid fa-cloud" aria-hidden="true"></i> {{ $bentoEyebrow }}</span>
+                    <span class="cmds-bento-eyebrow"><i class="fa-solid fa-cloud" aria-hidden="true"></i>
+                        {{ $bentoEyebrow }}</span>
                     <h2 id="cmpp-why-title">{{ $bentoTitle }}</h2>
                     <p>{{ $bentoText }}</p>
                 </header>
@@ -79,7 +82,8 @@
         </section>
 
         @foreach ($page['sections'] as $section)
-            <section @class(['cmds-section', 'cmds-compare-section' => $section['type'] === 'locations' || $section['type'] === 'tech']) id="cmsv-{{ $section['type'] }}" aria-labelledby="cmsv-heading-{{ $loop->iteration }}">
+            <section @class(['cmds-section', 'cmds-compare-section' => $section['type'] === 'locations' || $section['type'] === 'tech']) id="cmsv-{{ $section['type'] }}"
+                aria-labelledby="cmsv-heading-{{ $loop->iteration }}">
                 <div class="cmds-container">
                     <header class="cmds-heading cmds-heading-center">
                         <span class="cmds-eyebrow">{{ $section['eyebrow'] }}</span>
@@ -93,14 +97,15 @@
                         @include('components.step-cards', ['steps' => $section['items']])
                     @elseif ($section['type'] === 'tech')
                         {{-- Two rows drifting in opposite directions. Each row is printed twice so the loop has no
-                             gap; the second copy is hidden from screen readers. --}}
+                        gap; the second copy is hidden from screen readers. --}}
                         <div class="cmpp-tech" data-tech>
                             @foreach (array_chunk($section['items'], (int) ceil(count($section['items']) / 2)) as $row)
                                 <div class="cmpp-tech-row">
                                     @foreach ([false, true] as $copy)
                                         <ul @if ($copy) aria-hidden="true" @endif>
                                             @foreach ($row as [$logo, $title])
-                                                <li><span><img src="{{ asset('assets/images/tech/' . $logo . '.svg') }}" alt="" width="40" height="40" decoding="async"></span> {{ $title }}</li>
+                                                <li><span><img src="{{ asset('assets/images/tech/' . $logo . '.svg') }}" alt="" width="40"
+                                                            height="40" decoding="async"></span> {{ $title }}</li>
                                             @endforeach
                                         </ul>
                                     @endforeach
@@ -143,7 +148,8 @@
                     </div>
                     <div class="cmds-callout-links">
                         @foreach ($calloutLinks as [$label, $name])
-                            <a href="{{ route($name) }}" class="cmds-btn {{ $loop->first ? 'cmds-btn-primary' : 'cmds-btn-outline' }}">{{ $label }}</a>
+                            <a href="{{ route($name) }}"
+                                class="cmds-btn {{ $loop->first ? 'cmds-btn-primary' : 'cmds-btn-outline' }}">{{ $label }}</a>
                         @endforeach
                     </div>
                 </div>
@@ -158,7 +164,8 @@
                         <h2>{{ $finalTitle }}</h2>
                         <p>{{ $finalText }}</p>
                     </div>
-                    <a href="{{ $ctaUrl }}" class="cmds-btn cmds-btn-white">{{ $page['cta'][0] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="{{ $ctaUrl }}" class="cmds-btn cmds-btn-white">{{ $page['cta'][0] }} <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>

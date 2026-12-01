@@ -45,7 +45,7 @@
                     <div class="cmds-hero-visual" @if (! file_exists(public_path('assets/images/about-hero.webp'))) aria-hidden="true" @endif>
                         @if (file_exists(public_path('assets/images/about-hero.webp')))
                             <img src="{{ asset('assets/images/about-hero.webp') }}" {!! \App\Support\ImageSize::attr(public_path('assets/images/about-hero.webp')) !!}
-                                 class="cmds-hero-img" alt="CloudMate services: web hosting, VPS, dedicated servers, public cloud, CDN, domains and SSL" fetchpriority="high" decoding="async">
+                                 class="cmds-hero-img" alt="CloudMate: a support agent, server racks and an online store. Since 2020, Jaipur, India" fetchpriority="high" decoding="async">
                         @else
                         <div class="cmco-profile">
                             <div class="cmco-profile-head">

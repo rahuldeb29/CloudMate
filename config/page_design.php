@@ -93,7 +93,7 @@ return [
     ],
 
     'web-development' => [
-        'image' => ['hero-web-development.webp', 'Website code beside the finished website on desktop and phone'],
+        'image' => ['hero-web-development.webp', 'Fashion store website on a desktop browser, with a product page on a phone'],
         'trust' => [['fa-solid fa-pen-ruler', 'Designed for your brand'], ['fa-solid fa-mobile-screen', 'Works on every screen'], ['fa-solid fa-vial-circle-check', 'Tested before launch'], ['fa-solid fa-screwdriver-wrench', 'Support after launch']],
         'bento' => [['What we build', 'The website you need, not a template.', 'Bring us an idea, a sketch or a website that needs replacing.'], [
             $card('WEBSITES', 'Custom websites', 'Designed around your brand and what your visitors need to do, and easy for you to edit afterwards.', ['Designed for your business', 'Responsive on every screen', 'Edit it yourself with a CMS'], ['Discuss Your Project', 'contact'], ['panel', 'fa-solid fa-pen-ruler', 'Your website', ['fa-solid fa-lock', 'yourbusiness.in'], ['Design approved', 'Responsive layout', 'CMS installed'], 'Ready to launch']),
@@ -104,7 +104,7 @@ return [
     ],
 
     'seo' => [
-        'image' => ['hero-seo.webp', 'Search results with your business first, a rising visits chart and target keywords'],
+        'image' => ['hero-seo.webp', 'Search performance report with rising clicks and top queries, and the store found on a phone (sample data)'],
         'trust' => [['fa-solid fa-comments', 'Free consultation'], ['fa-solid fa-clipboard-check', 'Starts with an audit'], ['fa-solid fa-handshake', 'Ethical methods only'], ['fa-solid fa-chart-line', 'Reports you can read']],
         'bento' => [['What we do', 'Be found by the people looking for you.', 'Research, pages, links and local search, planned for your business.'], [
             $card('RESEARCH', 'Start with what people search', 'We find the words your customers use, and plan which page should answer each one.', ['Keyword research', 'Competitor check', 'A plan for every page'], ['Book a Consultation', 'contact'], ['panel', 'fa-solid fa-magnifying-glass', 'Keyword plan', ['fa-solid fa-magnifying-glass', 'handmade kurta jaipur'], ['Home page', 'Kurta collection', 'Size guide'], 'Planned']),
@@ -137,7 +137,7 @@ return [
     ],
 
     'investor' => [
-        'image' => ['hero-investor.webp', 'CloudMate company overview: parent company, founding year, head office and investor contact'],
+        'image' => ['hero-investor.webp', 'Printed CloudMate company profile with parent company, founding year, locations and investor contact'],
         'trust' => [['fa-solid fa-calendar', 'Since 2020'], ['fa-solid fa-building', 'LHY Technologies'], ['fa-solid fa-location-dot', 'Jaipur, India'], ['fa-solid fa-envelope', 'ir@cloudmate.in']],
         'bento' => [['About the company', 'What we do, and how we do it.', 'CloudMate is a cloud and web hosting provider and part of LHY Technologies.'], [
             $card('COMPANY', 'Making online services simpler', 'We provide hosting, servers, cloud, domains and SSL to individuals and businesses of every size.', ['Web, WordPress and reseller hosting', 'VPS, cloud and dedicated servers', 'Domains and SSL certificates'], ['About CloudMate', 'about'], ['panel', 'fa-solid fa-building', 'CloudMate', ['fa-solid fa-sitemap', 'LHY Technologies'], ['Hosting', 'Servers and cloud', 'Domains and SSL'], 'Since 2020']),

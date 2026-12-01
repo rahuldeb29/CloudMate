@@ -5,6 +5,7 @@ transparent WebP straight into public/assets/images/. Needs Chrome and ffmpeg (n
 
 usage: python -X utf8 gen_pages.py [name ...]      (no names = all)
 """
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 W, H = 1000, 740
 
 CSS = """
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
 .stage{width:1000px;height:740px}
 .glow{position:absolute;inset:60px 60px 40px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,120,212,.2),transparent)}
 .abs{position:absolute}.main{position:absolute;overflow:hidden}
@@ -63,43 +65,92 @@ def rack(x, y, w, rows, z=1):
 
 
 def web_development():
-    tags = "".join(f'<div style="padding:14px;border-radius:12px;background:#f4f8fd"><div style="height:74px;border-radius:9px;background:{c};margin-bottom:11px"></div><div class="ln" style="width:80%"></div></div>' for c in ("#cfe6fb", "#d3f2e2", "#e6dbfa"))
+    # The store from the WordPress page (2178x1554), plus a phone showing one of its products.
+    shot = (PUBLIC / "woo commerce wp.png").as_uri()
+    k = 930 / 2160  # browser width / visible width of the screenshot
+    z = 174 / 735  # phone screen width / cropped width of the photo
+    sizes = "".join(f'<span style="display:grid;place-items:center;height:25px;border-radius:7px;font-size:11px;font-weight:600;{"background:#1c382d;color:#fff" if n == "M" else "border:1px solid #d8d0bd"}">{n}</span>' for n in ("S", "M", "L", "XL"))
     return f"""
-<div class="card main dark" style="left:20px;top:40px;width:560px;height:520px">{bar("home.blade.php", True)}
-<div class="code"><i class="c">&lt;!-- Your new website --&gt;</i>
-&lt;<i class="k">header</i> <i class="t">class</i>=<i class="s">"hero"</i>&gt;
-  &lt;<i class="k">h1</i>&gt;Handmade in Jaipur&lt;/<i class="k">h1</i>&gt;
-  &lt;<i class="k">a</i> <i class="t">href</i>=<i class="s">"/shop"</i>&gt;
-    Shop the collection
-  &lt;/<i class="k">a</i>&gt;
-&lt;/<i class="k">header</i>&gt;
-
-<i class="k">@foreach</i> (<i class="t">$products</i> as <i class="t">$item</i>)
-  &lt;<i class="k">x-card</i> :item=<i class="s">"$item"</i> /&gt;
-<i class="k">@endforeach</i></div></div>
-<div class="card main" style="left:330px;top:150px;width:630px;height:500px">{bar()}
- <div style="padding:20px 26px"><div class="r" style="justify-content:space-between;margin-bottom:18px"><b style="font-size:18px">Your Business</b><span class="r" style="gap:20px;font-size:14px;font-weight:500;color:var(--muted)"><span>Shop</span><span>Story</span><span>Contact</span><i class="fa-solid fa-bag-shopping" style="color:var(--blue)"></i></span></div>
- <div style="height:204px;border-radius:16px;padding:34px;color:#fff;background:linear-gradient(120deg,#0a4fa0,#0878d4 55%,#3aaef8)"><div style="font-size:33px;font-weight:700;letter-spacing:-.03em;line-height:1.15">Handmade<br>in Jaipur</div><span class="pillbig" style="background:#fff;color:var(--blue);margin-top:18px">Shop the collection</span></div>
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px">{tags}</div></div></div>
-<div class="card abs" style="left:170px;top:440px;width:176px;height:280px;border:8px solid #10203d;border-radius:30px;padding:14px;z-index:4"><div style="height:104px;border-radius:13px;background:linear-gradient(120deg,#0a4fa0,#3aaef8);padding:17px;color:#fff;font-size:17px;font-weight:700;line-height:1.2">Handmade<br>in Jaipur</div><div style="height:66px;border-radius:12px;background:#d3f2e2;margin:11px 0"></div><div class="ln"></div><div class="ln" style="width:60%;margin-top:9px"></div></div>
-{chip("fa-mobile-screen", "Works everywhere", "Phone, tablet, desktop", "green", "right:10px;top:62px")}
-{chip("fa-rocket", "Ready to launch", "Tested on every device", "purple", "right:20px;top:612px")}"""
+<div class="abs" style="left:56px;top:14px;width:930px;height:664px;border-radius:15px;background:url('{shot}') {-9 * k}px {-4 * k}px/{2178 * k}px auto;box-shadow:0 18px 34px -16px rgba(16,32,61,.38)"></div>
+<div class="abs" style="left:16px;top:356px;width:190px;height:366px;padding:8px;border-radius:32px;background:#15181d;box-shadow:0 8px 18px -8px rgba(16,32,61,.5)">
+<div style="position:relative;height:100%;overflow:hidden;border-radius:24px;background:#f3ecde;color:#1c382d">
+ <div class="r" style="justify-content:space-between;height:27px;padding:0 17px;font-size:10px;font-weight:600"><span>9:41</span><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span></div>
+ <div class="r" style="justify-content:space-between;height:28px;padding:0 14px;font-size:13px"><i class="fa-solid fa-chevron-left"></i><b style="font-size:12px;font-weight:600">New Arrivals</b><i class="fa-solid fa-bag-shopping"></i></div>
+ <div style="height:150px;background:url('{shot}') {-816 * z}px {-622 * z}px/{2178 * z}px auto"></div>
+ <div style="padding:12px 13px"><div style="white-space:nowrap;font:400 19px/1 'Bebas Neue',sans-serif;letter-spacing:.02em">Afro Fusion Sweatshirt</div>
+ <div style="margin:4px 0 9px;font-size:13px;font-weight:600">₹2,499</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">{sizes}</div>
+ <div style="margin-top:10px;padding:8px;border-radius:10px;background:#1c382d;color:#fff;font-size:12px;font-weight:600;text-align:center">Add to cart</div></div>
+</div></div>"""
 
 
 def seo():
-    def hit(title, url, first=False):
-        s = "border:2px solid #0878d4;background:#f1f8ff" if first else "border:2px solid transparent"
-        return f'<div style="padding:16px 20px;border-radius:14px;{s}"><div style="font-size:13.5px;color:var(--green);font-weight:500">{url}</div><div style="font-size:20px;font-weight:600;color:#0a5fb0;letter-spacing:-.01em">{title}</div><div class="ln" style="width:94%;margin-top:9px"></div><div class="ln" style="width:62%;margin-top:8px"></div></div>'
-    keys = "".join(f'<div class="line" style="font-size:15px">{ico("fa-magnifying-glass", c)}<div class="grow">{t}</div><i class="fa-solid fa-arrow-trend-up" style="color:var(--green)"></i></div>' for t, c in (("block print sarees", ""), ("jaipuri quilts online", "green"), ("handmade kurta", "purple")))
+    # A search performance report for the store on the Web Development page. The figures are made up (marked Sample data).
+    rnd = random.Random(7)
+    shot = (PUBLIC / "woo commerce wp.png").as_uri()
+    days, w, h = 90, 660, 190
+
+    def series(lo, hi, noise):
+        pts = []
+        for d in range(days):
+            t = d / (days - 1)
+            week = -.08 if d % 7 in (5, 6) else .02
+            v = lo + (hi - lo) * t ** 1.5 + (week + rnd.uniform(-noise, noise)) * (.35 + t)
+            pts.append((round(d * w / (days - 1), 1), round(h - max(.03, min(.97, v)) * h, 1)))
+        return pts
+
+    def path(pts):
+        return "M" + " L".join(f"{x} {y}" for x, y in pts)
+
+    clicks, views = series(.07, .86, .035), series(.2, .7, .03)
+    tiles = "".join(f'<div style="padding:15px 18px 13px;background:{bg};color:{ink};{edge}"><div class="r" style="gap:8px;font-size:13px;font-weight:500"><i class="{"fa-solid fa-square-check" if on else "fa-regular fa-square"}"></i>{n}</div><div style="margin-top:3px;font-size:31px;font-weight:600;letter-spacing:-.03em;line-height:1.2">{v}</div></div>' for n, v, bg, ink, on, edge in (
+        ("Total clicks", "24.8K", "#2f6fed", "#fff", 1, ""), ("Impressions", "612K", "#5b35b1", "#fff", 1, ""),
+        ("Average CTR", "4.1%", "#fff", "#42526b", 0, "border-right:1px solid #e3e8ef"), ("Avg. position", "6.2", "#fff", "#42526b", 0, "")))
+    grid = "".join(f'<path d="M0 {y}H{w}" stroke="#e8ecf2"/>' for y in (1, 64, 127, 189))
+    months = "".join(f"<span style=\"opacity:{0 if m in ("15 Nov", "30 Nov") else 1}\">{m}</span>" for m in ("1 Sep", "15 Sep", "1 Oct", "15 Oct", "1 Nov", "15 Nov", "30 Nov"))
+    rows = "".join(f'<tr><td>{q}</td><td style="color:#2f6fed">{c}</td><td style="color:#5b35b1">{i}</td><td>{p}</td></tr>' for q, c, i, p in (
+        ("afro fusion sweatshirt", "3,942", "41,208", "1.3"), ("oversized sweatshirt women", "2,871", "58,640", "2.1"),
+        ("pleated midi skirt", "2,106", "47,915", "2.8")))
+    nav = "".join(f'<div class="r" style="gap:13px;padding:10px 18px;border-radius:0 22px 22px 0;font-size:13.5px;font-weight:{600 if on else 500};{"background:#dfeafd;color:#1554c0" if on else "color:#4a5a73"}"><i class="fa-solid {i}" style="width:17px;text-align:center"></i>{n}</div>' for i, n, on in (
+        ("fa-house", "Overview", 0), ("fa-chart-line", "Performance", 1), ("fa-magnifying-glass", "URL check", 0), ("fa-file-lines", "Pages", 0), ("fa-sitemap", "Sitemaps", 0), ("fa-gauge-high", "Core Web Vitals", 0), ("fa-link", "Links", 0)))
+    star = '<i class="fa-solid fa-star"></i> '
     return f"""
-<div class="card main" style="left:40px;top:50px;width:650px;height:590px">{bar("Search")}
- <div style="padding:22px 26px"><div class="url" style="font-size:18px;padding:15px 20px;border-radius:40px;margin-bottom:18px"><i class="fa-solid fa-magnifying-glass" style="color:var(--blue)"></i> handmade kurta jaipur <i class="fa-solid fa-microphone" style="margin-left:auto;color:var(--muted)"></i></div>
- {hit("Your Business: Handmade Kurtas", "yourbusiness.in", True)}{hit("Kurta collection", "another-store.example")}{hit("Ethnic wear guide", "style-blog.example")}</div></div>
-<div class="card abs" style="left:545px;top:150px;width:415px;padding:24px;z-index:3"><div class="r" style="justify-content:space-between;margin-bottom:8px"><h4>Search visits</h4><span class="tag green">Last 6 months</span></div>
- <svg viewBox="0 0 370 160" width="100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0878d4" stop-opacity=".28"/><stop offset="1" stop-color="#0878d4" stop-opacity="0"/></linearGradient></defs><g stroke="#edf2f8"><path d="M0 40H370M0 85H370M0 130H370"/></g><path d="M0 138C50 132 70 120 110 116S170 112 205 88 260 74 290 50 340 30 370 20V160H0Z" fill="url(#g)"/><path d="M0 138C50 132 70 120 110 116S170 112 205 88 260 74 290 50 340 30 370 20" fill="none" stroke="#0878d4" stroke-width="4"/><circle cx="368" cy="20" r="7" fill="#0878d4" stroke="#fff" stroke-width="3"/></svg></div>
-<div class="card abs" style="left:590px;top:425px;width:370px;padding:20px 24px;z-index:4"><h4 style="margin-bottom:6px">Keywords you target</h4>{keys}</div>
-{chip("fa-location-dot", "Found nearby", "Local SEO for your area", "orange", "left:0;top:612px")}
-{chip("fa-file-lines", "Clear reports", "In plain language", "green", "right:20px;top:24px")}"""
+<div class="abs" style="left:6px;top:12px;width:978px;height:668px;overflow:hidden;border-radius:16px;border:1px solid #d9e1ec;background:#f6f8fc;box-shadow:0 18px 34px -16px rgba(16,32,61,.38)">
+ <div class="r" style="height:58px;padding:0 22px;background:#fff;border-bottom:1px solid #e3e8ef"><b style="font-size:18px;font-weight:600">Search performance</b>
+  <span class="r" style="gap:10px;width:390px;margin-left:16px;padding:8px 16px;border-radius:9px;background:#eff3f9;color:#60708a;font-size:13px"><i class="fa-solid fa-magnifying-glass"></i> Inspect any page on yourstore.in</span><span style="margin-left:auto;font-size:12.5px;color:#60708a">Sample data</span></div>
+ <div class="abs" style="left:0;top:76px;width:190px;display:grid;gap:3px">{nav}</div>
+ <div class="abs" style="left:208px;top:76px;right:20px">
+  <div class="r" style="gap:9px;margin-bottom:13px;font-size:12.5px;font-weight:500"><span style="padding:6px 14px;border-radius:20px;background:#dfeafd;color:#1554c0">Search type: Web</span><span style="padding:6px 14px;border-radius:20px;background:#dfeafd;color:#1554c0">Last 3 months</span><span style="padding:6px 14px;border-radius:20px;border:1px solid #cfd8e5;color:#4a5a73"><i class="fa-solid fa-plus"></i> Add filter</span></div>
+  <div style="overflow:hidden;border:1px solid #e3e8ef;border-radius:13px;background:#fff"><div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #e3e8ef">{tiles}</div>
+   <div style="padding:20px 32px 12px"><svg viewBox="0 0 {w} {h}" width="100%" style="display:block;overflow:visible"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f6fed" stop-opacity=".2"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></linearGradient></defs>{grid}<path d="{path(clicks)} V{h} H0Z" fill="url(#g)"/><path d="{path(views)}" fill="none" stroke="#5b35b1" stroke-width="2.4" stroke-linejoin="round"/><path d="{path(clicks)}" fill="none" stroke="#2f6fed" stroke-width="3.2" stroke-linejoin="round"/></svg>
+   <div class="r" style="justify-content:space-between;margin-top:9px;font-size:11px;color:#60708a">{months}</div></div></div>
+  <div style="margin-top:12px;padding:8px 20px 4px;border:1px solid #e3e8ef;border-radius:13px;background:#fff"><table style="width:520px"><tr><th>Top queries</th><th>Clicks</th><th>Impressions</th><th>Position</th></tr>{rows}</table></div>
+ </div></div>
+<div class="abs" style="right:8px;top:388px;width:196px;height:342px;padding:8px;border-radius:32px;background:#15181d;box-shadow:0 8px 18px -8px rgba(16,32,61,.5)"><div style="height:100%;overflow:hidden;border-radius:24px;background:#fff">
+ <div class="r" style="justify-content:space-between;height:27px;padding:0 17px;font-size:10px;font-weight:600"><span>9:41</span><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span></div>
+ <div class="r" style="gap:8px;margin:3px 11px 10px;padding:8px 12px;border:1px solid #dfe4ec;border-radius:20px;font-size:10.5px;white-space:nowrap"><i class="fa-solid fa-magnifying-glass" style="color:#2f6fed"></i>afro fusion sweatshirt</div>
+ <div style="margin:0 11px;overflow:hidden;border-radius:13px;border:1px solid #dfe4ec"><div style="height:130px;background:url('{shot}') {-816 * .213}px {-622 * .213}px/{2178 * .213}px auto"></div>
+ <div style="padding:9px 11px 11px"><div style="font-size:10px;color:#1b7a48;font-weight:500">yourstore.in</div><div style="font-size:13.5px;line-height:1.25;font-weight:600;color:#1a49b8">Afro Fusion Sweatshirt</div><div style="margin-top:4px;font-size:10px;color:#e08a00">{star * 5}</div><div style="margin-top:3px;font-size:11px;font-weight:600">₹2,499 <span style="color:#1b7a48;font-weight:500">In stock</span></div></div></div>
+</div></div>"""
+
+
+def about():
+    # Photo collage: the people, the servers and the kind of site that runs on them.
+    def img(n):
+        return (PUBLIC / n).as_uri()
+    return f"""
+<div class="abs" style="left:12px;top:14px;width:392px;height:706px;overflow:hidden;border-radius:28px;background:linear-gradient(170deg,#0a5fb5,#0878d4 48%,#38a9f5)">
+ <div class="abs" style="left:-70px;top:250px;width:540px;height:540px;border-radius:50%;background:#2c9bec"></div><div class="abs" style="left:10px;top:330px;width:400px;height:400px;border-radius:50%;background:#58b7f8"></div>
+ <div style="position:relative;padding:38px 36px;color:#fff"><div style="font-size:45px;font-weight:600;letter-spacing:-.04em;line-height:1.06">Real people.<br>Every ticket.</div><div style="margin-top:14px;font-size:18px;font-weight:500">24x7, 365 days a year</div></div>
+ <img src="{img("support-agent.webp")}" class="abs" style="left:-14px;bottom:-6px;width:424px"></div>
+<div class="abs" style="left:420px;top:14px;width:566px;height:336px;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 60% 25%,#2d5da6,#0d1d3a 72%)">
+ <img src="{img("cloudmate-server.webp")}" class="abs" style="left:40px;top:-10px;width:490px;filter:brightness(1.25) contrast(1.05)">
+ <div class="abs" style="left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#0d1d3a 85%)"></div>
+ <div class="abs" style="left:32px;bottom:24px;color:#fff;font-size:29px;line-height:1.12;font-weight:600;letter-spacing:-.03em">Servers and cloud</div></div>
+<div class="abs" style="left:420px;top:366px;width:322px;height:354px;overflow:hidden;border-radius:28px;background:url('{img("woo commerce wp.png")}') -363px -273px/955px auto #efe8d9"><div class="abs" style="left:0;right:0;bottom:0;padding:70px 26px 24px;background:linear-gradient(transparent,rgba(13,25,22,.9));color:#fff;font-size:25px;font-weight:600;letter-spacing:-.03em;line-height:1.15">Websites that<br>run on them</div></div>
+<div class="abs" style="left:758px;top:366px;width:228px;height:354px;padding:30px 26px;border-radius:28px;background:#fff;border:1px solid #d6e4f3"><img src="{img("cloudmate-logo-dark.webp")}" style="width:182px;margin-left:-8px;display:block">
+ <div style="margin-top:36px;font-size:17px;font-weight:500;color:var(--muted)">Since</div><div style="font-size:72px;font-weight:600;letter-spacing:-.06em;line-height:1;color:#0878d4">2020</div>
+ <div style="margin-top:36px;font-size:21px;font-weight:600;line-height:1.3">Jaipur, India</div><div style="font-size:16px;color:var(--muted)">Head office</div></div>"""
 
 
 def email_marketing():
@@ -191,15 +242,25 @@ def city_hosting():
 
 
 def investor():
-    def slab(y, w, c, d, i, t):
-        x = 260 - w // 2
-        return f'<div class="abs r" style="left:{x}px;top:{y}px;width:{w}px;height:92px;justify-content:center;border-radius:18px;background:{c};color:#fff;font-size:21px;font-weight:700;box-shadow:0 13px 0 {d},0 34px 34px -14px rgba(12,40,84,.45)"><i class="fa-solid {i}"></i>{t}</div>'
-    rows = "".join(f'<div class="line" style="font-size:17px">{ico(i, c)}<div class="grow">{t}<small style="font-size:13.5px">{s}</small></div></div>' for i, c, t, s in (("fa-building", "", "LHY Technologies", "Parent company"), ("fa-calendar", "purple", "Since 2020", "Serving businesses"), ("fa-location-dot", "teal", "Jaipur, India", "Head office"), ("fa-envelope", "orange", "ir@cloudmate.in", "Investor relations")))
+    # A printed company profile: cover over an inside page. Only facts published on the site, no financial figures.
+    def img(n):
+        return (PUBLIC / n).as_uri()
+    lines = "".join(f'<div style="display:grid;grid-template-columns:130px 1fr;padding:13px 0;border-top:1px solid #d8e0ea;font-size:15px"><span style="color:var(--muted)">{k}</span><b style="font-weight:600">{v}</b></div>' for k, v in (
+        ("Part of", "LHY Technologies"), ("Serving since", "2020"), ("Head office", "Jaipur, India"), ("Locations", "Noida, Mumbai,<br>Derby, Gravelines"), ("Enquiries", "ir@cloudmate.in")))
+    biz = "".join(f'<div style="display:grid;gap:7px;align-content:start;padding:14px 12px;border-radius:9px;background:{bg};color:{ink};font-size:13px;line-height:1.25;font-weight:600"><i class="fa-solid {i}" style="font-size:20px"></i>{n}</div>' for i, n, bg, ink in (
+        ("fa-globe", "Web hosting", "#0878d4", "#fff"), ("fa-server", "Servers", "#10203d", "#fff"), ("fa-cloud", "Cloud", "#d9ecfc", "#0a4f93"), ("fa-lock", "Domains and SSL", "#e6eaf0", "#10203d")))
     return f"""
-<div class="abs" style="left:20px;top:80px;width:540px;height:560px">{slab(400, 500, "#0a4286", "#07316a", "fa-building", "Data centers and network")}{slab(272, 430, "#0878d4", "#0560ac", "fa-server", "Servers, VPS and cloud")}{slab(144, 360, "#1599ed", "#0c7cc7", "fa-globe", "Hosting and domains")}{slab(16, 290, "#12a594", "#0b7d70", "fa-users", "Our customers")}</div>
-<div class="card abs" style="left:545px;top:130px;width:415px;padding:30px 32px;z-index:3"><img src="../../public/assets/images/cloudmate-logo-dark.webp" style="width:230px;display:block;margin-bottom:14px">{rows}</div>
-{chip("fa-scale-balanced", "Governance", "Integrity and accountability", "purple", "right:10px;top:40px")}
-{chip("fa-leaf", "Sustainability", "Energy-efficient by aim", "green", "right:40px;top:590px")}"""
+<div class="abs" style="left:424px;top:56px;width:534px;height:610px;transform:rotate(3.2deg);border-radius:4px 12px 12px 4px;background:#fff;box-shadow:0 18px 28px -14px rgba(16,32,61,.42);overflow:hidden">
+ <div class="abs" style="inset:0;background:linear-gradient(90deg,#b9c5d4,#eef2f7 20%,transparent 32%)"></div>
+ <div style="position:relative;padding:44px 36px 0 112px"><div style="font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1.08">The company<br>at a glance</div><div style="margin:22px 0 18px">{lines}</div>
+ <div style="font-size:17px;font-weight:600;margin-bottom:11px">What we run</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">{biz}</div></div></div>
+<div class="abs" style="left:40px;top:30px;width:462px;height:656px;transform:rotate(-3deg);border-radius:5px 13px 13px 5px;overflow:hidden;background:linear-gradient(165deg,#0f2b5c,#081733 70%);color:#fff;box-shadow:0 18px 28px -12px rgba(8,20,48,.6)">
+ <div class="abs" style="left:-90px;top:300px;width:640px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,160,245,.8),transparent)"></div>
+ <img src="{img("cloudmate-server.webp")}" class="abs" style="left:-20px;top:296px;width:510px;filter:brightness(1.28) contrast(1.06)">
+ <div class="abs" style="left:0;right:0;bottom:0;height:170px;background:linear-gradient(transparent,#071428 72%)"></div>
+ <div class="abs" style="left:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(0,0,0,.28) 60%,transparent)"></div>
+ <div class="abs" style="left:54px;top:48px;right:30px"><img src="{img("cloudmate-logo-dark.webp")}" style="width:190px;margin-left:-8px;filter:brightness(0) invert(1)"><div style="margin-top:38px;font-size:62px;line-height:.99;font-weight:600;letter-spacing:-.05em">Company<br>profile</div><div style="margin-top:18px;font-size:20px;color:#b9d8f7">Investor relations</div></div>
+ <div class="abs" style="left:54px;bottom:28px;font-size:16px;color:#cfe3f8">An LHY Technologies company</div></div>"""
 
 
 def abuse():
@@ -217,16 +278,18 @@ def abuse():
 
 PAGES = {"web-development": web_development, "seo": seo, "email-marketing": email_marketing, "data-center": data_center,
          "colocation": colocation, "vps-india": vps_india, "vps-uk": vps_uk, "windows-hosting": windows_hosting,
-         "city-hosting": city_hosting, "investor": investor, "abuse": abuse}
+         "city-hosting": city_hosting, "investor": investor, "abuse": abuse, "about": about}
+FILES = {"about": "about-hero"}  # pages whose file is not hero-<name>
 
 OUT.mkdir(exist_ok=True)
 for name in sys.argv[1:] or PAGES:
-    page = HERE / f"hero-{name}.html"
+    file = FILES.get(name, f"hero-{name}")
+    page = HERE / f"{file}.html"
     page.write_text(f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><style>{CSS}</style></head><body><div class="stage"><div class="glow"></div>{PAGES[name]()}</div></body></html>', encoding="utf8")
-    png = OUT / f"hero-{name}.png"
+    png = OUT / f"{file}.png"
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={W},{H}", "--force-device-scale-factor=2",
                     "--default-background-color=00000000", "--virtual-time-budget=8000", f"--screenshot={png}", page.as_uri()], check=True, capture_output=True)
-    webp = PUBLIC / f"hero-{name}.webp"
+    webp = PUBLIC / f"{file}.webp"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(png), "-vf", "scale=1400:-2:flags=lanczos", "-c:v", "libwebp",
                     "-pix_fmt", "yuva420p", "-quality", "86", "-compression_level", "6", str(webp)], check=True)
     print(name, webp.stat().st_size // 1024, "KB")

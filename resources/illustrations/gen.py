@@ -317,22 +317,7 @@ def _():
 
 # ───────────────────────────── ABOUT US ─────────────────────────────
 
-@image("about-hero", 1000, 720)
-def _():
-    tiles = [("fa-globe", "Web Hosting", "", 70, 60), ("fa-server", "Dedicated Servers", "purple", 640, 50),
-             ("fa-layer-group", "KVM VPS", "teal", 20, 330), ("fa-cloud", "Public Cloud", "", 700, 320),
-             ("fa-bolt", "CDN", "orange", 110, 560), ("fa-lock", "Domains & SSL", "green", 600, 580)]
-    out = ['<svg style="position:absolute;inset:0" width="1000" height="720" fill="none" stroke="#b9d4f1" stroke-width="2.5" stroke-dasharray="7 7">'
-           '<path d="M190 100 L500 360 M760 90 L500 360 M150 370 L500 360 M820 360 L500 360 M220 600 L500 360 M720 620 L500 360"/></svg>',
-           '<div style="position:absolute;left:380px;top:250px;width:240px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,120,212,.18),transparent)"></div>',
-           '<div class="card" style="position:absolute;left:390px;top:270px;width:220px;padding:22px;text-align:center">'
-           '<div style="width:70px;height:70px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,#1599ed,#0878d4);display:grid;place-items:center;color:#fff;font-size:32px"><i class="fa-solid fa-cloud"></i></div>'
-           '<div style="font-size:19px;font-weight:700">CloudMate</div><div class="label">Hosting · Servers · Cloud</div>'
-           '<div style="margin-top:10px"><span class="pill">Since 2020</span></div></div>']
-    for icon, name, color, x, y in tiles:
-        out.append(f'<div class="chip" style="left:{x}px;top:{y}px"><span class="ico {color}"><i class="fa-solid {icon}"></i></span><div>{name}</div></div>')
-    return "".join(out)
-
+# about-hero is in gen_pages.py
 
 @image("about-bento-hosting", 600, 520)
 def _():
