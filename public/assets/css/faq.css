@@ -16,7 +16,8 @@
 
 .cm-faq-container {
     width: 100%;
-    max-width: 1480px;
+    box-sizing: border-box;
+    max-width: 1528px;
 
     margin: 0 auto;
     padding: 0 24px;

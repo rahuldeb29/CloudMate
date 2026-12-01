@@ -149,6 +149,9 @@
 
     @stack('styles')
 
+    <!-- PHONE AND TABLET FIXES: must stay last so it can override the page CSS above -->
+    <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/mobile.css') }}">
+
 </head>
 
 <body>

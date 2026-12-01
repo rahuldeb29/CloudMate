@@ -9,7 +9,8 @@
 
 .cm-blog-container {
     width: 100%;
-    max-width: 1410px;
+    box-sizing: border-box;
+    max-width: 1458px;
     margin: 0 auto;
     padding: 0 24px;
 }

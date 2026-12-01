@@ -1196,6 +1196,7 @@
 }
 
 .cmres-table-wrap {
+    position: relative; /* keeps the hidden screen-reader labels inside the scroller */
     width: 100%;
 
     overflow-x: auto;

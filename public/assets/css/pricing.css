@@ -784,20 +784,18 @@
 
 
 
- CONTINUOUS BUTTON SHINE */
+/* CONTINUOUS BUTTON SHINE
+   overflow: hidden keeps the moving shine inside the button. Without it the shine
+   widens the page on every frame and phones keep zooming out. */
 
 .cm-shine-btn {
     position: relative;
     overflow: hidden;
     isolation: isolate;
+}
 
-    background: #0866f5;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 9px;
-
-    transition: transform 0.2s ease;
+.popular-label.cm-shine-btn {
+    position: absolute;
 }
 
 .cm-shine-btn::after {
