@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><style>.stage{width:1050px;height:700px}
+.chassis{position:absolute;border-radius:16px;background:linear-gradient(180deg,#2b4573,#132544);
+ box-shadow:0 34px 50px -22px rgba(16,32,61,.6),inset 0 1px 0 rgba(255,255,255,.14);display:flex;align-items:center;gap:12px;padding:0 20px}
+.chassis .bay{flex:1;height:62%;border-radius:7px;background:linear-gradient(180deg,#30507f,#22395f);border:1px solid #42619a;position:relative}
+.chassis .bay::before{content:"";position:absolute;left:9px;right:9px;top:10px;height:4px;border-radius:3px;background:repeating-linear-gradient(90deg,#5677b0 0 5px,transparent 5px 9px)}
+.chassis .bay::after{content:"";position:absolute;right:9px;bottom:9px;width:7px;height:7px;border-radius:50%;background:#34c77b;box-shadow:0 0 9px #34c77b}
+.chassis .bay.b::after{background:#3aa8ff;box-shadow:0 0 9px #3aa8ff}
+.chassis .vent{width:90px;height:62%;border-radius:7px;background:repeating-linear-gradient(90deg,#0f1f3a 0 4px,#29426c 4px 8px)}
+.chassis .leds{display:flex;flex-direction:column;gap:7px}
+.chassis .leds i{width:8px;height:8px;border-radius:50%;background:#34c77b;box-shadow:0 0 9px #34c77b}
+.chassis .leds i.b{background:#3aa8ff;box-shadow:0 0 9px #3aa8ff}
+.chassis .name{font:700 11px Poppins;letter-spacing:.12em;color:#9fb8de;writing-mode:vertical-rl;transform:rotate(180deg)}
+.cores{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.cores i{height:26px;border-radius:6px;background:var(--blue);opacity:var(--o)}
+.btns{display:flex;gap:8px}
+.btns span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 0;border-radius:10px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.btns span.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.rack{position:absolute;border-radius:18px;background:linear-gradient(180deg,#24395f,#10203d);padding:16px 14px;box-shadow:0 30px 50px -22px rgba(16,32,61,.6)}
+.rack .u{height:30px;margin-bottom:7px;border-radius:7px;background:linear-gradient(180deg,#2f4a7a,#233a62);border:1px solid #3d5a8e;display:flex;align-items:center;gap:7px;padding:0 9px}
+.rack .u .v{flex:1;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,#1a2d4f 0 3px,#2a4472 3px 6px)}
+.rack .u i{width:7px;height:7px;border-radius:50%;background:#34c77b;box-shadow:0 0 8px #34c77b}
+.rack .u i.b{background:#3aa8ff;box-shadow:0 0 8px #3aa8ff}
+.rack .u.hi{border-color:#3aa8ff;box-shadow:0 0 0 2px rgba(58,168,255,.45),0 0 18px rgba(58,168,255,.45)}
+.floor{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(8,120,212,.2),transparent)}
+</style></head><body><div class="stage">
+<div class="floor" style="left:60px;top:300px;width:900px;height:420px"></div>
+<div class="chassis" style="left:40px;top:70px;width:640px;height:96px;z-index:1"><span class="name">DEDI-03</span><span class="bay"></span><span class="bay b"></span><span class="bay"></span><span class="bay b"></span><span class="bay"></span><span class="bay"></span><span class="vent"></span><div class="leds"><i></i><i class="b"></i><i></i></div></div>
+<div class="chassis" style="left:70px;top:182px;width:640px;height:96px;z-index:1"><span class="name">DEDI-02</span><span class="bay b"></span><span class="bay"></span><span class="bay"></span><span class="bay b"></span><span class="bay"></span><span class="bay b"></span><span class="vent"></span><div class="leds"><i></i><i class="b"></i><i></i></div></div>
+<div class="chassis" style="left:100px;top:294px;width:640px;height:96px;z-index:2"><span class="name">DEDI-01</span><span class="bay"></span><span class="bay"></span><span class="bay b"></span><span class="bay"></span><span class="bay"></span><span class="bay b"></span><span class="vent"></span><div class="leds"><i></i><i class="b"></i><i></i></div></div>
+<div class="card panel" style="left:430px;top:250px;width:560px;z-index:3">
+ <div class="head"><span class="ico solid"><i class="fa-solid fa-server"></i></span><div class="grow"><h4>DEDI-01 · Bare metal</h4><div class="label">Dual Intel Xeon · 64 GB RAM · 2 × 480 GB SSD</div></div><span class="pill">Online</span></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:8px"><strong style="font-size:13px">CPU threads</strong><span class="label">All yours, nothing shared</span></div>
+ <div class="cores" style="margin-bottom:16px"><i style="--o:0.9"></i><i style="--o:0.55"></i><i style="--o:0.7"></i><i style="--o:0.35"></i><i style="--o:0.8"></i><i style="--o:0.45"></i><i style="--o:0.6"></i><i style="--o:0.3"></i><i style="--o:0.75"></i><i style="--o:0.5"></i><i style="--o:0.85"></i><i style="--o:0.4"></i><i style="--o:0.65"></i><i style="--o:0.3"></i><i style="--o:0.7"></i><i style="--o:0.55"></i></div>
+ <div class="kv" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+  <div><span class="label">Memory</span><b>38 / 64 GB</b></div><div><span class="label">Storage</span><b>RAID 1</b></div><div><span class="label">Network</span><b>1 Gbps</b></div>
+ </div>
+ <div class="btns"><span class="main"><i class="fa-solid fa-terminal"></i>Console</span><span><i class="fa-solid fa-rotate"></i>Reboot</span><span><i class="fa-solid fa-compact-disc"></i>Reinstall OS</span></div>
+</div>
+<div class="chip" style="left:20px;top:470px;z-index:4"><span class="ico green"><i class="fa-solid fa-microchip"></i></span><div>100% dedicated hardware<small>No noisy neighbours</small></div></div>
+<div class="chip" style="right:10px;top:150px;z-index:4"><span class="ico "><i class="fa-solid fa-user-shield"></i></span><div>Full root access<small>Install anything you need</small></div></div></div></body></html>

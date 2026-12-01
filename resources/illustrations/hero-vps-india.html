@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><style>
+.stage{width:1000px;height:740px}
+.glow{position:absolute;inset:60px 60px 40px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,120,212,.2),transparent)}
+.abs{position:absolute}.main{position:absolute;overflow:hidden}
+.chip{z-index:9;font-size:17px;padding:14px 20px 14px 14px;gap:13px}.chip small{font-size:13.5px}.chip .ico{width:46px;height:46px;font-size:20px}
+h3{font-size:22px;letter-spacing:-.02em}h4{font-size:17px}
+.dark{background:#0f1f3d;border-color:#1d3157;color:#dbe8fb}
+.code{font:15.5px/1.95 Consolas,monospace;padding:20px 24px;white-space:pre}
+.code i{font-style:normal}.k{color:#7fb8f0}.s{color:#5fd39a}.t{color:#f5b454}.c{color:#6f86ab}
+.ln{height:9px;border-radius:6px;background:#dfe9f5}
+.pillbig{display:inline-flex;gap:9px;align-items:center;padding:11px 18px;border-radius:11px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+.led{width:9px;height:9px;border-radius:50%;background:#34d27f;box-shadow:0 0 10px #34d27f}
+.tile{display:grid;gap:9px;justify-items:center;padding:17px 8px;border:1px solid var(--line);border-radius:14px;font-size:13.5px;font-weight:600}
+.r{display:flex;align-items:center;gap:13px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{text-align:left;padding:12px 8px;border-top:1px solid var(--line)}th{border:0;color:var(--muted);font-weight:500;font-size:13px;padding-bottom:6px}td{font-weight:500}
+</style></head><body><div class="stage"><div class="glow"></div><div class="card main dark" style="left:40px;top:50px;width:640px;height:480px"><div class="win-bar" style="border-color:#1d3157"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="title" style="font-size:14px;color:#9db4d6">root@gpc-small</span></div><div class="code" style="font-size:17px;line-height:2"><i class="c"># Your own server, in India</i>
+<i class="s">root@gpc-small:~$</i> lscpu | grep MHz
+CPU MHz:  <i class="t">3000</i>
+<i class="s">root@gpc-small:~$</i> systemctl status nginx
+<i class="s">●</i> nginx.service
+  Active: <i class="s">active (running)</i>
+<i class="s">root@gpc-small:~$</i> ping mumbai
+<i class="k">reply received</i>
+<i class="s">root@gpc-small:~$</i> █</div></div>
+<div class="card abs" style="left:560px;top:180px;width:400px;padding:28px;z-index:3"><div class="head"><span class="ico solid" style=""><i class="fa-solid fa-server"></i></span><div class="grow"><h4>gpc.small</h4><div class="label" style="font-size:14px">General purpose</div></div><span class="pill">Running</span></div><div class="metric" style="margin-bottom:20px"><div class="row" style="font-size:15px">vCPU<span>4 cores</span></div><div class="bar " style="height:10px"><span style="width:38%"></span></div></div><div class="metric" style="margin-bottom:20px"><div class="row" style="font-size:15px">Memory<span>8 GB DDR4</span></div><div class="bar purple" style="height:10px"><span style="width:55%"></span></div></div><div class="metric" style="margin-bottom:20px"><div class="row" style="font-size:15px">SSD<span>80 GB</span></div><div class="bar green" style="height:10px"><span style="width:42%"></span></div></div><div class="kv"><div><span class="label">Uplink</span><b>250 Mbps</b></div><div><span class="label">Traffic</span><b>5 TB</b></div></div></div>
+<div class="chip" style="right:10px;top:74px"><span class="ico solid" style=""><i class="fa-solid fa-location-dot"></i></span><div>Hosted in India<small>Bharat Datacenter</small></div></div>
+<div class="chip" style="left:0;top:492px"><span class="ico green" style=""><i class="fa-solid fa-terminal"></i></span><div>Full root access<small>Your server, your rules</small></div></div>
+<div class="chip" style="left:390px;top:580px"><span class="ico purple" style=""><i class="fa-solid fa-globe"></i></span><div>Free IPv6<small>Address and subnet</small></div></div></div></body></html>

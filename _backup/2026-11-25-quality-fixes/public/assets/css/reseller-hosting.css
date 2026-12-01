@@ -1,0 +1,2898 @@
+/* ==========================================================
+   CLOUDMATE — RESELLER HOSTING
+   ========================================================== */
+
+.cmreseller {
+    --blue: var(--brand-blue);
+    --blue-dark: var(--brand-blue-dark);
+    --navy: var(--brand-ink);
+    --text: #233b58;
+    --muted: var(--brand-muted);
+    --surface: #f2f6fb;
+    --line: var(--brand-line);
+    --white: #ffffff;
+    --green: #079e48;
+
+    color: var(--navy);
+    background: #ffffff;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+}
+
+.cmreseller,
+.cmreseller * {
+    box-sizing: border-box;
+}
+
+.cmreseller :where(h1, h2, h3, p) {
+    margin: 0;
+}
+
+.cmreseller :where(a) {
+    text-decoration: none;
+}
+
+.cmreseller :where(button) {
+    font-family: inherit;
+}
+
+.cmreseller img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.cmres-container {
+    width: min(calc(100% - 80px), 1480px);
+    margin-inline: auto;
+}
+
+.cmres-section {
+    padding: 48px 0;
+    scroll-margin-top: 110px;
+}
+
+.cmres-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.cmreseller a:focus-visible,
+.cmreseller button:focus-visible,
+.cmres-table-wrap:focus-visible {
+    outline: 3px solid #96caff;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   01. COMMON HEADINGS
+   ========================================================== */
+
+.cmres-heading {
+    margin-bottom: 28px;
+}
+
+.cmres-center {
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.cmres-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 15px;
+    margin-bottom: 14px;
+
+    color: var(--blue);
+    background: #e2effd;
+
+    border-radius: 40px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.cmres-pill i {
+    font-size: 12px;
+}
+
+.cmres-heading h2 {
+    margin: 0 0 11px;
+
+    color: var(--navy);
+
+    font-size: clamp(27px, 2.65vw, 39px);
+    font-weight: 700;
+
+    line-height: 1.28;
+    letter-spacing: -0.045em;
+}
+
+.cmres-heading p {
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   02. COMMON BUTTONS
+   ========================================================== */
+
+.cmres-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 46px;
+    padding: 12px 24px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cmres-btn i {
+    font-size: 13px;
+}
+
+.cmres-btn-primary {
+    color: #ffffff;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.cmres-btn-primary:hover {
+    color: #ffffff;
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+
+    box-shadow:
+        0 5px 15px rgba(8, 120, 212, 0.14);
+}
+
+.cmres-btn-outline {
+    color: var(--blue);
+    background: transparent;
+    border-color: #8ab9ec;
+}
+
+.cmres-btn-outline:hover {
+    color: var(--blue);
+    background: #eaf3fd;
+    border-color: var(--blue);
+}
+
+.cmres-btn-white {
+    color: var(--blue);
+    background: #ffffff;
+}
+
+.cmres-btn-white:hover {
+    color: var(--blue-dark);
+    background: var(--brand-soft);
+}
+
+
+/* ==========================================================
+   03. HERO SECTION
+   ========================================================== */
+
+.cmres-hero {
+    position: relative;
+
+    padding: 24px 0 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 42%,
+            rgba(173, 209, 250, 0.32),
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #f3f7fc 0%,
+            #ffffff 100%
+        );
+}
+
+.cmres-breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+    margin-bottom: 25px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.cmres-breadcrumb a {
+    color: var(--muted);
+}
+
+.cmres-breadcrumb a:hover {
+    color: var(--blue);
+}
+
+.cmres-breadcrumb > span:nth-child(2) {
+    color: #94a8c0;
+}
+
+.cmres-hero-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.95fr)
+        minmax(0, 1.05fr);
+
+    align-items: center;
+
+    gap: 35px;
+
+    min-height: 450px;
+}
+
+.cmres-hero-copy {
+    position: relative;
+    z-index: 2;
+
+    padding: 15px 0 30px;
+}
+
+.cmres-hero-copy .cmres-pill {
+    margin-bottom: 18px;
+    color: var(--navy);
+}
+
+.cmres-hero-copy .cmres-pill i {
+    color: var(--blue);
+}
+
+.cmres-hero-copy h1 {
+    max-width: 760px;
+
+    margin: 0 0 20px;
+
+    color: var(--navy);
+
+    font-size: clamp(38px, 3.65vw, 60px);
+    font-weight: 700;
+
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+}
+
+.cmres-hero-copy h1 > span {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--blue);
+
+    font-size: 0.88em;
+}
+
+.cmres-hero-description {
+    max-width: 620px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.85;
+}
+
+.cmres-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    margin-top: 28px;
+}
+
+.cmres-hero-actions .cmres-btn {
+    min-height: 48px;
+
+    padding-inline: 25px;
+}
+
+.cmres-hero-checks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px 19px;
+
+    margin-top: 25px;
+}
+
+.cmres-hero-checks > span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--navy);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.cmres-hero-checks i {
+    color: var(--blue);
+
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   04. HERO DASHBOARD IMAGE
+   ========================================================== */
+
+.cmres-hero-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 430px;
+
+    padding: 35px 14px 35px 0;
+}
+
+.cmres-dashboard-wrap {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+}
+
+/* Decorative background behind the dashboard */
+
+.cmres-dashboard-wrap::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    inset: -10% -5%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #cee4ff 0%,
+            #e1efff 48%,
+            transparent 75%
+        );
+
+    border-radius: 45% 55% 65% 35%;
+}
+
+.cmres-dashboard-image {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+
+    height: auto;
+
+    margin-inline: auto;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    filter:
+        drop-shadow(
+            0 15px 22px rgba(35, 85, 140, 0.14)
+        );
+}
+
+
+/* ==========================================================
+   05. FLOATING DASHBOARD LABELS
+   ========================================================== */
+
+.cmres-floating-label {
+    position: absolute;
+    z-index: 3;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 12px 19px;
+
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid #e2ebf6;
+    border-radius: 11px;
+
+    box-shadow:
+        0 6px 18px rgba(25, 76, 135, 0.12);
+
+    white-space: nowrap;
+}
+
+.cmres-floating-label strong {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.cmres-floating-label > i {
+    color: var(--blue);
+    font-size: 22px;
+}
+
+.cmres-floating-label small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.cmres-cpanel-mark {
+    color: #ed6a18;
+
+    font-size: 23px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.1em;
+}
+
+.cmres-float-whm {
+    top: -24px;
+    left: 17%;
+}
+
+.cmres-float-brand {
+    top: -24px;
+    right: 5%;
+}
+
+.cmres-float-revenue {
+    right: 7%;
+    bottom: -20px;
+}
+
+
+/* ==========================================================
+   06. TRUST STRIP
+   ========================================================== */
+
+.cmres-trust-section {
+    padding: 8px 0 0;
+
+    background: #ffffff;
+}
+
+.cmres-trust-strip {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    background: linear-gradient(
+        180deg,
+        #fbfdff,
+        #f4f8fd
+    );
+
+    border: 1px solid var(--brand-line);
+    border-radius: 13px;
+
+    box-shadow:
+        0 5px 15px rgba(16, 32, 61, 0.035);
+}
+
+.cmres-trust-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    min-height: 86px;
+
+    padding: 19px;
+}
+
+.cmres-trust-item:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    top: 22%;
+    bottom: 22%;
+    right: 0;
+
+    width: 1px;
+
+    background: #d3dfed;
+}
+
+.cmres-trust-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: var(--blue);
+
+    font-size: 29px;
+}
+
+.cmres-trust-item strong {
+    display: block;
+
+    color: var(--navy);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.cmres-trust-item small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   07. PRICING SECTION
+   ========================================================== */
+
+.cmres-pricing {
+    padding: 55px 0 38px;
+
+    background: #ffffff;
+}
+
+.cmres-pricing .cmres-heading {
+    margin-bottom: 24px;
+}
+
+
+/* ==========================================================
+   08. MONTHLY / YEARLY BILLING TOGGLE
+   ========================================================== */
+
+.cmres-billing-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 20px 0 36px;
+}
+
+.cmres-billing-toggle {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 5px;
+
+    background: #f5f8fc;
+
+    border: 1px solid #d4e3f3;
+    border-radius: 50px;
+}
+
+.cmres-billing-option {
+    appearance: none;
+
+    min-width: 118px;
+    min-height: 39px;
+
+    padding: 9px 23px;
+
+    color: var(--navy);
+    background: transparent;
+
+    border: 0;
+    border-radius: 40px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.cmres-billing-option:hover {
+    background: #e8f1fb;
+}
+
+.cmres-billing-option.is-active {
+    color: #ffffff;
+    background: var(--blue);
+
+    box-shadow:
+        0 3px 9px rgba(8, 120, 212, 0.14);
+}
+
+.cmres-saving-badge {
+    margin-right: 3px;
+    padding: 7px 12px;
+
+    color: #14794d;
+    background: #d9f5e5;
+
+    border-radius: 40px;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   09. PRICING CARD GRID
+   ========================================================== */
+
+.cmres-plan-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 18px;
+}
+
+.cmres-plan-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 25px 24px 23px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--brand-line);
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 12px rgba(16, 32, 61, 0.025);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cmres-plan-card:hover {
+    border-color: #8dbdf1;
+
+    box-shadow:
+        0 8px 22px rgba(16, 32, 61, 0.055);
+}
+
+
+/* ==========================================================
+   10. MOST POPULAR BUSINESS PLAN
+   ========================================================== */
+
+.cmres-plan-card.is-popular {
+    background: linear-gradient(
+        155deg,
+        #f2f7ff,
+        var(--brand-soft)
+    );
+
+    border-color: var(--brand-blue);
+
+    box-shadow:
+        0 0 0 1px var(--brand-blue),
+        0 6px 18px rgba(8, 120, 212, 0.055);
+}
+
+.cmres-popular-badge {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 19px;
+
+    color: #ffffff;
+    background: linear-gradient(
+        110deg,
+        var(--brand-blue),
+        var(--brand-blue-dark)
+    );
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 3px 9px rgba(8, 120, 212, 0.15);
+}
+
+.cmres-popular-badge i {
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   11. PLAN HEADER
+   ========================================================== */
+
+.cmres-plan-header {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-height: 76px;
+
+    margin-bottom: 17px;
+}
+
+.cmres-plan-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    flex: 0 0 35px;
+
+    color: var(--blue);
+
+    font-size: 24px;
+}
+
+.cmres-plan-header h3 {
+    margin: 0 0 5px;
+
+    color: var(--navy);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+}
+
+.cmres-plan-header p {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   12. PLAN PRICE
+   ========================================================== */
+
+.cmres-plan-price {
+    display: flex;
+    align-items: baseline;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin-bottom: 9px;
+}
+
+.cmres-plan-price strong {
+    color: var(--navy);
+
+    font-size: clamp(29px, 2.7vw, 42px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    letter-spacing: -0.055em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.cmres-plan-price > span {
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.cmres-billing-label {
+    align-self: flex-start;
+
+    margin-bottom: 21px;
+    padding: 5px 11px;
+
+    color: #52677f;
+    background: #eaf0f6;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.cmres-billing-label.is-yearly {
+    color: #14794d;
+    background: #daf4e7;
+}
+
+
+/* ==========================================================
+   13. PRICING FEATURES
+   ========================================================== */
+
+.cmres-plan-features {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    margin: 0 0 25px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.cmres-plan-features li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--navy);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.cmres-plan-features li > i {
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    color: var(--green);
+
+    font-size: 13px;
+}
+
+.cmres-plan-button {
+    width: 100%;
+    min-height: 42px;
+
+    margin-top: auto;
+
+    padding: 10px 14px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+.cmres-plan-button.cmres-btn-outline {
+    color: var(--blue);
+
+    background: #ffffff;
+
+    border-color: #4296e6;
+}
+
+.cmres-plan-button.cmres-btn-outline:hover {
+    background: var(--brand-soft);
+}
+
+.cmres-pricing-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin: 21px auto 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.cmres-pricing-note i {
+    color: var(--blue);
+
+    margin-top: 2px;
+}
+
+
+/* ==========================================================
+   14. WHM / CPANEL PLATFORM SECTION
+   ========================================================== */
+
+.cmres-platform {
+    padding: 42px 0 38px;
+
+    background: #ffffff;
+}
+
+.cmres-platform-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.93fr)
+        minmax(0, 1.07fr);
+
+    align-items: center;
+
+    gap: 55px;
+}
+
+.cmres-platform-copy .cmres-heading {
+    margin-bottom: 22px;
+}
+
+.cmres-platform-copy .cmres-heading h2 {
+    font-size: clamp(26px, 2.6vw, 38px);
+}
+
+.cmres-platform-copy .cmres-heading p {
+    max-width: 650px;
+}
+
+.cmres-platform-copy .cmres-pill {
+    margin-bottom: 11px;
+}
+
+
+/* ==========================================================
+   15. PLATFORM IMAGE
+   ========================================================== */
+
+.cmres-platform-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 370px;
+
+    padding: 12px 25px;
+}
+
+.cmres-platform-image-wrap {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+}
+
+.cmres-platform-image-wrap::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    inset: -5% -9%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #d9eaff,
+            var(--brand-soft) 55%,
+            transparent 75%
+        );
+
+    border-radius: 50%;
+}
+
+.cmres-platform-image-wrap > img {
+    width: 100%;
+    max-width: 680px;
+
+    height: auto;
+
+    margin-inline: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 12px 17px rgba(23, 65, 110, 0.1)
+        );
+}
+
+.cmres-brand-label {
+    left: 0;
+    bottom: 0;
+}
+
+
+/* ==========================================================
+   16. PLATFORM FEATURE CARDS
+   ========================================================== */
+
+.cmres-feature-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 13px;
+}
+
+.cmres-feature-card {
+    min-width: 0;
+    min-height: 142px;
+
+    padding: 18px 17px;
+
+    background: #fbfdff;
+
+    border: 1px solid var(--brand-line);
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 10px rgba(16, 32, 61, 0.025);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cmres-feature-card:hover {
+    background: #f2f7ff;
+    border-color: #aacdf0;
+}
+
+.cmres-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 11px;
+
+    color: var(--blue);
+
+    font-size: 24px;
+}
+
+.cmres-feature-card h3 {
+    margin: 0 0 6px;
+
+    color: var(--navy);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+.cmres-feature-card p {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   17. USE CASES
+   ========================================================== */
+
+.cmres-usecases {
+    padding: 38px 0 42px;
+}
+
+.cmres-usecases .cmres-heading h2 {
+    font-size: clamp(25px, 2.4vw, 35px);
+}
+
+.cmres-usecase-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 14px;
+}
+
+.cmres-usecase-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 165px;
+
+    padding: 21px 15px;
+
+    background: #fbfdff;
+
+    border: 1px solid var(--brand-line);
+    border-radius: 10px;
+
+    text-align: center;
+
+    box-shadow:
+        0 3px 9px rgba(16, 32, 61, 0.025);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.cmres-usecase-card:hover {
+    background: #f2f7ff;
+    border-color: #a5ccf3;
+}
+
+.cmres-usecase-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    margin-bottom: 13px;
+
+    color: var(--blue);
+    background: #eaf3fd;
+
+    border-radius: 50%;
+
+    font-size: 21px;
+}
+
+.cmres-usecase-card h3 {
+    margin: 0 0 8px;
+
+    color: var(--navy);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.cmres-usecase-card p {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+
+/* ==========================================================
+   18. COMPARISON SECTION
+   ========================================================== */
+
+.cmres-comparison {
+    padding: 32px 0 45px;
+}
+
+.cmres-comparison .cmres-heading h2 {
+    font-size: clamp(25px, 2.4vw, 35px);
+}
+
+.cmres-table-wrap {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid var(--brand-line);
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(16, 32, 61, 0.025);
+
+    scrollbar-width: thin;
+    scrollbar-color: #bfd4e9 #f2f6fb;
+}
+
+.cmres-table {
+    width: 100%;
+    min-width: 780px;
+
+    margin: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+
+    color: var(--navy);
+
+    font-size: 12px;
+}
+
+.cmres-table th,
+.cmres-table td {
+    padding: 14px 18px;
+
+    border: 0;
+    border-bottom: 1px solid #e5edf5;
+
+    text-align: center;
+    vertical-align: middle;
+
+    line-height: 1.5;
+}
+
+
+/* Table header */
+
+.cmres-table thead th {
+    padding: 16px 18px;
+
+    background: #e9eff9;
+
+    color: var(--navy);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* Feature column */
+
+.cmres-table tr > th:first-child {
+    padding-left: 25px;
+
+    text-align: left;
+
+    border-right: 1px solid #e2eaf3;
+}
+
+.cmres-table tbody th {
+    background: #f7f9fc;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.cmres-table tbody td {
+    background: #ffffff;
+
+    color: var(--text);
+
+    font-weight: 400;
+}
+
+.cmres-table-feature {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.cmres-table-feature i {
+    width: 19px;
+    flex: 0 0 19px;
+
+    color: #526f91;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+.cmres-table-check {
+    color: var(--green);
+
+    font-size: 15px;
+}
+
+.cmres-table tbody tr:last-child th,
+.cmres-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* ==========================================================
+   19. HIGHLIGHTED BUSINESS COLUMN
+   ========================================================== */
+
+.cmres-table thead .cmres-recommended {
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1389eb,
+            #0565bd
+        );
+
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.cmres-table tbody .cmres-recommended {
+    color: var(--navy);
+    background: #eaf3ff;
+
+    border-left: 1px solid #b1cff2;
+    border-right: 1px solid #b1cff2;
+
+    font-weight: 600;
+}
+
+.cmres-table tbody tr:last-child
+.cmres-recommended {
+    border-bottom: 1px solid #b1cff2;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.cmres-mobile-table-note {
+    display: none;
+
+    margin-top: 12px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* ==========================================================
+   20. FINAL CTA BANNER
+   ========================================================== */
+
+.cmres-final-section {
+    padding: 30px 0 45px;
+
+    background: #ffffff;
+}
+
+.cmres-final-cta {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+
+    grid-template-columns:
+        90px minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 32px 36px;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 0% 110%,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 255, 255, 0.14) 12%,
+            transparent 12%
+        ),
+        radial-gradient(
+            circle at 100% 110%,
+            rgba(255, 255, 255, 0.16) 0%,
+            rgba(255, 255, 255, 0.16) 15%,
+            transparent 15%
+        ),
+        linear-gradient(
+            110deg,
+            var(--brand-blue),
+            #075cc7 55%,
+            #198fe9
+        );
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.cmres-final-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+
+    color: #d1ebff;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+
+    font-size: 40px;
+}
+
+.cmres-final-copy h2 {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+}
+
+.cmres-final-copy p {
+    color: #e3efff;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cmres-final-cta > .cmres-btn {
+    min-width: 180px;
+
+    padding-inline: 24px;
+
+    border-radius: 8px;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   21. SMALLER DESKTOP
+   ========================================================== */
+
+@media (max-width: 1350px) {
+
+    .cmres-hero-grid {
+        gap: 24px;
+    }
+
+    .cmres-hero-copy h1 {
+        font-size: clamp(36px, 3.7vw, 51px);
+    }
+
+    .cmres-hero-description {
+        font-size: 14px;
+    }
+
+    .cmres-hero-checks {
+        gap: 10px 13px;
+    }
+
+    .cmres-hero-checks > span {
+        font-size: 10px;
+    }
+
+    .cmres-plan-grid {
+        gap: 15px;
+    }
+
+    .cmres-plan-card {
+        padding: 24px 20px 21px;
+    }
+
+    .cmres-plan-header h3 {
+        font-size: 19px;
+    }
+
+    .cmres-plan-price strong {
+        font-size: 35px;
+    }
+
+    .cmres-plan-features li {
+        font-size: 11px;
+    }
+
+    .cmres-trust-item {
+        gap: 11px;
+        padding: 16px;
+    }
+
+    .cmres-trust-icon {
+        font-size: 25px;
+    }
+
+    .cmres-trust-item strong {
+        font-size: 12px;
+    }
+
+    .cmres-trust-item small {
+        font-size: 10px;
+    }
+
+    .cmres-platform-grid {
+        gap: 35px;
+    }
+
+    .cmres-feature-card {
+        padding: 16px 13px;
+    }
+
+    .cmres-feature-card h3 {
+        font-size: 12px;
+    }
+
+    .cmres-usecase-card {
+        padding: 19px 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   22. TABLETS AND SMALL LAPTOPS
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .cmres-container {
+        width: calc(100% - 48px);
+    }
+
+    .cmres-hero-grid {
+        min-height: 370px;
+    }
+
+    .cmres-hero-copy h1 {
+        font-size: 42px;
+    }
+
+    .cmres-hero-visual {
+        min-height: 330px;
+        padding-inline: 0;
+    }
+
+    .cmres-floating-label {
+        padding: 10px 13px;
+        gap: 8px;
+    }
+
+    .cmres-floating-label strong {
+        font-size: 10px;
+    }
+
+    .cmres-floating-label > i {
+        font-size: 18px;
+    }
+
+    .cmres-float-whm {
+        left: 5%;
+    }
+
+    .cmres-float-brand {
+        right: 0;
+    }
+
+    .cmres-plan-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 26px 20px;
+    }
+
+    .cmres-plan-card {
+        padding: 26px;
+    }
+
+    .cmres-plan-price strong {
+        font-size: 39px;
+    }
+
+    .cmres-plan-features li {
+        font-size: 12px;
+    }
+
+    .cmres-platform-grid {
+        gap: 25px;
+    }
+
+    .cmres-feature-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .cmres-feature-card {
+        min-height: 128px;
+        padding: 18px;
+    }
+
+    .cmres-usecase-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================================
+   23. TABLET PORTRAIT
+   ========================================================== */
+
+@media (max-width: 850px) {
+
+    .cmres-section {
+        padding: 40px 0;
+    }
+
+    .cmres-hero-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+        min-height: 0;
+    }
+
+    .cmres-hero-copy {
+        max-width: 720px;
+
+        margin-inline: auto;
+        padding: 12px 0;
+
+        text-align: center;
+    }
+
+    .cmres-hero-copy h1 {
+        font-size: clamp(36px, 6.4vw, 54px);
+    }
+
+    .cmres-hero-description {
+        margin-inline: auto;
+    }
+
+    .cmres-hero-actions,
+    .cmres-hero-checks {
+        justify-content: center;
+    }
+
+    .cmres-hero-visual {
+        min-height: 0;
+
+        padding: 35px 20px;
+    }
+
+    .cmres-dashboard-wrap {
+        max-width: 620px;
+    }
+
+    .cmres-trust-strip {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .cmres-trust-item:nth-child(2)::after {
+        display: none;
+    }
+
+    .cmres-trust-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--brand-line);
+    }
+
+    .cmres-platform-grid {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .cmres-platform-visual {
+        min-height: 0;
+
+        padding: 15px 30px 25px;
+    }
+
+    .cmres-platform-image-wrap {
+        max-width: 540px;
+    }
+
+    .cmres-platform-copy .cmres-heading {
+        text-align: center;
+    }
+
+    .cmres-platform-copy .cmres-heading p {
+        margin-inline: auto;
+    }
+
+    .cmres-feature-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .cmres-mobile-table-note {
+        display: block;
+    }
+
+    .cmres-table tr > th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+
+        box-shadow:
+            3px 0 7px rgba(16, 32, 61, 0.04);
+    }
+
+    .cmres-final-cta {
+        grid-template-columns:
+            65px minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .cmres-final-icon {
+        width: 60px;
+        height: 60px;
+
+        font-size: 31px;
+    }
+
+    .cmres-final-cta > .cmres-btn {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+}
+
+
+/* ==========================================================
+   24. MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .cmres-container {
+        width: calc(100% - 32px);
+    }
+
+    .cmres-section {
+        padding: 35px 0;
+    }
+
+    .cmres-heading {
+        margin-bottom: 24px;
+    }
+
+    .cmres-heading h2 {
+        font-size: 27px;
+    }
+
+    .cmres-heading p {
+        font-size: 12px;
+    }
+
+    .cmres-hero {
+        padding-top: 20px;
+    }
+
+    .cmres-breadcrumb {
+        margin-bottom: 15px;
+    }
+
+    .cmres-hero-copy h1 {
+        font-size: clamp(33px, 8.2vw, 43px);
+
+        line-height: 1.17;
+        letter-spacing: -0.045em;
+    }
+
+    .cmres-hero-copy h1 > span {
+        margin-top: 10px;
+        font-size: 0.86em;
+    }
+
+    .cmres-hero-description {
+        font-size: 13px;
+    }
+
+    .cmres-hero-actions {
+        gap: 10px;
+
+        margin-top: 23px;
+    }
+
+    .cmres-hero-actions .cmres-btn {
+        min-height: 44px;
+
+        padding-inline: 15px;
+
+        font-size: 11px;
+    }
+
+    .cmres-hero-checks {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+        max-width: 360px;
+
+        margin: 23px auto 0;
+    }
+
+    .cmres-hero-checks > span {
+        justify-content: flex-start;
+        font-size: 10px;
+    }
+
+    .cmres-hero-visual {
+        padding: 15px 0 5px;
+    }
+
+    .cmres-floating-label {
+        display: none;
+    }
+
+
+    /* Trust strip */
+
+    .cmres-trust-item {
+        justify-content: flex-start;
+
+        gap: 9px;
+
+        min-height: 80px;
+
+        padding: 12px 10px;
+    }
+
+    .cmres-trust-icon {
+        font-size: 22px;
+    }
+
+    .cmres-trust-item strong {
+        font-size: 10px;
+    }
+
+    .cmres-trust-item small {
+        font-size: 9px;
+    }
+
+
+    /* Billing toggle */
+
+    .cmres-billing-wrapper {
+        margin-bottom: 32px;
+    }
+
+    .cmres-billing-toggle {
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cmres-billing-option {
+        min-width: 80px;
+        min-height: 36px;
+
+        padding: 8px 14px;
+
+        font-size: 11px;
+    }
+
+    .cmres-saving-badge {
+        padding: 6px 9px;
+
+        font-size: 9px;
+    }
+
+
+    /* Pricing cards */
+
+    .cmres-plan-grid {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        max-width: 440px;
+        margin-inline: auto;
+    }
+
+    .cmres-plan-card {
+        padding: 25px;
+    }
+
+    .cmres-plan-header {
+        min-height: 0;
+
+        margin-bottom: 23px;
+    }
+
+    .cmres-plan-header h3 {
+        font-size: 22px;
+    }
+
+    .cmres-plan-price strong {
+        font-size: 40px;
+    }
+
+    .cmres-plan-header p {
+        font-size: 12px;
+    }
+
+    .cmres-plan-features {
+        gap: 14px;
+    }
+
+    .cmres-plan-features li {
+        font-size: 13px;
+    }
+
+    .cmres-plan-button {
+        min-height: 46px;
+    }
+
+
+    /* Platform features */
+
+    .cmres-platform-visual {
+        padding: 10px 5px 15px;
+    }
+
+    .cmres-feature-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .cmres-feature-card {
+        min-height: 145px;
+
+        padding: 15px;
+    }
+
+    .cmres-feature-icon {
+        font-size: 22px;
+    }
+
+    .cmres-feature-card h3 {
+        font-size: 12px;
+    }
+
+    .cmres-feature-card p {
+        font-size: 11px;
+    }
+
+
+    /* Use cases */
+
+    .cmres-usecase-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .cmres-usecase-card {
+        min-height: 155px;
+
+        padding: 17px 12px;
+    }
+
+    .cmres-usecase-card h3 {
+        font-size: 12px;
+    }
+
+    .cmres-usecase-card p {
+        font-size: 10px;
+    }
+
+
+    /* Comparison table */
+
+    .cmres-table {
+        min-width: 710px;
+    }
+
+    .cmres-table th,
+    .cmres-table td {
+        padding: 13px 12px;
+    }
+
+    .cmres-table tr > th:first-child {
+        padding-left: 15px;
+    }
+
+    .cmres-table-feature {
+        gap: 8px;
+    }
+
+
+    /* Final CTA */
+
+    .cmres-final-section {
+        padding: 25px 0 30px;
+    }
+
+    .cmres-final-cta {
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+
+        gap: 18px;
+
+        padding: 28px 22px;
+
+        text-align: center;
+
+        border-radius: 14px;
+    }
+
+    .cmres-final-copy h2 {
+        font-size: 26px;
+    }
+
+    .cmres-final-copy p {
+        font-size: 12px;
+    }
+
+    .cmres-final-cta > .cmres-btn {
+        grid-column: 1;
+
+        justify-self: center;
+    }
+
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE SCREENS
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+    .cmres-container {
+        width: calc(100% - 24px);
+    }
+
+    .cmres-hero-actions {
+        flex-direction: column;
+    }
+
+    .cmres-hero-actions .cmres-btn {
+        width: 100%;
+    }
+
+    .cmres-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmres-feature-card {
+        min-height: auto;
+    }
+
+    .cmres-trust-item {
+        gap: 7px;
+        padding-inline: 8px;
+    }
+
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cmreseller *,
+    .cmreseller *::before,
+    .cmreseller *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+/* ==========================================================
+   CLOUDMATE — UPDATED RESELLER PRICING
+   Consistent with WordPress, Shared and VPS Hosting
+   ========================================================== */
+
+
+/* ==========================================================
+   01. PRICING SECTION BACKGROUND
+   ========================================================== */
+
+.cmreseller .cmres-pricing {
+    padding: 60px 0;
+    background: #f1f6fc;
+}
+
+.cmreseller .cmres-pricing .cmres-heading {
+    margin-bottom: 26px;
+}
+
+.cmreseller .cmres-pricing .cmres-heading h2 {
+    color: var(--brand-ink);
+
+    font-size: clamp(28px, 2.6vw, 38px);
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: -0.045em;
+
+    margin-bottom: 12px;
+}
+
+.cmreseller .cmres-pricing .cmres-heading p {
+    color: var(--brand-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   02. BILLING TOGGLE
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-billing-wrapper {
+    margin: 28px 0 36px;
+}
+
+.cmreseller .cmres-pricing .cmres-billing-toggle {
+    padding: 5px;
+    gap: 5px;
+
+    background: #f7faff;
+
+    border: 1px solid #cddff3;
+    border-radius: 50px;
+}
+
+.cmreseller .cmres-pricing .cmres-billing-option {
+    min-width: 130px;
+    min-height: 40px;
+
+    padding: 9px 24px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cmreseller .cmres-pricing .cmres-billing-option.is-active {
+    color: #ffffff;
+    background: var(--brand-blue);
+
+    box-shadow: 0 3px 8px rgba(8, 120, 212, 0.15);
+}
+
+.cmreseller .cmres-pricing .cmres-saving-badge {
+    padding: 8px 13px;
+
+    color: #14794d;
+    background: #d1f5e4;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   03. PRICING GRID
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-plan-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 17px;
+}
+
+
+/* ==========================================================
+   04. BASE PRICING CARD
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-plan-card {
+    --plan-accent: var(--brand-blue);
+    --plan-border: #d5e3f3;
+    --plan-icon-bg: #e7f2ff;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    border: 1px solid var(--plan-border);
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 14px rgba(16, 32, 61, 0.035);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Remove the old highlighted card background */
+
+.cmreseller .cmres-pricing .cmres-plan-card.is-popular {
+    background: #ffffff;
+
+    border: 1px solid #1688ef;
+
+    box-shadow:
+        0 5px 18px rgba(8, 120, 212, 0.055);
+}
+
+.cmreseller .cmres-pricing .cmres-plan-card:hover {
+    border-color: var(--plan-accent);
+
+    box-shadow:
+        0 8px 24px rgba(16, 32, 61, 0.065);
+}
+
+
+/* ==========================================================
+   05. INDIVIDUAL PLAN COLOURS
+   ========================================================== */
+
+/* STARTER */
+
+.cmreseller .cmres-pricing .cmres-plan-starter {
+    --plan-accent: var(--brand-blue);
+    --plan-border: #d5e3f3;
+    --plan-icon-bg: #e7f2ff;
+}
+
+
+/* GROWTH */
+
+.cmreseller .cmres-pricing .cmres-plan-growth {
+    --plan-accent: #8b50d7;
+    --plan-border: #dbc5f7;
+    --plan-icon-bg: #f0e8fc;
+}
+
+
+/* BUSINESS */
+
+.cmreseller .cmres-pricing .cmres-plan-business {
+    --plan-accent: var(--brand-blue);
+    --plan-border: #1688ef;
+    --plan-icon-bg: #e7f2ff;
+}
+
+
+/* ENTERPRISE */
+
+.cmreseller .cmres-pricing .cmres-plan-enterprise {
+    --plan-accent: #15966d;
+    --plan-border: #bde6d6;
+    --plan-icon-bg: #dff5ec;
+}
+
+
+/* ==========================================================
+   06. FULL WIDTH COLOURED RIBBONS
+   ========================================================== */
+
+.cmreseller .cmres-plan-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 37px;
+
+    padding: 8px 10px;
+
+    color: #ffffff;
+    background: var(--plan-accent);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.5;
+    letter-spacing: 0.025em;
+
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+/* Starter has an invisible ribbon to maintain alignment */
+
+.cmreseller .cmres-plan-ribbon.is-empty {
+    visibility: hidden;
+    background: transparent;
+}
+
+
+/* Growth — purple ribbon */
+
+.cmreseller .cmres-plan-growth .cmres-plan-ribbon {
+    background: linear-gradient(
+        110deg,
+        #7340c1,
+        #9960e1
+    );
+}
+
+
+/* Business — blue ribbon */
+
+.cmreseller .cmres-plan-business .cmres-plan-ribbon {
+    background: linear-gradient(
+        110deg,
+        var(--brand-blue),
+        #1599ed
+    );
+}
+
+
+/* Enterprise — green ribbon */
+
+.cmreseller .cmres-plan-enterprise .cmres-plan-ribbon {
+    background: linear-gradient(
+        110deg,
+        #117b59,
+        #20a579
+    );
+}
+
+
+/* ==========================================================
+   07. PRICING CARD CONTENT
+   ========================================================== */
+
+.cmreseller .cmres-plan-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 23px 24px 28px;
+}
+
+
+/* ==========================================================
+   08. PLAN HEADER AND ICON
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-plan-header {
+    display: block;
+
+    min-height: 88px;
+
+    margin: 0 0 14px;
+}
+
+.cmreseller .cmres-plan-title {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 11px;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    flex: 0 0 35px;
+
+    color: var(--plan-accent);
+    background: var(--plan-icon-bg);
+
+    border-radius: 8px;
+
+    font-size: 18px;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-header h3 {
+    margin: 0;
+
+    color: var(--brand-ink);
+
+    font-size: 21px;
+    font-weight: 600;
+
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-header p {
+    margin: 0;
+
+    color: var(--brand-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   09. PRICE
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-plan-price {
+    display: flex;
+    align-items: baseline;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin: 0 0 12px;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-price strong {
+    color: var(--brand-ink);
+
+    font-size: clamp(29px, 2.65vw, 42px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    letter-spacing: -0.055em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-price > span {
+    color: var(--brand-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* ==========================================================
+   10. BILLING BADGES
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-billing-label {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    min-height: 26px;
+
+    margin: 0 0 17px;
+
+    padding: 6px 12px;
+
+    color: var(--brand-ink-soft);
+    background: #e9eef3;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+.cmreseller .cmres-pricing .cmres-billing-label.is-yearly {
+    color: #14794d;
+    background: #daf4e7;
+}
+
+
+/* ==========================================================
+   11. SOLID BLUE PLAN BUTTONS
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-plan-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin: 0;
+
+    padding: 12px 15px;
+
+    color: #ffffff;
+    background: var(--brand-blue);
+
+    border: 1px solid var(--brand-blue);
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: center;
+
+    box-shadow: none;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-button:hover {
+    color: #ffffff;
+    background: #0666b6;
+
+    border-color: #0666b6;
+
+    box-shadow:
+        0 5px 12px rgba(8, 120, 212, 0.15);
+}
+
+.cmreseller .cmres-pricing .cmres-plan-button i {
+    font-size: 12px;
+
+    transition: transform 0.2s ease;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-button:hover i {
+    transform: translateX(3px);
+}
+
+
+/* ==========================================================
+   12. DIVIDER
+   ========================================================== */
+
+.cmreseller .cmres-plan-divider {
+    width: 100%;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    margin: 22px 0;
+
+    background: var(--brand-line);
+}
+
+
+/* ==========================================================
+   13. TOP FEATURES HEADING
+   ========================================================== */
+
+.cmreseller .cmres-plan-feature-heading {
+    margin: 0 0 17px;
+
+    color: var(--brand-ink);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   14. PLAN FEATURES
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-plan-features {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.cmreseller .cmres-pricing .cmres-plan-features li {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--brand-ink-soft);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   15. GREEN CIRCULAR CHECKMARKS
+   ========================================================== */
+
+.cmreseller .cmres-plan-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 14px;
+    height: 14px;
+
+    flex: 0 0 14px;
+
+    color: #ffffff;
+    background: #06c878;
+
+    border-radius: 50%;
+}
+
+.cmreseller .cmres-plan-check i {
+    display: block;
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 8px;
+    line-height: 1;
+}
+
+
+/* ==========================================================
+   16. PRICING DISCLAIMER
+   ========================================================== */
+
+.cmreseller .cmres-pricing .cmres-pricing-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin: 25px auto 0;
+
+    color: var(--brand-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+
+/* ==========================================================
+   17. SMALLER DESKTOP
+   ========================================================== */
+
+@media (max-width: 1350px) {
+
+    .cmreseller .cmres-pricing .cmres-plan-grid {
+        gap: 15px;
+    }
+
+    .cmreseller .cmres-plan-body {
+        padding: 22px 20px 26px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-header h3 {
+        font-size: 19px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-header p {
+        font-size: 11px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-price strong {
+        font-size: 34px;
+    }
+
+    .cmreseller .cmres-plan-ribbon {
+        min-height: 36px;
+
+        font-size: 9px;
+    }
+
+}
+
+
+/* ==========================================================
+   18. TABLET
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .cmreseller .cmres-pricing .cmres-plan-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 22px;
+    }
+
+    .cmreseller .cmres-plan-body {
+        padding: 24px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-header h3 {
+        font-size: 21px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-price strong {
+        font-size: 38px;
+    }
+
+    .cmreseller .cmres-plan-ribbon {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==========================================================
+   19. MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .cmreseller .cmres-pricing {
+        padding: 40px 0;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        max-width: 440px;
+        margin-inline: auto;
+    }
+
+    .cmreseller .cmres-plan-body {
+        padding: 24px;
+    }
+
+    .cmreseller .cmres-plan-ribbon.is-empty {
+        display: none;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-header {
+        min-height: auto;
+
+        margin-bottom: 24px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-heading h2 {
+        font-size: 28px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-price strong {
+        font-size: 38px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-billing-toggle {
+        max-width: 100%;
+
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cmreseller .cmres-pricing .cmres-billing-option {
+        min-width: 80px;
+        min-height: 36px;
+
+        padding: 8px 14px;
+
+        font-size: 12px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-saving-badge {
+        padding: 7px 10px;
+
+        font-size: 9px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-plan-features {
+        gap: 14px;
+    }
+
+    .cmreseller .cmres-pricing .cmres-pricing-note {
+        align-items: flex-start;
+
+        font-size: 10px;
+    }
+
+}
+/* Comparison table column widths */
+.cmres-table .cmres-col-feature {
+    width: 28%;
+}
+
+.cmres-table .cmres-col-plan {
+    width: 18%;
+}

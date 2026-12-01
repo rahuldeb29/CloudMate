@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><style>.stage{width:1000px;height:600px}.main{left:60px;top:70px;width:820px}</style></head><body><div class="stage">
+<div class="card panel main" style="padding:0"><div class="win-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="title">CS-3 Instance · root@cs3-01</span></div>
+ <div style="padding:22px 24px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px">
+  <div>
+   <div class="head"><span class="ico solid"><i class="fa-solid fa-cloud"></i></span><div class="grow"><h4>CS-3 Instance</h4><div class="label">High Performance Instance</div></div><span class="pill">Running</span></div>
+   <div class="kv">
+    <div><span class="label">vCPU</span><b>4 cores</b></div><div><span class="label">Memory</span><b>8 GB DDR4</b></div>
+    <div><span class="label">Storage</span><b>160 GB NVMe</b></div><div><span class="label">Network</span><b>1 Gbps port</b></div>
+   </div>
+   <div class="term" style="margin-top:14px"><span class="p">root@cs3-01:~#</span> <span class="c">systemctl status nginx</span><br><span class="m">● nginx.service · active (running)</span><br><span class="p">root@cs3-01:~#</span> <span class="c">df -h /</span><br><span class="m">/dev/vda1  160G  38G  122G  24%</span></div>
+  </div>
+  <div>
+   <div class="metric"><div class="row">CPU<span>31%</span></div><div class="bar "><span style="width:31%"></span></div></div><div class="metric"><div class="row">Memory<span>4.6 / 8 GB</span></div><div class="bar purple"><span style="width:58%"></span></div></div><div class="metric"><div class="row">NVMe disk<span>38 / 160 GB</span></div><div class="bar green"><span style="width:24%"></span></div></div>
+   <div style="border:1px solid var(--line);border-radius:14px;padding:12px 14px 4px;margin-top:6px">
+    <div class="row" style="justify-content:space-between"><strong style="font-size:13px">Network traffic</strong><span class="tag">1 Gbps</span></div>
+    <svg class="spark" viewBox="0 0 320 96" width="100%" height="96"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0878d4" stop-opacity=".22"/><stop offset="1" stop-color="#0878d4" stop-opacity="0"/></linearGradient></defs><path d="M0 64 L29 54 L58 58 L87 44 L116 50 L145 38 L175 42 L204 29 L233 35 L262 24 L291 30 L320 19 V96 H0Z" fill="url(#g)"/><path d="M0 64 L29 54 L58 58 L87 44 L116 50 L145 38 L175 42 L204 29 L233 35 L262 24 L291 30 L320 19" fill="none" stroke="#0878d4" stroke-width="3" stroke-linejoin="round"/></svg>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="chip" style="left:0;top:430px"><span class="ico green"><i class="fa-solid fa-bolt"></i></span><div>NVMe SSD<small>Up to 1.5 GB/s reads</small></div></div>
+<div class="chip" style="right:10px;top:20px"><span class="ico teal"><i class="fa-solid fa-shield-halved"></i></span><div>DDoS protected<small>Always on</small></div></div>
+<div class="chip" style="right:0;top:340px"><span class="ico "><i class="fa-solid fa-network-wired"></i></span><div>Free IPv6<small>Address and subnet</small></div></div></div></body></html>

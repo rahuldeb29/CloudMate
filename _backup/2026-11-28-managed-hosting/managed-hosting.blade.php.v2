@@ -1,0 +1,401 @@
+@extends('layouts.app')
+
+@section('title', 'Managed Hosting India | Managed VPS & Dedicated Servers | CloudMate')
+@section('meta_description', 'Fully managed VPS, dedicated and cloud servers from CloudMate. We handle setup, security, updates, monitoring, backups and free migration, with 24x7 expert support.')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/ssl-domains.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/managed-hosting.css') }}">
+@endpush
+
+@php
+    // Copy: config/pages.php ('managed_hosting'). Server prices and stats: config/cloudmate.php.
+    // Management is quoted per server, so the quote buttons go to the contact page.
+    $copy = config('pages.managed_hosting');
+    $company = config('cloudmate.company');
+    $trustpilot = config('cloudmate.trustpilot');
+    $uptime = config('cloudmate.cloud_servers.uptime');
+
+    $inr = static fn (float $amount): string => '₹' . number_format($amount, fmod($amount, 1) == 0 ? 0 : 2);
+    $phone = '+91 94610 43473';
+    $phoneHref = 'tel:+919461043473';
+
+    // Starting server prices, read from the same config as the server pages.
+    $servers = [
+        [
+            'icon' => 'fa-solid fa-server',
+            'name' => 'Managed VPS',
+            'text' => 'Dedicated resources at a lower cost. A great fit for growing websites, stores and web apps.',
+            'from' => min(array_column(config('cloudmate.plans.vps'), 'price')),
+            'specs' => ['1 to 8 vCPU, up to 400 GB', 'NVMe SSD storage', 'Easy upgrades as you grow'],
+            'route' => 'vps-hosting',
+            'featured' => true,
+        ],
+        [
+            'icon' => 'fa-solid fa-cloud',
+            'name' => 'Managed Cloud Server',
+            'text' => 'High-performance cloud instances with a fast network, managed by our team.',
+            'from' => min(array_column(config('cloudmate.cloud_servers.plans'), 'price')),
+            'specs' => ['NVMe SSD and DDR4 RAM', '1 Gbps port, 20 TB traffic', 'DDoS protection included'],
+            'route' => 'cloud-servers',
+            'featured' => false,
+        ],
+        [
+            'icon' => 'fa-solid fa-microchip',
+            'name' => 'Managed Dedicated Server',
+            'text' => 'A whole physical server for high-traffic sites, large databases and demanding workloads.',
+            'from' => min(array_column(config('cloudmate.plans.dedicated'), 7)),
+            'specs' => ['Intel Xeon and AMD Ryzen / EPYC', 'No shared resources', 'Hosted in India'],
+            'route' => 'dedicated-server',
+            'featured' => false,
+        ],
+    ];
+
+    // Optional hero image: add public/assets/images/managed-hero.webp and it replaces the console illustration.
+    $heroImage = 'assets/images/managed-hero.webp';
+@endphp
+
+@section('content')
+    <div class="cmds cmmh">
+
+        {{-- 01. HERO (dark) --}}
+        <section class="cmmh-hero" aria-labelledby="cmmh-title">
+            <div class="cmds-container cmmh-hero-grid">
+                <div class="cmmh-hero-copy">
+                    <span class="cmmh-hero-eyebrow"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Managed Hosting</span>
+
+                    <h1 id="cmmh-title">Your server, <span>fully managed</span> by experts.</h1>
+
+                    <p class="cmmh-hero-lead">
+                        All the power of a VPS, dedicated or cloud server, without the server admin work. We set it up,
+                        secure it, keep it updated and watch it around the clock. You focus on your business.
+                    </p>
+
+                    <ul class="cmmh-hero-points">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Free migration</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Security updates handled</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 24x7 expert support</li>
+                    </ul>
+
+                    <div class="cmmh-hero-actions">
+                        <a href="{{ route('contact') }}" class="cmds-btn cmds-btn-primary cmmh-btn-lg">
+                            Get a Free Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="{{ $phoneHref }}" class="cmmh-btn-ghost">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ $phone }}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cmmh-hero-visual">
+                    @if (file_exists(public_path($heroImage)))
+                        <img src="{{ asset($heroImage) }}" {!! \App\Support\ImageSize::attr(public_path($heroImage)) !!}
+                             alt="CloudMate engineers managing a customer server" fetchpriority="high" decoding="async">
+                    @else
+                        {{-- Illustration: operations console for a managed server (HTML/CSS) --}}
+                        <div class="cmmh-console" aria-hidden="true">
+                            <div class="cmmh-console-bar">
+                                <span class="cmmh-dots"><i></i><i></i><i></i></span>
+                                <span>vps-business-01 · managed by CloudMate</span>
+                            </div>
+
+                            <div class="cmmh-console-body">
+                                <div class="cmmh-console-stats">
+                                    <div><small>Status</small><strong class="is-ok"><i class="fa-solid fa-circle"></i> Healthy</strong></div>
+                                    <div><small>Uptime</small><strong>{{ $uptime }}</strong></div>
+                                    <div><small>Last backup</small><strong>03:00</strong></div>
+                                </div>
+
+                                <div class="cmmh-console-chart">
+                                    <small>Response time · last 24 hours</small>
+                                    <svg viewBox="0 0 300 70" preserveAspectRatio="none">
+                                        <defs>
+                                            <linearGradient id="cmmhArea" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0" stop-color="#3ba3ff" stop-opacity=".45"/>
+                                                <stop offset="1" stop-color="#3ba3ff" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M0 48 L25 44 L50 46 L75 38 L100 41 L125 30 L150 34 L175 26 L200 29 L225 22 L250 25 L275 18 L300 20 L300 70 L0 70 Z" fill="url(#cmmhArea)"/>
+                                        <path d="M0 48 L25 44 L50 46 L75 38 L100 41 L125 30 L150 34 L175 26 L200 29 L225 22 L250 25 L275 18 L300 20" fill="none" stroke="#3ba3ff" stroke-width="2.5"/>
+                                    </svg>
+                                </div>
+
+                                <ul class="cmmh-feed">
+                                    @foreach ($copy['activity'] as [$time, $icon, $text])
+                                        <li><time>{{ $time }}</time><i class="{{ $icon }}"></i><span>{{ $text }}</span><b>Done</b></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+
+                            <div class="cmmh-console-engineer">
+                                <span class="cmmh-avatar"><i class="fa-solid fa-headset"></i></span>
+                                <div><strong>Your CloudMate team</strong><small>Watching your server 24x7</small></div>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+
+            {{-- Trust bar --}}
+            <div class="cmds-container">
+                <div class="cmmh-trust">
+                    <div><strong>{{ $uptime }}</strong><span>Uptime guarantee on cloud servers</span></div>
+                    <div><strong>24x7</strong><span>Ticket support, 365 days a year</span></div>
+                    <div><strong>Since {{ $company['since'] }}</strong><span>Hosting businesses in India</span></div>
+                    <a href="{{ $trustpilot['url'] }}" target="_blank" rel="noopener">
+                        <strong><i class="fa-solid fa-star" aria-hidden="true"></i> {{ $trustpilot['rating'] }}</strong>
+                        <span>From {{ $trustpilot['review_count'] }} reviews on Trustpilot</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        {{-- 02. WHO IT'S FOR --}}
+        <section class="cmds-section" aria-labelledby="cmmh-for-title">
+            <div class="cmds-container">
+                <header class="cmds-heading cmds-heading-center">
+                    <span class="cmds-eyebrow">Who it's for</span>
+                    <h2 id="cmmh-for-title">Built for businesses that need a server, not a server job.</h2>
+                    <p>If your website or app has outgrown shared hosting but you don't want to run a server yourself, managed hosting is for you.</p>
+                </header>
+
+                <div class="cmmh-audience-grid">
+                    @foreach ($copy['audiences'] as [$icon, $title, $text])
+                        <article class="cmmh-audience">
+                            <span class="cmmh-audience-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $text }}</p>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- 03. WHAT WE MANAGE --}}
+        <section class="cmds-section cmds-tint" aria-labelledby="cmmh-manage-title">
+            <div class="cmds-container">
+                <header class="cmds-heading cmds-heading-center">
+                    <span class="cmds-eyebrow">What we take care of</span>
+                    <h2 id="cmmh-manage-title">Everything a server admin would do. Done for you.</h2>
+                    <p>Our team handles the setup, security, speed and day-to-day care of your server.</p>
+                </header>
+
+                <div class="cmmh-pillar-grid">
+                    @foreach ($copy['pillars'] as [$icon, $accent, $title, $text, $points])
+                        <article class="cmmh-pillar is-{{ $accent }}">
+                            <div class="cmmh-pillar-head">
+                                <span class="cmmh-pillar-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>{{ $title }}</h3>
+                                    <p>{{ $text }}</p>
+                                </div>
+                            </div>
+                            <ul>
+                                @foreach ($points as $point)
+                                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ $point }}</li>
+                                @endforeach
+                            </ul>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- 04. CHOOSE A SERVER --}}
+        <section class="cmds-section" id="cmmh-servers" aria-labelledby="cmmh-servers-title">
+            <div class="cmds-container">
+                <header class="cmds-heading cmds-heading-center">
+                    <span class="cmds-eyebrow">Choose your server</span>
+                    <h2 id="cmmh-servers-title">Pick a server. We'll manage it.</h2>
+                    <p>Start with the server that fits your workload. Management is added on top and quoted for what you run.</p>
+                </header>
+
+                <div class="cmmh-server-grid">
+                    @foreach ($servers as $server)
+                        <article @class(['cmmh-server', 'is-featured' => $server['featured']])>
+                            @if ($server['featured'])
+                                <span class="cmmh-server-tag">Recommended</span>
+                            @endif
+
+                            <div class="cmmh-server-top">
+                                <span class="cmmh-server-icon"><i class="{{ $server['icon'] }}" aria-hidden="true"></i></span>
+                                <h3>{{ $server['name'] }}</h3>
+                            </div>
+
+                            <p>{{ $server['text'] }}</p>
+
+                            <div class="cmmh-server-price">
+                                <small>Server from</small>
+                                <strong>{{ $inr($server['from']) }}</strong><span>/month</span>
+                                <em>+ management, quoted for you</em>
+                            </div>
+
+                            <ul class="cmmh-server-specs">
+                                @foreach ($server['specs'] as $spec)
+                                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ $spec }}</li>
+                                @endforeach
+                            </ul>
+
+                            <div class="cmmh-server-actions">
+                                <a href="{{ route('contact') }}" @class(['cmds-btn', 'cmds-btn-primary' => $server['featured'], 'cmds-btn-outline' => ! $server['featured']])>Get a Quote</a>
+                                <a href="{{ route($server['route']) }}" class="cmds-text-link">Server plans <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <p class="cmds-note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    Server prices are starting prices per month. Your quote includes the server and the management you need.
+                </p>
+            </div>
+        </section>
+
+        {{-- 05. MANAGED VS UNMANAGED --}}
+        <section class="cmds-section cmds-tint" aria-labelledby="cmmh-compare-title">
+            <div class="cmds-container">
+                <header class="cmds-heading cmds-heading-center">
+                    <span class="cmds-eyebrow">Managed vs unmanaged</span>
+                    <h2 id="cmmh-compare-title">See what changes when we manage it.</h2>
+                    <p>With an unmanaged server you get the hardware and network. With managed hosting, our team looks after everything on it too.</p>
+                </header>
+
+                <div class="cmmh-compare-wrap" role="region" aria-label="Managed and unmanaged hosting compared" tabindex="0">
+                    <table class="cmmh-compare">
+                        <thead>
+                            <tr>
+                                <th scope="col">What's included</th>
+                                <th scope="col">Unmanaged</th>
+                                <th scope="col" class="is-managed"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Managed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($copy['compare'] as [$task, $unmanaged, $managed])
+                                <tr>
+                                    <th scope="row">{{ $task }}</th>
+                                    @foreach ([$unmanaged, $managed] as $value)
+                                        <td @class(['is-managed' => $loop->last])>
+                                            @if ($value === true)
+                                                <i class="fa-solid fa-circle-check cmmh-yes" aria-hidden="true"></i><span class="cmds-sr-only">Included</span>
+                                            @elseif ($value === false)
+                                                <i class="fa-solid fa-xmark cmmh-no" aria-hidden="true"></i><span class="cmds-sr-only">Not included</span>
+                                            @else
+                                                <span class="cmmh-note">{{ $value }}</span>
+                                            @endif
+                                        </td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        {{-- 06. HOW IT WORKS --}}
+        <section class="cmds-section" aria-labelledby="cmmh-steps-title">
+            <div class="cmds-container">
+                <header class="cmds-heading cmds-heading-center">
+                    <span class="cmds-eyebrow">How it works</span>
+                    <h2 id="cmmh-steps-title">From first message to fully managed.</h2>
+                    <p>Moving to managed hosting takes four simple steps, and our team does the heavy lifting.</p>
+                </header>
+
+                <ol class="cmmh-timeline">
+                    @foreach ($copy['steps'] as [$icon, $title, $text])
+                        <li>
+                            <span class="cmmh-timeline-icon"><i class="{{ $icon }}" aria-hidden="true"></i><b>{{ $loop->iteration }}</b></span>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $text }}</p>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+
+        {{-- 07. TALK TO US --}}
+        <section class="cmds-section cmds-section-flush" aria-labelledby="cmmh-talk-title">
+            <div class="cmds-container">
+                <div class="cmmh-talk">
+                    <div class="cmmh-talk-copy">
+                        <span class="cmmh-hero-eyebrow"><i class="fa-solid fa-comments" aria-hidden="true"></i> Free consultation</span>
+                        <h2 id="cmmh-talk-title">Not sure what you need? Ask our team.</h2>
+                        <p>Tell us about your websites, apps and traffic. We'll recommend the right server and send you a clear quote, with no obligation.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Advice on the right server size</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> A migration plan for your current sites</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> One clear monthly price</li>
+                        </ul>
+                    </div>
+
+                    <div class="cmmh-talk-card">
+                        <a href="{{ route('contact') }}" class="cmmh-talk-row">
+                            <span><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i></span>
+                            <div><strong>Request a quote</strong><small>Send us your requirements</small></div>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="{{ $phoneHref }}" class="cmmh-talk-row">
+                            <span><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                            <div><strong>{{ $phone }}</strong><small>{{ $company['office_hours'] }}</small></div>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="{{ route('help-center') }}" class="cmmh-talk-row">
+                            <span><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
+                            <div><strong>Support tickets</strong><small>{{ $company['ticket_hours'] }}</small></div>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- 08. FAQ (managed hosting questions) --}}
+        <section class="cmds-section" aria-labelledby="cmmh-faq-title">
+            <div class="cmds-container">
+                <header class="cmds-heading cmds-heading-center">
+                    <span class="cmds-eyebrow">Questions</span>
+                    <h2 id="cmmh-faq-title">Managed hosting, explained.</h2>
+                </header>
+
+                <div class="cmmh-faq">
+                    @foreach ($copy['faq'] as [$question, $answer])
+                        <details @if ($loop->first) open @endif>
+                            <summary>{{ $question }} <i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
+                            <p>{{ $answer }}</p>
+                        </details>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- 09. FINAL CTA --}}
+        <section class="cmds-final-section">
+            <div class="cmds-container">
+                <div class="cmds-final-cta">
+                    <div class="cmds-final-art"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></div>
+                    <div class="cmds-final-copy">
+                        <h2>Hand over the server work.</h2>
+                        <p>Get a managed VPS, cloud or dedicated server, set up and looked after by the CloudMate team.</p>
+                    </div>
+                    <a href="{{ route('contact') }}" class="cmds-btn cmds-btn-white">Get a Free Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+@endsection
+
+{{-- Search engines: this page's questions and answers. --}}
+@push('seo')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(fn ($qa) => [
+                '@type' => 'Question',
+                'name' => $qa[0],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]],
+            ], config('pages.managed_hosting.faq')),
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endpush

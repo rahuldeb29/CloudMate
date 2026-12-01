@@ -1,0 +1,15 @@
+/* =====================================================
+   CLOUDMATE DESIGN TOKENS
+   Loaded first on every page (layouts/app.blade.php).
+   Change a brand colour here and it updates site-wide.
+===================================================== */
+
+:root {
+    --brand-blue: #0878d4;
+    --brand-blue-dark: #0565b5;
+    --brand-ink: #10203d;
+    --brand-ink-soft: #344967;
+    --brand-muted: #60738c;
+    --brand-line: #dce6f2;
+    --brand-soft: #edf5ff;
+}

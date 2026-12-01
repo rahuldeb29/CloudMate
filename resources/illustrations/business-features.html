@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage { width: 880px; height: 700px; }
+.main { position: absolute; left: 60px; top: 60px; width: 700px; }
+.content { padding: 22px 24px 24px; }
+.site { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 14px; background: linear-gradient(120deg, #0878d4, #1599ed); color: #fff; margin-bottom: 16px; }
+.site .ico { background: rgba(255,255,255,.18); color: #fff; width: 46px; height: 46px; font-size: 20px; }
+.site h4 { font-size: 17px; }
+.site small { font-size: 12.5px; opacity: .85; }
+.site .pill { margin-left: auto; background: #fff; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.tile { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.tile .ico { margin-bottom: 10px; }
+.tile .value { font-size: 18px; }
+.list { border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; }
+.item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+.item:first-child { border-top: 0; }
+.item small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.item .ico { width: 34px; height: 34px; font-size: 14px; }
+.ok { color: var(--green); font-size: 18px; }
+.c1 { right: 0; top: 14px; }
+.c2 { left: 0; bottom: 70px; }
+</style></head><body><div class="stage">
+<div class="card main">
+  <div class="win-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="title">Business Hosting · Dashboard</span></div>
+  <div class="content">
+    <div class="site"><span class="ico"><i class="fa-solid fa-globe"></i></span><div><h4>yourbusiness.in</h4><small>Website online · cPanel</small></div><span class="pill">Online</span></div>
+    <div class="tiles">
+      <div class="tile"><span class="ico"><i class="fa-solid fa-envelope"></i></span><div class="label">Business email</div><div class="value">5 mailboxes</div></div>
+      <div class="tile"><span class="ico green"><i class="fa-solid fa-hard-drive"></i></span><div class="label">Storage used</div><div class="value">18 / 50 GB</div></div>
+      <div class="tile"><span class="ico purple"><i class="fa-solid fa-chart-line"></i></span><div class="label">Visitors today</div><div class="value">2,480</div></div>
+    </div>
+    <div class="list">
+      <div class="item"><span class="ico teal"><i class="fa-solid fa-lock"></i></span><div class="grow">SSL certificate<small>https:// active on all pages</small></div><i class="fa-solid fa-circle-check ok"></i></div>
+      <div class="item"><span class="ico green"><i class="fa-solid fa-clock-rotate-left"></i></span><div class="grow">Automatic backups<small>Last backup: today</small></div><i class="fa-solid fa-circle-check ok"></i></div>
+      <div class="item"><span class="ico orange"><i class="fa-solid fa-shield-halved"></i></span><div class="grow">Malware scan<small>No threats found</small></div><i class="fa-solid fa-circle-check ok"></i></div>
+    </div>
+  </div>
+</div>
+<div class="chip c1"><span class="ico green"><i class="fa-solid fa-envelope-circle-check"></i></span><div>New mailbox ready<small>sales@yourbusiness.in</small></div></div>
+<div class="chip c2"><span class="ico solid"><i class="fa-solid fa-bolt"></i></span><div>Fast NVMe storage<small>Quick page loads</small></div></div>
+</div></body></html>

@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><style>.stage{width:1000px;height:730px}
+.glow { position: absolute; inset: 90px 60px 60px 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(8,120,212,.18), transparent); filter: blur(10px); }
+.main { position: absolute; left: 80px; top: 60px; width: 820px; }
+.body { display: grid; grid-template-columns: 176px 1fr; }
+.side { padding: 18px 14px; border-right: 1px solid var(--line); background: var(--soft); border-bottom-left-radius: 18px; }
+.side .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin: 0 6px 18px; }
+.side .brand i { color: var(--blue); font-size: 18px; }
+.nav { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; }
+.nav i { width: 16px; color: var(--muted); }
+.nav.on { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(16,32,61,.06); font-weight: 600; }
+.nav.on i { color: var(--blue); }
+.content { padding: 22px 24px 24px; }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.head h3 { font-size: 19px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.stat .row { margin-bottom: 10px; }
+.chart { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 6px; margin-bottom: 14px; }
+.chart .row { justify-content: space-between; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.legend b { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--blue); }
+.legend b.g { background: #34c77b; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; color: var(--muted); font-weight: 500; padding: 0 8px 8px; font-size: 11.5px; }
+td { padding: 9px 8px; border-top: 1px solid var(--line); font-weight: 500; color: var(--ink-2); }
+td strong { color: var(--ink); }
+td .mono { font-family: Consolas, monospace; font-size: 12px; color: var(--muted); }
+.stat { padding: 14px 13px; }
+.stat .row { gap: 10px; }
+.stat .value { font-size: 20px; line-height: 1.3; white-space: nowrap; }
+.side .brand span { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, #079e48, #34c77b); }
+.side .brand span i { color: #fff; font-size: 13px; }
+td .dom { display: inline-flex; align-items: center; gap: 9px; }
+td .dom i { color: var(--green); font-size: 12px; }
+</style></head><body><div class="stage">
+<div class="glow"></div>
+<div class="card main">
+ <div class="win-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="title">CloudMate SSL Manager</span></div>
+ <div class="body">
+  <div class="side"><div class="brand"><span><i class="fa-solid fa-shield-halved"></i></span> SSL</div><div class="nav on"><i class="fa-solid fa-gauge-high"></i>Overview</div><div class="nav"><i class="fa-solid fa-certificate"></i>Certificates</div><div class="nav"><i class="fa-solid fa-globe"></i>Domains</div><div class="nav"><i class="fa-solid fa-clipboard-check"></i>Validation</div><div class="nav"><i class="fa-solid fa-rotate"></i>Renewals</div><div class="nav"><i class="fa-solid fa-download"></i>Installation</div><div class="nav"><i class="fa-solid fa-headset"></i>Support</div></div>
+  <div class="content">
+   <div class="head"><h3>Overview</h3><span class="btn"><i class="fa-solid fa-plus"></i>New Certificate</span></div>
+   <div class="stats"><div class="stat"><div class="row"><span class="ico green"><i class="fa-solid fa-lock"></i></span><div><div class="label">HTTPS traffic</div><div class="value">100%</div></div></div><div class="bar green"><span style="width:100%"></span></div></div><div class="stat"><div class="row"><span class="ico "><i class="fa-solid fa-key"></i></span><div><div class="label">Encryption</div><div class="value">256-bit</div></div></div><div class="bar "><span style="width:100%"></span></div></div><div class="stat"><div class="row"><span class="ico purple"><i class="fa-solid fa-certificate"></i></span><div><div class="label">Certificates</div><div class="value">2 active</div></div></div><div class="bar purple"><span style="width:100%"></span></div></div></div>
+   <div class="chart">
+    <div class="row"><strong style="font-size:13.5px">Website connections</strong><div class="legend"><span><b class="g"></b>Encrypted (HTTPS)</span><span><b style="background:#f5a742"></b>Unencrypted</span></div></div>
+    <svg viewBox="0 0 600 120" width="100%" height="120">
+     <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34c77b" stop-opacity=".32"/><stop offset="1" stop-color="#34c77b" stop-opacity="0"/></linearGradient></defs>
+     <g stroke="#edf2f8"><line x1="0" y1="30" x2="600" y2="30"/><line x1="0" y1="65" x2="600" y2="65"/><line x1="0" y1="100" x2="600" y2="100"/></g>
+     <path d="M0 92 C45 88 70 66 115 66 S175 80 215 68 S275 34 320 40 S385 62 430 46 S520 14 600 20 V120 H0Z" fill="url(#a)"/><path d="M0 92 C45 88 70 66 115 66 S175 80 215 68 S275 34 320 40 S385 62 430 46 S520 14 600 20" fill="none" stroke="#12ad5a" stroke-width="3"/>
+     <path d="M0 60 C50 64 80 82 125 86 S220 92 270 100 S380 110 440 113 S550 116 600 116" fill="none" stroke="#f5a742" stroke-width="2.5" stroke-dasharray="6 5"/>
+    </svg>
+   </div>
+   <table><tr><th>Domain</th><th>Type</th><th>Validation</th><th>Status</th></tr><tr><td><span class="dom"><i class="fa-solid fa-lock"></i><strong>yourbusiness.in</strong></span></td><td><span class="tag purple">OV</span></td><td>Organisation</td><td><span class="pill">Secure</span></td></tr><tr><td><span class="dom"><i class="fa-solid fa-lock"></i><strong>*.yourstore.in</strong></span></td><td><span class="tag ">Wildcard</span></td><td>Domain</td><td><span class="pill">Secure</span></td></tr></table>
+  </div>
+ </div>
+</div>
+<div class="chip" style="right:22px;top:12px"><span class="ico solid"><i class="fa-solid fa-bolt"></i></span><div>Certificate issued<small>DV ready in minutes</small></div></div>
+<div class="chip" style="right:20px;top:597px"><span class="ico teal"><i class="fa-solid fa-magnifying-glass-chart"></i></span><div>Better for SEO<small>HTTPS is a ranking signal</small></div></div>
+<div class="chip" style="left:14px;top:548px"><span class="ico green"><i class="fa-solid fa-lock"></i></span><div>Connection secure<small>Every visit encrypted</small></div></div></div></body></html>

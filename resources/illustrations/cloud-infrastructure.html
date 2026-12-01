@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.stage { width: 1100px; height: 720px; }
+.zone { position: absolute; left: 60px; top: 250px; width: 980px; height: 260px; border: 2px dashed #b9d4f1; border-radius: 26px; background: rgba(232, 242, 253, .55); }
+.zone-label { position: absolute; left: 86px; top: 232px; padding: 6px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--blue); display: flex; gap: 8px; align-items: center; }
+.node { position: absolute; padding: 16px 18px; width: 250px; }
+.node h4 { font-size: 15px; margin-bottom: 2px; }
+.node .row { margin-bottom: 12px; }
+.meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 500; margin: 10px 0 6px; }
+.users { left: 420px; top: 0px; width: 260px; text-align: center; padding: 18px; }
+.users .faces { display: flex; justify-content: center; margin-bottom: 10px; }
+.users .faces span { width: 40px; height: 40px; margin-left: -8px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; color: #fff; font-size: 15px; }
+.lb { left: 370px; top: 150px; width: 360px; display: flex; gap: 12px; align-items: center; }
+.n1 { left: 100px; top: 300px; } .n2 { left: 425px; top: 300px; } .n3 { left: 750px; top: 300px; }
+.store { left: 230px; top: 600px; width: 290px; }
+.backup { left: 580px; top: 600px; width: 290px; }
+svg.wires { position: absolute; inset: 0; }
+</style></head><body><div class="stage">
+<svg class="wires" width="1100" height="860" fill="none" stroke="#0878d4" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round">
+  <path d="M550 112 V150"/>
+  <path d="M550 222 V260 H225 V300 M550 260 V300 M550 260 H875 V300"/>
+  <path d="M225 462 V560 H375 V600 M550 462 V560 M875 462 V560 H725 V600 M375 560 H725" stroke="#34c77b"/>
+</svg>
+<div class="zone"></div>
+<div class="zone-label"><i class="fa-solid fa-cloud"></i> CloudMate cloud network</div>
+
+<div class="card node users">
+  <div class="faces"><span style="background:#0878d4"><i class="fa-solid fa-user"></i></span><span style="background:#7c4dcc"><i class="fa-solid fa-user"></i></span><span style="background:#0e8f87"><i class="fa-solid fa-user"></i></span><span style="background:#f08c00"><i class="fa-solid fa-cart-shopping"></i></span></div>
+  <h4>Your visitors</h4>
+</div>
+<div class="card node lb"><span class="ico solid"><i class="fa-solid fa-shuffle"></i></span><div class="grow"><h4>Load balancer</h4><div class="label">Traffic shared across servers</div></div><span class="pill">Healthy</span></div>
+
+<div class="card node n1"><div class="row"><span class="ico"><i class="fa-solid fa-server"></i></span><div class="grow"><h4>web-01</h4><div class="label">2 vCPU · 4 GB RAM</div></div></div><div class="meta"><span>CPU</span><span>28%</span></div><div class="bar"><span style="width:28%"></span></div><div class="meta"><span>Memory</span><span>46%</span></div><div class="bar purple"><span style="width:46%"></span></div></div>
+<div class="card node n2"><div class="row"><span class="ico"><i class="fa-solid fa-server"></i></span><div class="grow"><h4>web-02</h4><div class="label">2 vCPU · 4 GB RAM</div></div></div><div class="meta"><span>CPU</span><span>35%</span></div><div class="bar"><span style="width:35%"></span></div><div class="meta"><span>Memory</span><span>51%</span></div><div class="bar purple"><span style="width:51%"></span></div></div>
+<div class="card node n3"><div class="row"><span class="ico purple"><i class="fa-solid fa-database"></i></span><div class="grow"><h4>database-01</h4><div class="label">4 vCPU · 8 GB RAM</div></div></div><div class="meta"><span>CPU</span><span>22%</span></div><div class="bar"><span style="width:22%"></span></div><div class="meta"><span>Memory</span><span>63%</span></div><div class="bar purple"><span style="width:63%"></span></div></div>
+
+<div class="card node store"><div class="row" style="margin:0"><span class="ico green"><i class="fa-solid fa-hard-drive"></i></span><div class="grow"><h4>NVMe SSD storage</h4><div class="label">Fast reads and writes</div></div></div></div>
+<div class="card node backup"><div class="row" style="margin:0"><span class="ico teal"><i class="fa-solid fa-clock-rotate-left"></i></span><div class="grow"><h4>Backups</h4><div class="label">Restore points ready</div></div><i class="fa-solid fa-circle-check" style="color:var(--green);font-size:20px"></i></div></div>
+</div></body></html>

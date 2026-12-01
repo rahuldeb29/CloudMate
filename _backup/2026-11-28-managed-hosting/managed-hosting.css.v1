@@ -1,0 +1,254 @@
+/* =====================================================
+   MANAGED HOSTING PAGE (pages/managed-hosting.blade.php)
+   Builds on ssl-domains.css (.cmds design system) and company.css (.cmco hero card).
+   Only the pieces that page doesn't already have live here.
+===================================================== */
+
+/* 02. What we manage: 4-column task cards */
+
+.cmmh-task-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cmmh-task {
+    padding: 24px 22px;
+    border: 1px solid #e2eaf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(16, 32, 61, 0.04);
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.2s;
+}
+
+.cmmh-task:hover {
+    border-color: #bcd8f7;
+    box-shadow: 0 14px 30px rgba(16, 32, 61, 0.08);
+    transform: translateY(-2px);
+}
+
+.cmmh-task-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border-radius: 11px;
+    background: #e7f2ff;
+    color: var(--blue);
+    font-size: 18px;
+}
+
+.cmmh-task h3 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cmmh-task p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 03. Choose a server */
+
+.cmmh-server-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.cmmh-server {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px;
+    border: 1px solid #e2eaf4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(16, 32, 61, 0.05);
+}
+
+.cmmh-server.is-featured {
+    border: 2px solid var(--blue);
+    box-shadow: 0 18px 40px rgba(22, 136, 232, 0.14);
+}
+
+.cmmh-server-tag {
+    position: absolute;
+    top: -13px;
+    left: 28px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.cmmh-server-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #1688e8, #3b82f6);
+    color: #fff;
+    font-size: 21px;
+}
+
+.cmmh-server h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.cmmh-server p {
+    flex: 1;
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.cmmh-server-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+/* 04. Managed vs unmanaged table */
+
+.cmmh-compare-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border: 1px solid #e2eaf4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(16, 32, 61, 0.05);
+}
+
+.cmmh-compare {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cmmh-compare th,
+.cmmh-compare td {
+    padding: 15px 22px;
+    border-bottom: 1px solid #eef2f7;
+    text-align: center;
+}
+
+.cmmh-compare tbody tr:last-child th,
+.cmmh-compare tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.cmmh-compare thead th {
+    background: #f6f9fd;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.cmmh-compare th[scope="row"],
+.cmmh-compare thead th:first-child {
+    color: var(--navy);
+    font-weight: 600;
+    text-align: left;
+}
+
+.cmmh-compare .is-managed {
+    background: #f2f8ff;
+}
+
+.cmmh-compare thead th.is-managed {
+    background: var(--blue);
+    color: #fff;
+}
+
+.cmmh-yes {
+    color: var(--green);
+    font-size: 18px;
+}
+
+.cmmh-no {
+    color: #b5c2d3;
+}
+
+.cmmh-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.cmmh-compare td.is-managed .cmmh-note {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .cmmh-task-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .cmmh-server-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cmmh-task-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Fit all three columns on a phone so "Managed" is always visible */
+    .cmmh-compare {
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .cmmh-compare th,
+    .cmmh-compare td {
+        padding: 12px 10px;
+    }
+
+    .cmmh-compare thead th {
+        font-size: 10px;
+        letter-spacing: 0.02em;
+    }
+
+    .cmmh-compare td,
+    .cmmh-compare thead th:not(:first-child) {
+        width: 82px;
+    }
+
+    .cmmh-note {
+        font-size: 11px;
+    }
+}

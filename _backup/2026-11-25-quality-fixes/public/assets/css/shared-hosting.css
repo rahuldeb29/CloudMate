@@ -1,0 +1,2296 @@
+.cmsh-page {
+    --blue: #0e75d9;
+    --blue-dark: #0a5fb4;
+    --blue-soft: #eaf3fd;
+    --ink: var(--brand-ink);
+    --muted: #55657d;
+    --line: #e1e8f1;
+    --surface: #f5f8fc;
+    --green: #12a150;
+    --radius: 12px;
+    --shadow:
+        0 1px 2px rgba(16, 32, 61, 0.05), 0 8px 24px rgba(16, 32, 61, 0.06);
+
+    font-family: "Poppins", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fff;
+}
+
+.cmsh-page *,
+.cmsh-page *::before,
+.cmsh-page *::after {
+    box-sizing: border-box;
+}
+
+.cmsh-page :where(h1, h2, h3, p, ul) {
+    margin: 0;
+}
+
+.cmsh-page ul {
+    padding: 0;
+    list-style: none;
+}
+
+.cmsh-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cmsh-container {
+    width: min(1460px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.cmsh-section {
+    padding: 80px 0;
+}
+
+.cmsh-section-tint {
+    background: var(--surface);
+}
+
+.cmsh-centered {
+    text-align: center;
+}
+
+.cmsh-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.cmsh-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Section headings */
+
+.cmsh-heading {
+    max-width: 640px;
+    margin-bottom: 40px;
+}
+
+.cmsh-heading.cmsh-centered {
+    margin-inline: auto;
+}
+
+.cmsh-heading h2,
+.cmsh-features-copy h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.cmsh-heading p {
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+/* 2. BUTTONS
+  */
+
+.cmsh-page .cmsh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.cmsh-page .cmsh-btn-primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.cmsh-page .cmsh-btn-primary:hover {
+    background: var(--blue-dark);
+}
+
+.cmsh-page .cmsh-btn-outline {
+    background: #fff;
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.cmsh-page .cmsh-btn-outline:hover {
+    background: var(--blue-soft);
+}
+
+.cmsh-page .cmsh-btn-white {
+    background: #fff;
+    color: var(--ink);
+}
+
+.cmsh-page .cmsh-btn-white:hover {
+    background: var(--blue-soft);
+}
+
+/* 3. PROMO BAR
+   ---------------------------------------------------------- */
+
+.cmsh-promo {
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+}
+
+.cmsh-promo-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding-block: 10px;
+}
+
+.cmsh-promo-inner span {
+    color: #c9d6ea;
+}
+
+.cmsh-promo-inner a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 4. HERO
+   ---------------------------------------------------------- */
+
+.cmsh-hero {
+    padding: 28px 0 72px;
+    background: var(--surface);
+    overflow: hidden; /* changed from overflow-x: clip */
+}
+
+.cmsh-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.cmsh-hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.cmsh-hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 520px;
+}
+
+.cmsh-hero-visual img {
+    display: block;
+    width: min(100%, 860px);
+    max-width: none;
+    height: auto;
+    margin: 0;
+    transform: translateX(30px) scale(1.08);
+    transform-origin: center right;
+}
+
+.cmsh-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.cmsh-breadcrumb a:hover {
+    color: var(--blue);
+}
+
+.cmsh-breadcrumb [aria-current] {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+
+
+.cmsh-hero h1 {
+    max-width: 580px;
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+.cmsh-hero h1 span {
+    color: var(--blue);
+}
+
+.cmsh-hero-description {
+    max-width: 500px;
+    margin: 18px 0 32px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.cmsh-hero-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    max-width: 460px;
+    margin-bottom: 36px;
+}
+
+.cmsh-hero-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cmsh-hero-benefits i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--blue);
+    font-size: 16px;
+}
+
+.cmsh-hero-benefits strong,
+.cmsh-hero-benefits small {
+    display: block;
+    line-height: 1.3;
+}
+
+.cmsh-hero-benefits strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cmsh-hero-benefits small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+
+/* 5. VALUE STRIP
+   ---------------------------------------------------------- */
+
+.cmsh-value-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: -32px;
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.cmsh-value-strip li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cmsh-value-strip li + li {
+    border-left: 1px solid var(--line);
+}
+
+.cmsh-value-strip i {
+    color: var(--blue);
+    font-size: 18px;
+}
+
+/* 6. PRICING
+   ---------------------------------------------------------- */
+
+/* ==========================================================
+   CLOUDMATE — SHARED HOSTING
+   PREMIUM PRICING SECTION
+   ========================================================== */
+
+.cmsh-page .cmsh-pricing-section {
+    --pricing-blue: var(--brand-blue);
+    --pricing-blue-dark: var(--brand-blue-dark);
+    --pricing-navy: var(--brand-ink);
+    --pricing-muted: #60738f;
+    --pricing-line: #d9e4f2;
+    --pricing-green: #10bd78;
+
+    position: relative;
+
+    padding: 75px 0 70px;
+
+    background: #f3f7fc;
+
+    scroll-margin-top: 100px;
+}
+
+.cmsh-page .cmsh-pricing-section > .cmsh-container {
+    max-width: 1480px;
+}
+
+/* ==========================================================
+   SECTION HEADING
+   ========================================================== */
+
+.cmsh-page .cmsh-pricing-section .cmsh-heading {
+    max-width: 900px;
+
+    margin: 0 auto 28px;
+
+    text-align: center;
+}
+
+.cmsh-page .cmsh-pricing-section .cmsh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 17px;
+
+    margin-bottom: 16px;
+
+    background: #e2eefc;
+    color: var(--pricing-blue);
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.05em;
+}
+
+.cmsh-page .cmsh-pricing-section h2 {
+    margin: 0;
+
+    color: var(--pricing-navy);
+
+    font-size: clamp(28px, 2.8vw, 39px);
+    font-weight: 700;
+
+    letter-spacing: -0.045em;
+    line-height: 1.25;
+}
+
+.cmsh-page .cmsh-pricing-section .cmsh-heading p {
+    margin-top: 12px;
+
+    color: var(--pricing-muted);
+
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* ==========================================================
+   MONTHLY / YEARLY BILLING TOGGLE
+   ========================================================== */
+
+.cmsh-page .cmsh-billing-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 30px 0 40px;
+}
+
+.cmsh-page .cmsh-billing-toggle {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+    padding: 5px;
+
+    background: #f8fbff;
+
+    border: 1px solid #ccdced;
+    border-radius: 50px;
+}
+
+.cmsh-page .cmsh-billing-option {
+    appearance: none;
+
+    position: relative;
+
+    min-width: 130px;
+    min-height: 40px;
+
+    padding: 9px 24px;
+
+    background: transparent;
+    color: var(--pricing-navy);
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cmsh-page .cmsh-billing-option:hover {
+    background: #e9f2fc;
+}
+
+.cmsh-page .cmsh-billing-option.is-active {
+    background: #088cf0;
+    color: #ffffff;
+
+    box-shadow: 0 4px 10px rgba(8, 120, 212, 0.15);
+}
+
+.cmsh-page .cmsh-saving-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-inline: 3px;
+
+    padding: 7px 13px;
+
+    background: #d7f7e6;
+    color: #147b46;
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* ==========================================================
+   PRICING GRID
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 16px;
+
+    width: 100%;
+    margin-inline: auto;
+}
+
+/* ==========================================================
+   PLAN CARDS
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-card {
+    --plan-accent: var(--brand-blue);
+    --plan-accent-dark: var(--brand-blue-dark);
+    --plan-soft: #e9f3fd;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 10px rgba(16, 32, 61, 0.025);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.cmsh-page .cmsh-plan-card:hover {
+    border-color: var(--plan-accent);
+
+    box-shadow: 0 14px 30px rgba(16, 32, 61, 0.09);
+
+    transform: translateY(-4px);
+}
+
+/* Bronze plan */
+
+.cmsh-page .cmsh-plan-bronze {
+    --plan-accent: var(--brand-blue);
+    --plan-accent-dark: var(--brand-blue-dark);
+    --plan-soft: #e9f3fd;
+}
+
+/* E-Commerce plan */
+
+.cmsh-page .cmsh-plan-ecommerce {
+    --plan-accent: var(--brand-blue);
+    --plan-accent-dark: var(--brand-blue-dark);
+    --plan-soft: #e6f1fd;
+
+    border-color: #72b5f3;
+}
+
+/* Elite plan */
+
+.cmsh-page .cmsh-plan-elite {
+    --plan-accent: #8056d9;
+    --plan-accent-dark: #6840bf;
+    --plan-soft: #f0eafd;
+
+    border-color: #ded2f3;
+}
+
+/* Alpha plan */
+
+.cmsh-page .cmsh-plan-alpha {
+    --plan-accent: #138b78;
+    --plan-accent-dark: #08705f;
+    --plan-soft: #e2f5f0;
+
+    border-color: #cee7df;
+}
+
+/* Most popular plan */
+
+.cmsh-page .cmsh-plan-card.is-popular {
+    border: 1.5px solid var(--brand-blue);
+
+    box-shadow: 0 8px 25px rgba(8, 120, 212, 0.1);
+}
+
+/* ==========================================================
+   FULL WIDTH COLOURED RIBBONS
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-ribbon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 9px 12px;
+
+    background: var(--plan-accent);
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.045em;
+    line-height: 1.5;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.cmsh-page .cmsh-plan-ecommerce .cmsh-plan-ribbon {
+    background: linear-gradient(110deg, var(--brand-blue), #1295f5);
+}
+
+.cmsh-page .cmsh-plan-elite .cmsh-plan-ribbon {
+    background: linear-gradient(110deg, #7547ce, #9364e2);
+}
+
+.cmsh-page .cmsh-plan-alpha .cmsh-plan-ribbon {
+    background: linear-gradient(110deg, #087d6b, #1ba18b);
+}
+
+/* Reserve equal space for the Bronze card */
+
+.cmsh-page .cmsh-ribbon-empty {
+    background: transparent;
+    color: transparent;
+}
+
+/* ==========================================================
+   CARD BODY
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 24px 24px 30px;
+}
+
+/* ==========================================================
+   PLAN TITLE AND DESCRIPTION
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-header {
+    min-height: 87px;
+
+    margin-bottom: 18px;
+}
+
+.cmsh-page .cmsh-plan-card h3 {
+    margin: 0 0 8px;
+
+    color: var(--pricing-navy);
+
+    font-size: 22px;
+    font-weight: 600;
+
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+}
+
+.cmsh-page .cmsh-plan-description {
+    min-height: 0;
+
+    margin: 0;
+
+    color: var(--pricing-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.65;
+}
+
+/* ==========================================================
+   PLAN PRICE
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-price {
+    display: flex;
+    align-items: baseline;
+
+    flex-wrap: nowrap;
+
+    gap: 5px;
+
+    margin: 0 0 12px;
+    padding: 0;
+
+    border: none;
+
+    white-space: nowrap;
+}
+
+.cmsh-page .cmsh-price-value {
+    color: var(--pricing-navy);
+
+    font-size: clamp(27px, 2.65vw, 39px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    letter-spacing: -0.055em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.cmsh-page .cmsh-price-period {
+    margin: 0;
+
+    color: #435b7c;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ==========================================================
+   BILLING BADGES
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-billing {
+    min-height: 28px;
+
+    margin-bottom: 16px;
+}
+
+.cmsh-page .cmsh-billing-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+
+    background: #eaf0f5;
+    color: var(--brand-ink-soft);
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.cmsh-page .cmsh-billing-badge.is-yearly {
+    background: #dff6e9;
+    color: #167547;
+}
+
+/* ==========================================================
+   PLAN CTA BUTTONS
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 45px;
+
+    margin: 0;
+    padding: 12px 10px;
+
+    background: var(--brand-blue);
+    color: #ffffff;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cmsh-page .cmsh-plan-cta svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+}
+
+.cmsh-page .cmsh-plan-cta:hover {
+    background: var(--brand-blue-dark);
+    color: #ffffff;
+
+    box-shadow: 0 5px 12px rgba(8, 120, 212, 0.18);
+}
+
+.cmsh-page .cmsh-plan-cta:hover svg {
+    transform: translateX(3px);
+}
+
+/* ==========================================================
+   DIVIDER BELOW CTA
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 23px 0;
+
+    background: var(--brand-line);
+}
+
+/* ==========================================================
+   FEATURE GROUPS
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-feature-group {
+    margin-bottom: 23px;
+}
+
+.cmsh-page .cmsh-plan-feature-group:last-child {
+    margin-bottom: 0;
+}
+
+.cmsh-page .cmsh-plan-feature-group h4 {
+    margin: 0 0 13px;
+
+    color: var(--pricing-navy);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   FEATURE LIST
+   ========================================================== */
+
+.cmsh-page .cmsh-plan-features {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.cmsh-page .cmsh-plan-features li {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--brand-ink-soft);
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+.cmsh-page .cmsh-feature-label {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   GREEN CIRCULAR CHECKMARK
+   ========================================================== */
+
+.cmsh-page .cmsh-feature-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 14px;
+    height: 14px;
+
+    flex: 0 0 14px;
+
+    margin-top: 2px;
+
+    background: #0bc77b;
+    color: #ffffff;
+
+    border-radius: 50%;
+}
+
+.cmsh-page .cmsh-feature-check svg {
+    display: block;
+
+    width: 10px;
+    height: 10px;
+}
+
+/* ==========================================================
+   FEATURE INFORMATION ICON
+   ========================================================== */
+
+.cmsh-page .cmsh-feature-info {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 16px;
+
+    background: #ebf0f5;
+    color: #71839b;
+
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: help;
+}
+
+/* ==========================================================
+   TOOLTIP
+   ========================================================== */
+
+.cmsh-page .cmsh-feature-tooltip {
+    position: absolute;
+
+    right: -5px;
+    bottom: calc(100% + 10px);
+
+    z-index: 20;
+
+    width: 190px;
+
+    padding: 11px 13px;
+
+    background: #142542;
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    box-shadow: 0 8px 20px rgba(16, 32, 61, 0.16);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.65;
+
+    text-align: left;
+
+    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(4px);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+.cmsh-page .cmsh-feature-tooltip::after {
+    content: "";
+
+    position: absolute;
+
+    right: 9px;
+    top: 100%;
+
+    width: 0;
+    height: 0;
+
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #142542;
+}
+
+.cmsh-page .cmsh-feature-info:hover .cmsh-feature-tooltip,
+.cmsh-page .cmsh-feature-info:focus .cmsh-feature-tooltip {
+    visibility: visible;
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+/* ==========================================================
+   GST AND BILLING NOTE
+   ========================================================== */
+
+.cmsh-page .cmsh-tax-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 8px;
+
+    max-width: 900px;
+
+    margin: 27px auto 0;
+
+    color: #60738f;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.cmsh-page .cmsh-tax-note svg {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin-top: 2px;
+
+    color: var(--brand-blue);
+}
+
+/* ==========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================== */
+
+.cmsh-page .cmsh-billing-option:focus-visible,
+.cmsh-page .cmsh-plan-cta:focus-visible,
+.cmsh-page .cmsh-feature-info:focus-visible {
+    outline: 3px solid #8bc5ff;
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   SMALLER DESKTOP
+   ========================================================== */
+
+@media (max-width: 1350px) {
+    .cmsh-page .cmsh-plan-body {
+        padding: 22px 20px 26px;
+    }
+
+    .cmsh-page .cmsh-plan-card h3 {
+        font-size: 20px;
+    }
+
+    .cmsh-page .cmsh-plan-description {
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-plan-features li {
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-price-value {
+        font-size: 33px;
+    }
+}
+
+/* ==========================================================
+   TABLET
+   ========================================================== */
+
+@media (max-width: 1100px) {
+    .cmsh-page .cmsh-plan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 22px;
+
+        max-width: 850px;
+    }
+
+    .cmsh-page .cmsh-plan-body {
+        padding: 26px;
+    }
+
+    .cmsh-page .cmsh-plan-card h3 {
+        font-size: 23px;
+    }
+
+    .cmsh-page .cmsh-price-value {
+        font-size: 38px;
+    }
+
+    .cmsh-page .cmsh-plan-description,
+    .cmsh-page .cmsh-plan-features li {
+        font-size: 12px;
+    }
+
+    .cmsh-page .cmsh-pricing-section {
+        padding: 55px 0;
+    }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .cmsh-page .cmsh-pricing-section {
+        padding: 40px 0 45px;
+    }
+
+    .cmsh-page .cmsh-pricing-section .cmsh-heading {
+        margin-bottom: 22px;
+    }
+
+    .cmsh-page .cmsh-pricing-section h2 {
+        font-size: 28px;
+    }
+
+    .cmsh-page .cmsh-pricing-section .cmsh-heading p {
+        font-size: 13px;
+    }
+
+    .cmsh-page .cmsh-billing-wrapper {
+        margin: 23px 0 28px;
+    }
+
+    .cmsh-page .cmsh-billing-toggle {
+        max-width: 100%;
+        gap: 3px;
+    }
+
+    .cmsh-page .cmsh-billing-option {
+        min-width: 95px;
+        min-height: 38px;
+
+        padding: 8px 16px;
+
+        font-size: 12px;
+    }
+
+    .cmsh-page .cmsh-saving-badge {
+        padding: 6px 8px;
+
+        font-size: 9px;
+        white-space: normal;
+    }
+
+    .cmsh-page .cmsh-plan-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 440px;
+
+        gap: 24px;
+    }
+
+    .cmsh-page .cmsh-plan-body {
+        padding: 24px;
+    }
+
+    .cmsh-page .cmsh-plan-header {
+        min-height: 0;
+
+        margin-bottom: 25px;
+    }
+
+    .cmsh-page .cmsh-ribbon-empty {
+        display: none;
+    }
+
+    .cmsh-page .cmsh-price-value {
+        font-size: 36px;
+    }
+
+    .cmsh-page .cmsh-plan-features li {
+        font-size: 13px;
+    }
+
+    .cmsh-page .cmsh-tax-note {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .cmsh-page .cmsh-plan-card,
+    .cmsh-page .cmsh-plan-cta,
+    .cmsh-page .cmsh-billing-option,
+    .cmsh-page .cmsh-feature-tooltip {
+        transition: none;
+    }
+
+    .cmsh-page .cmsh-plan-card:hover {
+        transform: none;
+    }
+}
+
+/* 7. FEATURES
+   ---------------------------------------------------------- */
+
+.cmsh-features-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: center;
+}
+
+.cmsh-features-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cmsh-features-copy > p {
+    margin: 10px 0 32px;
+    color: var(--muted);
+}
+
+.cmsh-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+}
+
+.cmsh-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.cmsh-benefit-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 17px;
+}
+
+.cmsh-benefit h3 {
+    margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.cmsh-benefit p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* 8. COMPARISON TABLE
+   ---------------------------------------------------------- */
+
+/* ==========================================================
+   CLOUDMATE — SHARED HOSTING
+   PREMIUM PLAN COMPARISON TABLE
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-section {
+    --compare-blue: var(--brand-blue);
+    --compare-blue-dark: #0665b5;
+    --compare-navy: var(--brand-ink);
+    --compare-muted: var(--brand-muted);
+    --compare-line: #e4eaf1;
+    --compare-green: #00b981;
+
+    position: relative;
+
+    padding: 75px 0 65px;
+
+    background: #f4f7fb;
+
+    scroll-margin-top: 100px;
+}
+
+.cmsh-page .cmsh-compare-section > .cmsh-container {
+    max-width: 1460px;
+}
+
+/* ==========================================================
+   SECTION HEADING
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-heading {
+    max-width: 950px;
+
+    margin: 0 auto 42px;
+
+    text-align: center;
+}
+
+.cmsh-page .cmsh-compare-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 18px;
+
+    margin-bottom: 17px;
+
+    background: #e1edfc;
+    color: var(--compare-blue);
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.cmsh-page .cmsh-compare-heading h2 {
+    margin: 0 0 14px;
+
+    color: var(--compare-navy);
+
+    font-size: clamp(28px, 2.8vw, 40px);
+    font-weight: 700;
+
+    line-height: 1.25;
+    letter-spacing: -0.045em;
+}
+
+.cmsh-page .cmsh-compare-heading p {
+    max-width: 720px;
+
+    margin: 0 auto;
+
+    color: var(--compare-muted);
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.75;
+}
+
+/* ==========================================================
+   TABLE OUTER CONTAINER
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-scroll {
+    position: relative;
+
+    width: 100%;
+
+    margin-inline: auto;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe4ef;
+    border-radius: 17px;
+
+    box-shadow: 0 8px 28px rgba(16, 32, 61, 0.035);
+
+    scrollbar-width: thin;
+    scrollbar-color: #b5cce4 #f0f5fa;
+}
+
+/* ==========================================================
+   TABLE STRUCTURE
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table {
+    width: 100%;
+    min-width: 1050px;
+
+    margin: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+
+    background: #ffffff;
+    color: var(--compare-navy);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.cmsh-page .cmsh-compare-feature-col {
+    width: 24%;
+}
+
+.cmsh-page .cmsh-compare-plan-col {
+    width: 19%;
+}
+
+.cmsh-page .cmsh-compare-table th,
+.cmsh-page .cmsh-compare-table td {
+    position: relative;
+
+    padding: 17px 16px;
+
+    border: none;
+    border-bottom: 1px solid #e9eef4;
+
+    text-align: center;
+    vertical-align: middle;
+
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   FIRST COLUMN — CORE FEATURES
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table tr > th:first-child {
+    padding-left: 25px;
+
+    background: #f3f6fa;
+    color: #233b58;
+
+    text-align: left;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-right: 1px solid #e6ecf3;
+}
+
+.cmsh-page .cmsh-compare-table thead .cmsh-compare-core-heading {
+    background: #eef3f8;
+
+    color: var(--compare-navy);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   PLAN HEADERS
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table thead th {
+    height: 125px;
+
+    padding: 12px 15px 22px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5ebf3;
+}
+
+.cmsh-page .cmsh-compare-plan-heading {
+    position: relative;
+}
+
+.cmsh-page .cmsh-compare-plan-name {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: var(--compare-navy);
+
+    font-size: 21px;
+    font-weight: 700;
+
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+}
+
+.cmsh-page .cmsh-compare-description {
+    display: block;
+
+    color: #718198;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   RECOMMENDED BADGE
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-badge-space {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 25px;
+
+    margin-bottom: 9px;
+}
+
+.cmsh-page .cmsh-compare-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 15px;
+
+    background: var(--compare-blue);
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 0.055em;
+    line-height: 1.4;
+
+    text-transform: uppercase;
+
+    box-shadow: 0 3px 9px rgba(8, 120, 212, 0.13);
+}
+
+/* ==========================================================
+   STARTING PRICE ROW
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table .cmsh-compare-price-row th,
+.cmsh-page .cmsh-compare-table .cmsh-compare-price-row td {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.cmsh-page .cmsh-compare-table .cmsh-compare-price-row th {
+    font-weight: 600;
+}
+
+.cmsh-page .cmsh-compare-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 4px;
+
+    white-space: nowrap;
+}
+
+.cmsh-page .cmsh-compare-price strong {
+    color: var(--compare-navy);
+
+    font-size: clamp(23px, 2vw, 29px);
+    font-weight: 700;
+
+    letter-spacing: -0.045em;
+    line-height: 1.25;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.cmsh-page .cmsh-compare-price > span {
+    color: var(--compare-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.cmsh-page .cmsh-compare-billing {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #718198;
+
+    font-size: 10px;
+    font-weight: 400;
+}
+
+/* ==========================================================
+   FEATURE ROWS
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table .cmsh-compare-feature-row th,
+.cmsh-page .cmsh-compare-table .cmsh-compare-feature-row td {
+    height: 51px;
+
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.cmsh-page .cmsh-compare-feature-row td {
+    background: #ffffff;
+}
+
+.cmsh-page .cmsh-compare-value {
+    color: #526781;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================
+   INCLUDED FEATURES — INLINE SVG CHECKMARKS
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-included {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #526781;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.5;
+}
+
+.cmsh-page .cmsh-compare-included svg {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 16px;
+
+    color: var(--compare-green);
+
+    stroke-width: 2;
+}
+
+/* ==========================================================
+   HIGHLIGHTED E-COMMERCE COLUMN
+
+   Continuous blue outline similar to the reference.
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table .cmsh-compare-popular {
+    position: relative;
+
+    background: #f6faff;
+
+    border-left: 2px solid var(--brand-blue);
+    border-right: 2px solid var(--brand-blue);
+}
+
+/* Rounded top border */
+
+.cmsh-page .cmsh-compare-table thead .cmsh-compare-popular {
+    background: #f6faff;
+
+    border-top: 2px solid var(--brand-blue);
+
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Highlighted plan title */
+
+.cmsh-page .cmsh-compare-popular .cmsh-compare-plan-name {
+    color: var(--compare-blue);
+}
+
+/* Highlighted price */
+
+.cmsh-page .cmsh-compare-popular .cmsh-compare-price strong {
+    color: var(--compare-blue);
+}
+
+/* Highlighted feature values */
+
+.cmsh-page .cmsh-compare-table .cmsh-compare-feature-row .cmsh-compare-popular {
+    background: #f6faff;
+}
+
+.cmsh-page .cmsh-compare-popular .cmsh-compare-value,
+.cmsh-page .cmsh-compare-popular .cmsh-compare-included {
+    color: var(--compare-navy);
+
+    font-weight: 500;
+}
+
+/* ==========================================================
+   TABLE FOOTER
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-table tfoot th,
+.cmsh-page .cmsh-compare-table tfoot td {
+    padding: 24px 18px;
+
+    background: #ffffff;
+
+    border-bottom: none;
+}
+
+.cmsh-page .cmsh-compare-table tfoot .cmsh-compare-popular {
+    background: #f6faff;
+
+    border-bottom: 2px solid var(--brand-blue);
+
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.cmsh-page .cmsh-compare-footer-label strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--compare-navy);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cmsh-page .cmsh-compare-footer-label small {
+    display: block;
+
+    color: var(--compare-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* ==========================================================
+   PLAN SELECTION BUTTONS
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    color: var(--compare-blue);
+
+    border: 1px solid #c6dcf3;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cmsh-page .cmsh-compare-btn svg {
+    display: block;
+
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+}
+
+.cmsh-page .cmsh-compare-btn:hover {
+    background: #edf5fe;
+
+    color: var(--compare-blue);
+
+    border-color: var(--compare-blue);
+}
+
+.cmsh-page .cmsh-compare-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* Recommended plan CTA */
+
+.cmsh-page .cmsh-compare-btn-primary {
+    background: var(--compare-blue);
+    color: #ffffff;
+
+    border-color: var(--compare-blue);
+
+    box-shadow: 0 5px 12px rgba(8, 120, 212, 0.15);
+}
+
+.cmsh-page .cmsh-compare-btn-primary:hover {
+    background: var(--compare-blue-dark);
+    color: #ffffff;
+
+    border-color: var(--compare-blue-dark);
+}
+
+/* ==========================================================
+   SUBTLE ROW HOVER
+   ========================================================== */
+
+@media (hover: hover) {
+    .cmsh-page .cmsh-compare-table .cmsh-compare-feature-row:hover td {
+        background: #f8fafd;
+    }
+
+    .cmsh-page .cmsh-compare-table .cmsh-compare-feature-row:hover th {
+        background: #eaf0f7;
+    }
+
+    .cmsh-page
+        .cmsh-compare-table
+        .cmsh-compare-feature-row:hover
+        .cmsh-compare-popular {
+        background: #eaf3ff;
+    }
+}
+
+/* ==========================================================
+   PRICING NOTE
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-note {
+    margin: 28px auto 0;
+
+    color: #8190a5;
+
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* ==========================================================
+   MOBILE SCROLL INDICATOR
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-scroll-hint {
+    display: none;
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
+.cmsh-page .cmsh-compare-scroll:focus-visible,
+.cmsh-page .cmsh-compare-btn:focus-visible {
+    outline: 3px solid #91c5f7;
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   SMALLER DESKTOP
+   ========================================================== */
+
+@media (max-width: 1350px) {
+    .cmsh-page .cmsh-compare-table th,
+    .cmsh-page .cmsh-compare-table td {
+        padding-inline: 12px;
+    }
+
+    .cmsh-page .cmsh-compare-table tr > th:first-child {
+        padding-left: 20px;
+    }
+
+    .cmsh-page .cmsh-compare-plan-name {
+        font-size: 19px;
+    }
+
+    .cmsh-page .cmsh-compare-value,
+    .cmsh-page .cmsh-compare-included {
+        font-size: 12px;
+    }
+
+    .cmsh-page .cmsh-compare-btn {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================================
+   TABLET
+   ========================================================== */
+
+@media (max-width: 1100px) {
+    .cmsh-page .cmsh-compare-section {
+        padding: 55px 0;
+    }
+
+    .cmsh-page .cmsh-compare-scroll {
+        border-radius: 13px;
+    }
+
+    .cmsh-page .cmsh-compare-table tr > th:first-child {
+        position: sticky;
+        left: 0;
+
+        z-index: 4;
+
+        background: #f3f6fa;
+
+        box-shadow: 4px 0 8px rgba(16, 32, 61, 0.04);
+    }
+
+    .cmsh-page .cmsh-compare-scroll-hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 9px;
+
+        margin-top: 16px;
+
+        color: var(--compare-muted);
+
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-compare-scroll-hint svg {
+        width: 18px;
+        height: 18px;
+
+        color: var(--compare-blue);
+    }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .cmsh-page .cmsh-compare-section {
+        padding: 40px 0 45px;
+    }
+
+    .cmsh-page .cmsh-compare-heading {
+        margin-bottom: 28px;
+    }
+
+    .cmsh-page .cmsh-compare-eyebrow {
+        padding: 7px 14px;
+
+        margin-bottom: 13px;
+
+        font-size: 10px;
+    }
+
+    .cmsh-page .cmsh-compare-heading h2 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+
+    .cmsh-page .cmsh-compare-heading p {
+        font-size: 13px;
+    }
+
+    .cmsh-page .cmsh-compare-table {
+        min-width: 920px;
+    }
+
+    .cmsh-page .cmsh-compare-feature-col {
+        width: 180px;
+    }
+
+    .cmsh-page .cmsh-compare-plan-col {
+        width: 185px;
+    }
+
+    .cmsh-page .cmsh-compare-table thead th {
+        height: 115px;
+    }
+
+    .cmsh-page .cmsh-compare-table tr > th:first-child {
+        padding-left: 13px;
+        padding-right: 10px;
+
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-compare-plan-name {
+        font-size: 18px;
+    }
+
+    .cmsh-page .cmsh-compare-description {
+        font-size: 10px;
+    }
+
+    .cmsh-page .cmsh-compare-badge {
+        font-size: 8px;
+    }
+
+    .cmsh-page .cmsh-compare-price strong {
+        font-size: 25px;
+    }
+
+    .cmsh-page .cmsh-compare-price > span {
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-compare-value,
+    .cmsh-page .cmsh-compare-included {
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-compare-included {
+        gap: 5px;
+    }
+
+    .cmsh-page .cmsh-compare-included svg {
+        width: 14px;
+        height: 14px;
+
+        flex-basis: 14px;
+    }
+
+    .cmsh-page .cmsh-compare-table .cmsh-compare-feature-row th,
+    .cmsh-page .cmsh-compare-table .cmsh-compare-feature-row td {
+        height: 46px;
+
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .cmsh-page .cmsh-compare-table tfoot td {
+        padding: 20px 12px;
+    }
+
+    .cmsh-page .cmsh-compare-btn {
+        min-height: 40px;
+
+        font-size: 11px;
+    }
+
+    .cmsh-page .cmsh-compare-footer-label strong {
+        font-size: 12px;
+    }
+
+    .cmsh-page .cmsh-compare-footer-label small {
+        font-size: 10px;
+    }
+
+    .cmsh-page .cmsh-compare-note {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .cmsh-page .cmsh-compare-btn,
+    .cmsh-page .cmsh-compare-btn svg {
+        transition: none;
+    }
+
+    .cmsh-page .cmsh-compare-btn:hover svg {
+        transform: none;
+    }
+}
+
+/* 9. HELP BAR
+   ---------------------------------------------------------- */
+
+.cmsh-help-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.cmsh-help-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.cmsh-help-copy {
+    flex: 1;
+}
+
+.cmsh-help-copy h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cmsh-help-copy p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 10. FINAL CTA
+   ---------------------------------------------------------- */
+
+.cmsh-final-wrap {
+    padding: 80px 0;
+}
+
+.cmsh-final-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 40px 48px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+}
+
+.cmsh-final-copy h2 {
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.cmsh-final-copy p {
+    margin-top: 8px;
+    max-width: 520px;
+    color: #c9d6ea;
+    font-size: 15px;
+}
+
+/* 11. RESPONSIVE
+   ---------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .cmsh-plan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+
+    .cmsh-features-grid {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 860px) {
+    .cmsh-section,
+    .cmsh-final-wrap {
+        padding: 60px 0;
+    }
+
+    .cmsh-hero-grid,
+    .cmsh-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmsh-hero {
+        padding-bottom: 64px;
+    }
+
+    .cmsh-breadcrumb {
+        margin-bottom: 28px;
+    }
+
+    .cmsh-hero-visual {
+        order: -1;
+    }
+
+    .cmsh-hero-visual img,
+    .cmsh-features-art img {
+        max-width: 440px;
+    }
+
+    .cmsh-features-art {
+        order: -1;
+        margin-inline: auto;
+    }
+
+    .cmsh-value-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cmsh-value-strip li:nth-child(3) {
+        border-left: 0;
+    }
+
+    .cmsh-value-strip li:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+    }
+
+    .cmsh-final-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cmsh-container {
+        width: calc(100% - 32px);
+    }
+
+    .cmsh-hero-description {
+        font-size: 16px;
+    }
+
+    .cmsh-plan-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-inline: auto;
+        gap: 32px;
+    }
+
+    .cmsh-plan-description {
+        min-height: 0;
+    }
+
+    .cmsh-benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cmsh-help-bar {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .cmsh-help-copy {
+        flex: 1 1 calc(100% - 70px);
+    }
+
+    .cmsh-page .cmsh-help-bar .cmsh-btn,
+    .cmsh-page .cmsh-final-cta .cmsh-btn {
+        width: 100%;
+    }
+}
+
+/* 12. ACCESSIBILITY
+   ---------------------------------------------------------- */
+
+.cmsh-page :is(a, [tabindex]):focus-visible {
+    outline: 3px solid #7db7f0;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmsh-page * {
+        transition: none !important;
+    }
+}
