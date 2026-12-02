@@ -13,6 +13,13 @@
 @endPushOnce
 
 @php
+    // Hero animation: an animated SVG (built-in SVG animation, plays inside a plain <img>).
+    // If the file is missing the hero shows its image from config/pages.php as before.
+    $heroAnimation = 'assets/images/wordpress-hero-animation.svg';
+    $hasHeroAnimation = is_file(public_path($heroAnimation));
+@endphp
+
+@php
     // ── Page data ────────────────────────────────────────────────────────────────
     // Prices live in config/cloudmate.php, images and copy in config/pages.php ('wordpress').
     // The markup below only loops over them.
@@ -113,7 +120,14 @@
                     </div>
                 </div>
 
-                <div class="cmwp-hero-visual">{!! $slot('hero', 'cmwp-media-hero', true) !!}</div>
+                @if ($hasHeroAnimation)
+                    <div class="cmwp-hero-visual">
+                        <img src="{{ \App\Support\Asset::url($heroAnimation) }}" class="cmwp-hero-animation" width="1000" height="566"
+                             alt="Animated illustration of a website being built" fetchpriority="high" decoding="async">
+                    </div>
+                @else
+                    <div class="cmwp-hero-visual">{!! $slot('hero', 'cmwp-media-hero', true) !!}</div>
+                @endif
             </div>
         </section>
 

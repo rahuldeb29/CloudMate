@@ -434,50 +434,85 @@
 }
 
 /* PRICE: the starting price, big (components/hero-price.blade.php) */
+/* Price and button on one row, separated from the highlights above by a hairline */
 .cm-hero-price {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 16px;
-    margin: 4px 0 28px;
-    padding: 12px 22px 12px 14px;
-    border: 1px solid var(--accent-line);
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.85);
-    box-shadow: 0 16px 34px -20px color-mix(in srgb, var(--accent) 60%, transparent);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    flex-wrap: wrap;
+    gap: 20px 36px;
+    max-width: 560px;
+    margin: 6px 0 4px;
+    padding-top: 26px;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 16%, var(--brand-line));
 }
-.cm-hero-price-icon {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    font-size: 18px;
+.cm-hero-price-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
-.cm-hero-price small {
-    display: block;
-    color: var(--brand-muted);
+.cm-hero-price-label {
+    color: var(--accent);
     font-size: 12px;
-    font-weight: 500;
-    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
 }
-.cm-hero-price strong {
-    font-family: var(--display);
+.cm-hero-price-amount {
+    display: flex;
+    align-items: baseline;
     color: var(--brand-ink);
-    font-size: clamp(34px, 3.2vw, 46px);
+    font-family: var(--display);
+    font-size: clamp(40px, 3.6vw, 52px);
     font-weight: 750;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
-.cm-hero-price strong span {
+.cm-hero-price-cur {
+    align-self: flex-start;
+    margin: 0.12em 2px 0 0;
+    font-size: 0.5em;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+.cm-hero-price-frac {
+    font-size: 0.55em;
+    letter-spacing: -0.01em;
+}
+.cm-hero-price-per {
+    margin-left: 6px;
     color: var(--brand-muted);
     font-family: "Poppins", sans-serif;
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0;
+}
+.cm-hero-price-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.cm-hero-price-note i {
+    color: var(--accent);
+    font-size: 12px;
+}
+.cm-hero-price-cta {
+    flex-shrink: 0;
+}
+@media (max-width: 600px) {
+    .cm-hero-price {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+    .cm-hero-price-cta {
+        justify-content: center;
+    }
 }
 
 /* SEARCH: the domain search is the focus */
