@@ -191,7 +191,8 @@
 
                 <div class="cmds-feature-grid cmds-feature-grid-4">
                     @foreach ($copy['included'] as [$icon, $title, $text])
-                        <article class="cmds-feature">
+                        <article class="cmds-feature cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                             <i class="{{ $icon }}" aria-hidden="true"></i>
                             <div>
                                 <h3>{{ $title }}</h3>

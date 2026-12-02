@@ -555,7 +555,7 @@
                     @endphp
 
                     <article
-                        class="cmbiz-plan-card cmbiz-plan-{{ $plan['key'] }}"
+                        class="cmbiz-plan-card cmbiz-plan-{{ $plan['key'] }} cm-scene-card"
 
                         data-plan-card="{{ $plan['key'] }}"
                         data-monthly="{{ $plan['monthly'] }}"
@@ -563,6 +563,7 @@
                         data-yearly-total="{{ $yearlyTotal }}"
                         data-monthly-url="{{ $checkoutUrl($plan, 'monthly') }}"
                         data-yearly-url="{{ $checkoutUrl($plan, 'yearly') }}">
+                        @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name']), 'place' => 'top'])
 
                         {{-- COLOURED TOP RIBBON --}}
 
@@ -782,7 +783,8 @@
 
                     @foreach ($features as $feature)
 
-                        <article class="cmbiz-feature-card">
+                        <article class="cmbiz-feature-card cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($feature['icon'], $feature['title'])])
 
                             <span class="cmbiz-feature-icon">
 
@@ -842,7 +844,8 @@
 
                 @foreach ($launchSteps as $step)
 
-                    <li class="cmbiz-step">
+                    <li class="cmbiz-step cm-scene-card">
+                        @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($step['icon'], $step['title'], 'rocket')])
 
                         <span class="cmbiz-step-number">
 
@@ -917,7 +920,8 @@
 
                 @foreach ($useCases as $case)
 
-                    <article class="cmbiz-usecase-card">
+                    <article class="cmbiz-usecase-card cm-scene-card">
+                        @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($case['icon'], $case['title'])])
 
                         <span class="cmbiz-usecase-icon">
 
@@ -1085,7 +1089,8 @@
 
                 @else
 
-                    <div class="cmbiz-advice-card">
+                    <div class="cmbiz-advice-card cm-scene-card">
+                        @include('components.card-scene', ['scene' => 'support'])
 
                         <span class="cmbiz-advice-icon">
 

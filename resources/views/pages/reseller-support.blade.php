@@ -61,7 +61,8 @@
 
                 <ol class="cmds-steps cmds-steps-cards">
                     @foreach ($copy['steps'] as [$icon, $title, $text])
-                        <li class="cmds-step">
+                        <li class="cmds-step cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'checklist')])
                             <span class="cmds-step-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>
@@ -86,7 +87,8 @@
 
                 <div class="cmco-article-list">
                     @foreach ($copy['articles'] as [$topic, $title, $url])
-                        <a href="{{ $url }}" class="cmco-article" target="_blank" rel="noopener">
+                        <a href="{{ $url }}" class="cmco-article cm-scene-card" target="_blank" rel="noopener">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $topic . ' ' . $title, 'publish')])
                             <span class="cmco-article-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
                             <span class="cmco-article-text">
                                 <small>{{ $topic }}</small>
@@ -109,7 +111,8 @@
 
                 <div class="cmco-link-grid cmco-link-grid-4">
                     @foreach ($copy['resources'] as [$icon, $title, $text, $url, $linkText])
-                        <a href="{{ $url }}" class="cmco-link-card" target="_blank" rel="noopener">
+                        <a href="{{ $url }}" class="cmco-link-card cm-scene-card" target="_blank" rel="noopener">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'publish')])
                             <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>

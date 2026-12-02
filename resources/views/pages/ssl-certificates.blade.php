@@ -128,6 +128,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- 02. WHY SSL MATTERS --}}
         <section class="cmds-section" aria-labelledby="cmds-why-ssl-title">
             <div class="cmds-container">
@@ -217,7 +220,8 @@
 
                 <div class="cmds-plan-grid">
                     @foreach ($certificates as $cert)
-                        <article @class(['cmds-plan-card', 'cmds-plan-' . $cert['key'], 'is-popular' => $cert['popular']])>
+                        <article @class(['cm-scene-card', 'cmds-plan-card', 'cmds-plan-' . $cert['key'], 'is-popular' => $cert['popular']])>
+                            @include('components.card-scene', ['scene' => 'lock', 'place' => 'top'])
                             <div class="cmds-plan-ribbon {{ $cert['ribbon'] === '' ? 'is-empty' : '' }}">{{ $cert['ribbon'] }}</div>
 
                             <div class="cmds-plan-body">
@@ -269,6 +273,11 @@
                 </p>
             </div>
         </section>
+
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.ssl-certificates'))
+            @include('components.sig-ssl-finder')
+        @endif
 
         {{-- 05. ALL CERTIFICATES (filters: assets/js/ssl-catalogue.js, same pattern as the dedicated server table) --}}
         <section class="cmds-section cmds-tint" id="cmds-all-certificates" aria-labelledby="cmds-all-title">
@@ -425,7 +434,8 @@
 
                 <div class="cmds-bento-grid">
                     @foreach ($copy['validation_bento'] as $card)
-                        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }}">
+                        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $card['label'] . ' ' . $card['title'], 'lock'), 'place' => 'top'])
                             <div class="cmds-bento-content">
                                 <span class="cmds-bento-number">{{ $card['label'] }}</span>
                                 <h3>{{ $card['title'] }}</h3>
@@ -508,7 +518,8 @@
 
                 <ol class="cmds-steps cmds-steps-cards">
                     @foreach ($copy['steps'] as [$icon, $title, $text])
-                        <li class="cmds-step">
+                        <li class="cmds-step cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'lock')])
                             <span class="cmds-step-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>

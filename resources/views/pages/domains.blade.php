@@ -72,6 +72,14 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.domains'))
+            @include('components.sig-tld-marquee')
+        @endif
+
         {{-- 02. POPULAR EXTENSIONS: two large cards, then compact cards --}}
         <section class="cmds-section" aria-labelledby="cmds-extensions-title">
             <div class="cmds-container">
@@ -83,7 +91,8 @@
 
                 <div class="cmds-tld-featured">
                     @foreach ($featured as $index => [$tld, $description, $price, , $type])
-                        <article class="cmds-tld-hero cmds-tld-hero-{{ $index + 1 }}">
+                        <article class="cmds-tld-hero cmds-tld-hero-{{ $index + 1 }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => 'domain', 'place' => 'top'])
                             <div class="cmds-tld-hero-copy">
                                 <span class="cmds-tld-hero-label">
                                     <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -111,7 +120,8 @@
 
                 <div class="cmds-tld-grid">
                     @foreach ($others as [$tld, $description, $price, , $type])
-                        <article class="cmds-tld">
+                        <article class="cmds-tld cm-scene-card">
+                            @include('components.card-scene', ['scene' => 'domain'])
                             <div class="cmds-tld-top">
                                 <h3>{{ $tld }}</h3>
                                 <span class="cmds-type-badge is-{{ strtolower($type) }}">{{ $type }}</span>
@@ -210,7 +220,8 @@
 
                 <div class="cmds-bento-grid">
                     @foreach ($copy['bento'] as $card)
-                        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }}">
+                        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $card['label'] . ' ' . $card['title'], 'domain'), 'place' => 'top'])
                             <div class="cmds-bento-content">
                                 <span class="cmds-bento-number">{{ $card['label'] }}</span>
                                 <h3>{{ $card['title'] }}</h3>
@@ -290,7 +301,8 @@
 
                         <ol class="cmds-steps">
                             @foreach ($copy['transfer_steps'] as [$title, $text])
-                                <li class="cmds-step">
+                                <li class="cmds-step cm-scene-card">
+                                    @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $title, 'migrate')])
                                     <h3>{{ $title }}</h3>
                                     <p>{{ $text }}</p>
                                 </li>
@@ -324,7 +336,8 @@
 
                 <div class="cmds-feature-grid">
                     @foreach ($copy['tips'] as [$icon, $title, $text])
-                        <article class="cmds-feature">
+                        <article class="cmds-feature cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                             <i class="{{ $icon }}" aria-hidden="true"></i>
                             <div>
                                 <h3>{{ $title }}</h3>

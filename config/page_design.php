@@ -81,7 +81,7 @@ return [
     ],
 
     'colocation' => [
-        'image' => ['hero-colocation.webp', 'A server rack with your own server highlighted, and what is included with its space'],
+        'image' => ['hero-colocation.webp', 'Colocation portal showing bandwidth, power draw, your devices and your server highlighted in its rack (sample data)'],
         'trust' => [['fa-solid fa-location-dot', 'Noida and Mumbai'], ['fa-solid fa-network-wired', '1 Gbps port'], ['fa-solid fa-right-left', '30 TB traffic a month'], $ticket],
         'popular' => '1U to 5U',
         'bento' => [['Why colocate', 'Your hardware, in a better place for it.', 'Keep the server you own and give it the power, network and space it needs.'], [

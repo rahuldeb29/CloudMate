@@ -141,7 +141,8 @@
 
                 <div class="cmds-feature-grid cmds-feature-grid-4">
                     @foreach ($copy['audiences'] as [$icon, $title, $text])
-                        <article class="cmds-feature">
+                        <article class="cmds-feature cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                             <i class="{{ $icon }}" aria-hidden="true"></i>
                             <div>
                                 <h3>{{ $title }}</h3>
@@ -266,7 +267,8 @@
 
                 <ol class="cmds-steps cmds-steps-cards cmmh-steps">
                     @foreach ($copy['steps'] as [$icon, $title, $text])
-                        <li class="cmds-step">
+                        <li class="cmds-step cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'checklist')])
                             <span class="cmds-step-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>

@@ -66,6 +66,17 @@ return [
         'status_url' => 'https://status.cloudmate.in',
     ],
 
+    // Client-area links in the site footer (same URLs as the live cloudmate.in footer).
+    'footer_links' => [
+        'login' => 'https://host.cloudmate.in/clientarea.php',
+        'services' => 'https://host.cloudmate.in/clientarea.php?action=services',
+        'invoices' => 'https://host.cloudmate.in/clientarea.php?action=invoices',
+        'register' => 'https://host.cloudmate.in/register.php',
+        'whois' => 'https://host.cloudmate.in/index.php?m=whois',
+        'speed_test' => 'https://host.cloudmate.in/internetspeed.php',
+        'affiliates' => 'https://host.cloudmate.in/affiliates.php',
+    ],
+
     /*
     | Hosting plans, one list per page. Verify prices against the live
     | billing system before publishing.

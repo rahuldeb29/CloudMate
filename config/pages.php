@@ -190,14 +190,16 @@ return [
             ],
         ],
         'use_cases' => [
+            // 'scene': animated card background (components/card-scene.blade.php)
             [
                 'icon' => 'fa-solid fa-cart-shopping',
                 'title' => 'E-commerce Stores',
                 'text' => 'Keep your online store responsive as customer demand grows.',
+                'scene' => 'commerce',
             ],
-            ['icon' => 'fa-solid fa-code', 'title' => 'SaaS Applications', 'text' => 'Deploy and scale modern software applications.'],
-            ['icon' => 'fa-solid fa-building', 'title' => 'Business Websites', 'text' => 'Host business-critical websites and digital services.'],
-            ['icon' => 'fa-solid fa-users', 'title' => 'Developers & Agencies', 'text' => 'Build, test and manage multiple client projects.'],
+            ['icon' => 'fa-solid fa-code', 'title' => 'SaaS Applications', 'text' => 'Deploy and scale modern software applications.', 'scene' => 'saas'],
+            ['icon' => 'fa-solid fa-building', 'title' => 'Business Websites', 'text' => 'Host business-critical websites and digital services.', 'scene' => 'business'],
+            ['icon' => 'fa-solid fa-users', 'title' => 'Developers & Agencies', 'text' => 'Build, test and manage multiple client projects.', 'scene' => 'agency'],
         ],
         'bento_cards' => [
             [

@@ -54,12 +54,13 @@
         <div class="pricing-grid">
 
             @foreach ($plans as $plan)
-                <article class="pricing-card {{ $plan['popular'] ? 'pricing-card-popular' : '' }}"
+                <article class="pricing-card {{ $plan['popular'] ? 'pricing-card-popular' : '' }} cm-scene-card"
                     data-plan-card="{{ $plan['key'] }}"
                     @if ($plan['price'])
                         data-monthly="{{ str_replace(',', '', $plan['price']) }}"
                         data-yearly="{{ $plan['yearly_price'] }}" data-yearly-total="{{ $plan['yearly_price'] }}"
                     @endif>
+                    @include('components.card-scene', ['scene' => 'server', 'place' => 'top'])
 
                     @if ($plan['popular'])
                         <div class="popular-label cm-shine-btn">MOST POPULAR</div>

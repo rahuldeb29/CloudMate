@@ -72,8 +72,9 @@
 
                 <div class="cmco-type-grid">
                     @foreach ($copy['types'] as $key => $type)
-                        <article class="cmco-type-card" id="cmco-type-{{ $key }}" data-type="{{ $key }}"
+                        <article class="cmco-type-card cm-scene-card" id="cmco-type-{{ $key }}" data-type="{{ $key }}"
                             data-name="{{ $type['name'] }}" data-price="{{ $inr($prices[$key]) }}" data-url="{{ route($type['route']) }}">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($type['icon'], $type['name'], 'website'), 'place' => 'top'])
                             <span class="cmco-type-match"><i class="fa-solid fa-star" aria-hidden="true"></i> Recommended for you</span>
                             <div class="cmco-type-head">
                                 <span class="cmco-link-icon"><i class="{{ $type['icon'] }}" aria-hidden="true"></i></span>

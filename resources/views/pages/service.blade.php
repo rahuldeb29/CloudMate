@@ -115,7 +115,8 @@ Content: config/service_pages.php, by $service (set on the route). --}}
                     @elseif ($section['type'] === 'locations')
                         <div class="cmpp-locations">
                             @foreach ($section['items'] as [$city, $country, $what, $route])
-                                <a href="{{ route($route) }}">
+                                <a class="cm-scene-card" href="{{ route($route) }}">
+                                    @include('components.card-scene', ['scene' => 'pin'])
                                     <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                                     <strong>{{ $city }}</strong>
                                     <span>{{ $country }}</span>
@@ -126,7 +127,8 @@ Content: config/service_pages.php, by $service (set on the route). --}}
                     @else
                         <div @class(['cmpp-cards', 'cmpp-cards-4' => count($section['items']) === 4])>
                             @foreach ($section['items'] as [$icon, $title, $text])
-                                <article class="cmco-spec cmpp-card">
+                                <article class="cmco-spec cmpp-card cm-scene-card">
+                                    @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                                     <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                                     <h3>{{ $title }}</h3>
                                     <p>{{ $text }}</p>

@@ -44,9 +44,10 @@
             <aside class="cm-faq-sidebar">
 
                 @foreach ($categories as $key => $cat)
-                    <button type="button" class="cm-faq-category {{ $loop->first ? 'active' : '' }}"
+                    <button type="button" class="cm-faq-category cm-scene-card {{ $loop->first ? 'active' : '' }}"
                         data-category="{{ $key }}" aria-controls="faq-group-{{ $key }}"
                         aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
+                        @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($cat['icon'], $cat['title'], 'support')])
 
                         <span class="cm-faq-category-icon {{ $cat['color'] }}">
                             <i class="{{ $cat['icon'] }}" aria-hidden="true"></i>
@@ -63,7 +64,8 @@
                 @endforeach
 
                 <!-- SUPPORT BOX -->
-                <div class="cm-faq-help">
+                <div class="cm-faq-help cm-scene-card">
+                    @include('components.card-scene', ['scene' => 'support'])
 
                     <div class="cm-faq-help-icon">
                         <i class="fa-solid fa-headset"></i>

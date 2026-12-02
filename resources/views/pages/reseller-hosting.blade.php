@@ -230,6 +230,9 @@
 
     </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
 
     {{-- =====================================================
          02. TRUST STRIP
@@ -369,13 +372,14 @@
         <article
             class="cmres-plan-card
                    cmres-plan-{{ $plan['key'] }}
-                   {{ $plan['popular'] ? 'is-popular' : '' }}"
+                   {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card"
 
             data-plan-card="{{ $plan['key'] }}"
             data-monthly="{{ $plan['monthly'] }}"
             data-yearly="{{ $yearlyPrice }}"
             data-monthly-url="{{ $checkoutUrl($plan, 'monthly') }}"
             data-yearly-url="{{ $checkoutUrl($plan, 'yearly') }}">
+            @include('components.card-scene', ['scene' => 'clients', 'place' => 'top'])
 
             {{-- FULL WIDTH TOP RIBBON --}}
 
@@ -598,7 +602,8 @@
 
                         @foreach ($platformFeatures as $feature)
 
-                            <article class="cmres-feature-card">
+                            <article class="cmres-feature-card cm-scene-card">
+                                @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($feature['icon'], $feature['title'])])
 
                                 <span class="cmres-feature-icon">
 
@@ -658,7 +663,8 @@
 
                 @foreach ($useCases as $case)
 
-                    <article class="cmres-usecase-card">
+                    <article class="cmres-usecase-card cm-scene-card">
+                        @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($case['icon'], $case['title'])])
 
                         <span class="cmres-usecase-icon">
 

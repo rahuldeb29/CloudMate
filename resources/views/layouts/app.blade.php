@@ -18,6 +18,9 @@
     $robots = trim($__env->yieldContent('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
     $pick = fn (string $section, string $fallback) => $__env->hasSection($section) ? trim($__env->yieldContent($section)) : $fallback;
 
+    // Page theme (config/theme.php): accent colour family and hero layout. Home has none.
+    $theme = config('theme.pages.' . (request()->route()?->getName() ?? '-')) ?? config('theme.pages.' . $path);
+
     $shareImage = $siteUrl . '/assets/images/og-cloudmate.png';
     $indexable = ! str_contains($robots, 'noindex');
 
@@ -130,6 +133,11 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
+    @if ($theme)
+        {{-- Theme fonts: display face for headings, monospace for technical details --}}
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    @endif
+
     <!-- FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -149,12 +157,22 @@
 
     @stack('styles')
 
+    @if ($theme || $path === '/')
+        <!-- SCROLL REVEAL: home page and themed pages -->
+        <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/reveal.css') }}">
+    @endif
+    @if ($theme)
+        <!-- PAGE THEME (config/theme.php): accent colours, type, textures, hero layouts -->
+        <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/theme.css') }}">
+        <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/theme-sections.css') }}">
+    @endif
+
     <!-- PHONE AND TABLET FIXES: must stay last so it can override the page CSS above -->
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/mobile.css') }}">
 
 </head>
 
-<body>
+<body @if ($theme) class="cm-themed" data-family="{{ $theme['family'] }}" data-hero="{{ $theme['hero'] ?? 'split' }}" @endif>
 
     <!-- NAVBAR -->
     @include('components.navbar')
@@ -174,6 +192,13 @@
          <head> and @livewireScripts here again if one is ever added. --}}
 
     @stack('scripts')
+
+    @if ($theme)
+        <script src="{{ \App\Support\Asset::url('assets/js/theme.js') }}" defer></script>
+    @endif
+    @if ($theme || $path === '/')
+        <script src="{{ \App\Support\Asset::url('assets/js/reveal.js') }}" defer></script>
+    @endif
 
     {{-- Live chat (config/cloudmate.php, 'tawk') --}}
     @if (config('cloudmate.tawk.enabled'))

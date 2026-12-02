@@ -75,6 +75,15 @@
                             @endforeach
                         </ul>
 
+                        {{-- Starting price (redesign: "price" hero, config/theme.php) --}}
+                        @if (config('theme.pages.shared-hosting'))
+                            @include('components.hero-price', [
+                                'amount' => '₹' . number_format(min(array_map(fn ($p) => (float) ($p['monthly_price'] ?? $p['price']), $plans)), 2),
+                                'note' => 'Prices include 18% GST',
+                            ])
+                            <br>
+                        @endif
+
                         <a href="#cmsh-plans" class="cmsh-btn cmsh-btn-primary">
                             Explore plans
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -90,6 +99,9 @@
                 </div>
             </div>
         </section>
+
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
 
 
         {{-- 3. VALUE STRIP --}}
@@ -217,10 +229,11 @@
 
                         <article class="cmsh-plan-card
                                    cmsh-plan-{{ $plan['key'] }}
-                                   {{ $plan['popular'] ? 'is-popular' : '' }}" data-plan-card="{{ $plan['key'] }}"
+                                   {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card" data-plan-card="{{ $plan['key'] }}"
                             data-monthly="{{ $monthlyRate }}" data-yearly="{{ $yearlyRate }}"
                             data-yearly-total="{{ $yearlyTotal }}"
                             data-monthly-url="{{ $monthlyUrl }}" data-yearly-url="{{ $yearlyUrl }}">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name'] ?? ''), 'place' => 'top'])
 
 
                             {{-- COLOURED PLAN RIBBON --}}
@@ -381,6 +394,11 @@
 
         </section>
 
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.shared-hosting'))
+            @include('components.sig-site-fit')
+        @endif
+
 
         {{-- 5. FEATURES --}}
         <section class="cmsh-section cmsh-section-tint" aria-labelledby="cmsh-features-title">
@@ -401,7 +419,8 @@
 
                     <ul class="cmsh-benefits-grid">
                         @foreach ($benefits as [$icon, $title, $text])
-                            <li class="cmsh-benefit">
+                            <li class="cmsh-benefit cm-scene-card">
+                                @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                                 <span class="cmsh-benefit-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                                 <div>
                                     <h3>{{ $title }}</h3>

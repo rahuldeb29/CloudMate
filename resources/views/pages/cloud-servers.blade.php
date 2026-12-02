@@ -60,7 +60,7 @@
                     <div class="cmds-hero-visual" @if (! file_exists(public_path('assets/images/cs-hero.webp'))) aria-hidden="true" @endif>
                         @if (file_exists(public_path('assets/images/cs-hero.webp')))
                             <img src="{{ asset('assets/images/cs-hero.webp') }}" {!! \App\Support\ImageSize::attr(public_path('assets/images/cs-hero.webp')) !!}
-                                 class="cmds-hero-img" alt="CloudMate cloud server dashboard with CPU, memory, NVMe storage and network traffic" fetchpriority="high" decoding="async">
+                                 class="cmds-hero-img" alt="Cloud server control panel with network and CPU graphs, your servers and an SSH session (sample data)" fetchpriority="high" decoding="async">
                         @else
                         <div class="cmco-profile">
                             <div class="cmco-profile-head">
@@ -90,6 +90,9 @@
                 </div>
             </div>
         </section>
+
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
 
         {{-- 02. PLANS --}}
         <section class="cmds-section" id="cmco-cs-plans" aria-labelledby="cmco-cs-plans-title">
@@ -130,6 +133,11 @@
             </div>
         </section>
 
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.cloud-servers'))
+            @include('components.sig-cloud-builder')
+        @endif
+
         {{-- 03. INCLUDED WITH EVERY SERVER --}}
         <section class="cmds-section cmds-tint" aria-labelledby="cmco-cs-included-title">
             <div class="cmds-container">
@@ -140,7 +148,8 @@
 
                 <div class="cmco-spec-grid">
                     @foreach ($servers['included'] as [$icon, $value, $label])
-                        <div class="cmco-spec">
+                        <div class="cmco-spec cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $label . ' ' . $value, 'server')])
                             <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <strong>{{ $value }}</strong>
                             <span>{{ $label }}</span>
