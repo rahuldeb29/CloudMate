@@ -75,6 +75,15 @@
                             @endforeach
                         </ul>
 
+                        {{-- Starting price (redesign: "price" hero, config/theme.php) --}}
+                        @if (config('theme.pages.shared-hosting'))
+                            @include('components.hero-price', [
+                                'amount' => '₹' . number_format(min(array_map(fn ($p) => (float) ($p['monthly_price'] ?? $p['price']), $plans)), 2),
+                                'note' => 'Prices include 18% GST',
+                            ])
+                            <br>
+                        @endif
+
                         <a href="#cmsh-plans" class="cmsh-btn cmsh-btn-primary">
                             Explore plans
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -90,6 +99,9 @@
                 </div>
             </div>
         </section>
+
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
 
 
         {{-- 3. VALUE STRIP --}}
@@ -380,6 +392,11 @@
             </div>
 
         </section>
+
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.shared-hosting'))
+            @include('components.sig-site-fit')
+        @endif
 
 
         {{-- 5. FEATURES --}}

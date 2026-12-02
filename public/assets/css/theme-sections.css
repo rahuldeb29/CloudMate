@@ -1,0 +1,883 @@
+/* =====================================================================
+   SIGNATURE SECTIONS (redesign)
+   One per page: components/sig-*.blade.php. Loaded with theme.css and uses
+   its accent tokens. Self-contained, so they work on any page system.
+   Light backgrounds only.
+
+   1. Shared parts      4. TLD marquee (Domains)       7. Site fit (Shared)
+   2. Plan builder      5. SSL finder                  8. Tablets and phones
+   3. Rack picker       6. A day on Managed VPS        9. Reduced motion
+   ===================================================================== */
+
+/* 1. SHARED PARTS ------------------------------------------------------- */
+
+.cm-sig {
+    padding: 72px 0;
+    background: #fff;
+    color: var(--brand-ink);
+    font-family: "Poppins", sans-serif;
+}
+.cm-sig-tint {
+    background:
+        radial-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1.2px) 0 0 / 26px 26px,
+        var(--accent-tint);
+}
+.cm-sig *,
+.cm-sig *::before,
+.cm-sig *::after {
+    box-sizing: border-box;
+}
+.cm-sig :is(h2, p, ul, ol) {
+    margin: 0;
+}
+.cm-sig :is(ul, ol) {
+    padding: 0;
+    list-style: none;
+}
+.cm-sig-container {
+    width: min(100% - 80px, 1180px);
+    margin-inline: auto;
+}
+.cm-sig-head {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+.cm-sig-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 5px 12px 5px 10px;
+    border: 1px solid var(--accent-line);
+    border-radius: 30px;
+    background: #fff;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cm-sig-eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);
+}
+.cm-sig-head h2 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 2.8vw, 42px);
+    font-weight: 750;
+    line-height: 1.15;
+}
+.cm-sig-head p {
+    color: var(--brand-muted);
+    font-size: 15.5px;
+    line-height: 1.75;
+}
+.cm-sig-card {
+    border: 1px solid var(--accent-line);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--accent) 50%, rgba(16, 32, 61, 0.4));
+}
+.cm-sig-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: var(--brand-blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -12px rgba(8, 120, 212, 0.7);
+    transition: background 0.2s;
+}
+.cm-sig-btn:hover {
+    background: var(--brand-blue-dark);
+    color: #fff;
+}
+.cm-sig-btn i {
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+.cm-sig-btn:hover i {
+    transform: translateX(3px);
+}
+.cm-sig :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent-2) 60%, transparent);
+    outline-offset: 3px;
+}
+
+/* Range sliders (plan builder, site fit) */
+.cm-sig input[type="range"] {
+    --fill: 0%;
+    width: 100%;
+    height: 8px;
+    margin: 14px 0 8px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent) var(--fill), #e5ebf3 var(--fill));
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+.cm-sig input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-line), 0 4px 12px color-mix(in srgb, var(--accent) 50%, transparent);
+    -webkit-appearance: none;
+    appearance: none;
+}
+.cm-sig input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-line), 0 4px 12px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* 2. PLAN BUILDER (Cloud Servers) --------------------------------------- */
+
+.cm-builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    overflow: hidden;
+}
+.cm-builder-controls {
+    display: grid;
+    gap: 26px;
+    padding: 36px 40px;
+}
+.cm-builder-row label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.cm-builder-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+}
+.cm-builder-row output {
+    margin-left: auto;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 600;
+}
+.cm-builder-ticks {
+    display: flex;
+    justify-content: space-between;
+    color: var(--brand-muted);
+    font-family: var(--mono);
+    font-size: 11px;
+}
+.cm-builder-result {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 36px 36px 32px;
+    border-left: 1px solid var(--accent-line);
+    background:
+        radial-gradient(80% 60% at 100% 0%, var(--accent-glow), transparent 70%),
+        var(--accent-tint);
+}
+.cm-builder-result > small {
+    color: var(--brand-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cm-builder-name {
+    font-family: var(--display);
+    font-size: 46px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+}
+.cm-builder.is-bump .cm-builder-name {
+    animation: cm-bump 0.45s ease;
+}
+@keyframes cm-bump {
+    40% {
+        color: var(--accent);
+        transform: translateY(-3px);
+    }
+}
+.cm-builder-result ul {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 18px;
+}
+.cm-builder-result li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+}
+.cm-builder-result li i {
+    width: 18px;
+    color: var(--accent);
+    text-align: center;
+}
+.cm-sig .cm-builder-price {
+    margin-bottom: 18px;
+    color: var(--brand-muted);
+    font-size: 14px;
+}
+.cm-builder-price strong {
+    color: var(--brand-ink);
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+}
+.cm-builder-price small {
+    display: block;
+    font-size: 12px;
+}
+.cm-builder-result .cm-sig-btn {
+    margin-top: auto;
+}
+
+/* 3. RACK PICKER (Colocation) ------------------------------------------- */
+
+.cm-rack {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: 48px;
+    align-items: center;
+    padding: 40px 48px;
+}
+.cm-sig .cm-rack-label {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.cm-rack-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.cm-rack-options button {
+    min-width: 58px;
+    padding: 10px 16px;
+    border: 1px solid var(--accent-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--brand-ink);
+    font: 600 14px/1.2 "Poppins", sans-serif;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+.cm-rack-options button:hover {
+    border-color: var(--accent);
+}
+.cm-rack-options button[aria-checked="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 10px 20px -10px var(--accent);
+}
+.cm-rack-result {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px dashed var(--accent-line);
+}
+.cm-rack-result small {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.cm-rack-result > strong {
+    display: block;
+    margin: 10px 0 4px;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+.cm-rack-result p {
+    color: var(--brand-muted);
+    font-size: 15px;
+}
+.cm-rack-result p b {
+    color: var(--brand-ink);
+}
+.cm-sig .cm-rack-result ul {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0 24px;
+}
+.cm-rack-result li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+.cm-rack-result li i {
+    color: var(--accent);
+    font-size: 12px;
+}
+.cm-rack-drawing {
+    justify-self: center;
+    width: min(100%, 300px);
+    padding: 14px;
+    border: 1px solid #c9d3df;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #eef2f7, #e2e8f0);
+    box-shadow:
+        inset 0 1px 0 #fff,
+        0 30px 50px -30px rgba(16, 32, 61, 0.5);
+}
+.cm-rack-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.cm-rack-top span {
+    width: 34px;
+    height: 6px;
+    border-radius: 6px;
+    background: #c9d3df;
+}
+.cm-sig .cm-rack-units {
+    display: grid;
+    gap: 2px;
+    padding: 6px;
+    border: 1px solid #d5dde8;
+    border-radius: 8px;
+    background: #fff;
+}
+.cm-rack-units li {
+    position: relative;
+    height: 9px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(90deg, #edf1f6 0 6px, #e4e9f0 6px 12px);
+    transition:
+        background 0.3s,
+        box-shadow 0.3s;
+}
+.cm-rack-units li span {
+    display: none;
+}
+.cm-rack-units li.is-used {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent-2) 50%, transparent);
+}
+.cm-rack-units li.is-used::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #a7f3d0;
+    transform: translateY(-50%);
+}
+
+/* 4. TLD MARQUEE (Domains) ---------------------------------------------- */
+
+.cm-sig-marquee {
+    overflow: hidden;
+}
+.cm-marquee {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0 20px;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.cm-sig .cm-marquee-track {
+    display: flex;
+    flex: none;
+    gap: 16px;
+    animation: cm-marquee 36s linear infinite;
+}
+.cm-marquee:hover .cm-marquee-track,
+.cm-marquee:focus-within .cm-marquee-track {
+    animation-play-state: paused;
+}
+@keyframes cm-marquee {
+    to {
+        transform: translateX(calc(-100% - 16px));
+    }
+}
+.cm-tld {
+    display: grid;
+    gap: 4px;
+    min-width: 200px;
+    padding: 22px 24px;
+    border: 1px solid var(--accent-line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 18px 36px -28px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.cm-tld strong {
+    background: linear-gradient(100deg, var(--accent-dark), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+.cm-tld span {
+    font-size: 17px;
+    font-weight: 600;
+}
+.cm-tld span small {
+    color: var(--brand-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+.cm-tld em {
+    justify-self: start;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+}
+.cm-tld.is-featured {
+    border-color: var(--accent);
+    background: linear-gradient(160deg, var(--accent-tint), #fff 60%);
+}
+
+/* 5. SSL FINDER --------------------------------------------------------- */
+
+.cm-finder {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    overflow: hidden;
+}
+.cm-finder-questions {
+    display: grid;
+    gap: 26px;
+    padding: 34px 38px;
+}
+.cm-finder fieldset {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.cm-finder legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+}
+.cm-finder legend span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+}
+.cm-finder label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+.cm-finder input {
+    position: absolute;
+    opacity: 0;
+}
+.cm-finder label > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 13px 16px 13px 44px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+.cm-finder label > span::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #c5d0dd;
+    border-radius: 50%;
+    background: #fff;
+    transform: translateY(-50%);
+}
+.cm-finder label:hover > span {
+    border-color: var(--accent-line);
+}
+.cm-finder input:checked + span {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+}
+.cm-finder input:checked + span::before {
+    border: 5px solid var(--accent);
+}
+.cm-finder input:focus-visible + span {
+    outline: 3px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+    outline-offset: 2px;
+}
+.cm-finder label strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+.cm-finder label small {
+    color: var(--brand-muted);
+    font-size: 12.5px;
+}
+.cm-finder-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 36px 36px 32px;
+    border-left: 1px solid var(--accent-line);
+    background:
+        radial-gradient(80% 60% at 100% 0%, var(--accent-glow), transparent 70%),
+        var(--accent-tint);
+}
+.cm-finder-result > small {
+    color: var(--brand-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cm-finder-result > strong {
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+.cm-finder-result p {
+    color: var(--brand-muted);
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+.cm-sig .cm-finder-meta {
+    margin: 6px 0 20px;
+    color: var(--brand-ink);
+}
+.cm-finder-result .cm-sig-btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* 6. A DAY ON MANAGED VPS -------------------------------------------- */
+
+.cm-sig .cm-day {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+/* A dashed line joining the cards, like a clock running along */
+.cm-day::before {
+    content: "";
+    position: absolute;
+    top: 38px;
+    right: 12px;
+    left: 12px;
+    border-top: 2px dashed var(--accent-line);
+}
+.cm-day-item {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    padding: 24px 24px 26px;
+    border-radius: 20px;
+}
+.cm-day-item time {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--brand-ink);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.cm-day-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 10px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 17px;
+}
+.cm-day-item > div {
+    margin-top: 10px;
+}
+.cm-day-item em {
+    color: var(--accent);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cm-day-item strong {
+    display: block;
+    margin: 2px 0 6px;
+    font-size: 17px;
+    font-weight: 650;
+}
+.cm-day-item p {
+    color: var(--brand-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 7. SITE FIT (Shared Hosting) ------------------------------------------ */
+
+.cm-fit {
+    display: grid;
+    justify-items: center;
+    gap: 30px;
+    padding: 36px 40px 40px;
+}
+.cm-fit-control {
+    width: min(100%, 680px);
+    text-align: center;
+}
+.cm-fit-control label {
+    font-size: 17px;
+    font-weight: 600;
+}
+.cm-fit-control output {
+    display: inline-block;
+    min-width: 2.2em;
+    color: var(--accent);
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 750;
+}
+.cm-fit-sites {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+.cm-fit-sites span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #eef2f7;
+    color: #b6c2d1;
+    font-size: 13px;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s;
+}
+.cm-fit-sites span.is-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+.cm-fit-plans {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+.cm-fit-plan {
+    position: relative;
+    padding: 22px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    opacity: 0.6;
+    transition:
+        opacity 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s,
+        transform 0.25s;
+}
+.cm-fit-plan strong {
+    display: block;
+    font-size: 17px;
+}
+.cm-fit-price {
+    display: block;
+    margin: 4px 0 12px;
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+}
+.cm-fit-price small {
+    color: var(--brand-muted);
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+.cm-sig .cm-fit-plan ul {
+    display: grid;
+    gap: 6px;
+    color: var(--brand-muted);
+    font-size: 13px;
+}
+.cm-fit-badge {
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.cm-fit-plan.is-pick {
+    border-color: var(--accent);
+    opacity: 1;
+    box-shadow: 0 24px 40px -24px var(--accent);
+    transform: translateY(-4px);
+}
+.cm-fit-plan.is-pick .cm-fit-badge {
+    display: inline-flex;
+}
+
+/* 8. TABLETS AND PHONES -------------------------------------------------- */
+
+@media (max-width: 1000px) {
+    .cm-builder,
+    .cm-rack,
+    .cm-finder {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cm-builder-result,
+    .cm-finder-result {
+        border-top: 1px solid var(--accent-line);
+        border-left: 0;
+    }
+    .cm-sig .cm-day {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cm-fit-plans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cm-rack-drawing {
+        width: min(100%, 220px);
+    }
+    .cm-rack-units li {
+        height: 6px;
+    }
+}
+@media (max-width: 700px) {
+    .cm-sig {
+        padding: 48px 0;
+    }
+    .cm-sig-container {
+        width: calc(100% - 32px);
+    }
+    .cm-sig-head {
+        margin-bottom: 28px;
+    }
+    .cm-sig-head p {
+        font-size: 14px;
+    }
+    .cm-builder-controls,
+    .cm-builder-result,
+    .cm-rack,
+    .cm-finder-questions,
+    .cm-finder-result,
+    .cm-fit {
+        padding: 24px 20px;
+    }
+    .cm-builder-name {
+        font-size: 36px;
+    }
+    .cm-sig .cm-day {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .cm-day::before {
+        display: none;
+    }
+    .cm-tld {
+        min-width: 160px;
+        padding: 18px;
+    }
+    .cm-tld strong {
+        font-size: 32px;
+    }
+    .cm-fit-sites span {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+}
+
+/* 9. REDUCED MOTION -------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-marquee {
+        overflow-x: auto;
+    }
+    .cm-sig .cm-marquee-track {
+        animation: none;
+    }
+    .cm-marquee-track[aria-hidden="true"] {
+        display: none;
+    }
+}

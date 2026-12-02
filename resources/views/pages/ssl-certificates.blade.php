@@ -128,6 +128,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- 02. WHY SSL MATTERS --}}
         <section class="cmds-section" aria-labelledby="cmds-why-ssl-title">
             <div class="cmds-container">
@@ -269,6 +272,11 @@
                 </p>
             </div>
         </section>
+
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.ssl-certificates'))
+            @include('components.sig-ssl-finder')
+        @endif
 
         {{-- 05. ALL CERTIFICATES (filters: assets/js/ssl-catalogue.js, same pattern as the dedicated server table) --}}
         <section class="cmds-section cmds-tint" id="cmds-all-certificates" aria-labelledby="cmds-all-title">

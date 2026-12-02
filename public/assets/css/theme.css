@@ -1,0 +1,611 @@
+/* =====================================================================
+   CLOUDMATE PAGE THEME
+   Loaded on every inner page listed in config/theme.php (not the home page),
+   after the page's own CSS. <body> carries data-family and data-hero.
+
+    1. Family accent colours
+    2. Accent wired into each page system (buttons stay CloudMate blue)
+    3. Type: display headings, monospace details
+    4. Hero: tinted background, texture, curved bottom edge
+    5. Labels and highlighted words
+    6. Section rhythm: tinted sections, textures, editorial headings
+    7. Cards: hover lift, popular plan
+    8. Hero layouts: centered, bleed, price, search
+    9. Scroll reveal (theme.js)
+   10. Stat strip (components/stat-strip.blade.php)
+   11. Reduced motion
+
+   ROLLBACK: remove the page from config/theme.php, or delete this file's
+   <link> in layouts/app.blade.php. Git tag "pre-redesign" = previous state.
+   ===================================================================== */
+
+/* 1. FAMILY ACCENT COLOURS -------------------------------------------------
+   --accent       text, icons, lines (at least 4.5:1 on white)
+   --accent-dark  hover and pressed states
+   --accent-2     brighter shade for decoration (gradients, glows)
+   --accent-soft  icon chips, pills
+   --accent-tint  section backgrounds
+   --accent-line  borders on tinted things
+   --accent-glow  hero colour wash                                            */
+
+[data-family] {
+    --accent: var(--brand-blue);
+    --accent-dark: var(--brand-blue-dark);
+    --accent-2: #38a6f5;
+    --accent-soft: #e6f1fd;
+    --accent-tint: #f4f8fe;
+    --accent-line: #cfe2f7;
+    --accent-glow: rgba(56, 166, 245, 0.22);
+    --accent-glow-2: rgba(124, 77, 204, 0.1);
+    --display: "Bricolage Grotesque", "Poppins", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+[data-family="hosting"] {
+    --accent: #0a7d6f;
+    --accent-dark: #07665b;
+    --accent-2: #14b8a6;
+    --accent-soft: #dcf5f0;
+    --accent-tint: #f1fbf9;
+    --accent-line: #bde8df;
+    --accent-glow: rgba(20, 184, 166, 0.2);
+    --accent-glow-2: rgba(56, 166, 245, 0.12);
+}
+[data-family="servers"] {
+    --accent: #4f46e5;
+    --accent-dark: #4338ca;
+    --accent-2: #818cf8;
+    --accent-soft: #eceefe;
+    --accent-tint: #f6f6ff;
+    --accent-line: #d4d7fb;
+    --accent-glow: rgba(129, 140, 248, 0.24);
+    --accent-glow-2: rgba(56, 189, 248, 0.14);
+}
+[data-family="infra"] {
+    --accent: #b45309;
+    --accent-dark: #92400e;
+    --accent-2: #f59e0b;
+    --accent-soft: #fff1d9;
+    --accent-tint: #fffaf2;
+    --accent-line: #f6dcae;
+    --accent-glow: rgba(245, 158, 11, 0.2);
+    --accent-glow-2: rgba(30, 64, 120, 0.08);
+}
+[data-family="domains"] {
+    --accent: #7c3aed;
+    --accent-dark: #6d28d9;
+    --accent-2: #a78bfa;
+    --accent-soft: #f1ebff;
+    --accent-tint: #faf7ff;
+    --accent-line: #e0d3fc;
+    --accent-glow: rgba(167, 139, 250, 0.26);
+    --accent-glow-2: rgba(236, 72, 153, 0.1);
+}
+[data-family="security"] {
+    --accent: #047857;
+    --accent-dark: #065f46;
+    --accent-2: #10b981;
+    --accent-soft: #dff6ec;
+    --accent-tint: #f3fcf8;
+    --accent-line: #bce8d5;
+    --accent-glow: rgba(16, 185, 129, 0.2);
+    --accent-glow-2: rgba(56, 166, 245, 0.1);
+}
+[data-family="reseller"] {
+    --accent: #c2410c;
+    --accent-dark: #9a3412;
+    --accent-2: #fb923c;
+    --accent-soft: #ffeedf;
+    --accent-tint: #fff8f2;
+    --accent-line: #fbd3b6;
+    --accent-glow: rgba(251, 146, 60, 0.22);
+    --accent-glow-2: rgba(234, 179, 8, 0.1);
+}
+[data-family="marketing"] {
+    --accent: #be185d;
+    --accent-dark: #9d174d;
+    --accent-2: #f472b6;
+    --accent-soft: #fde8f1;
+    --accent-tint: #fff6fa;
+    --accent-line: #f7c8dc;
+    --accent-glow: rgba(244, 114, 182, 0.22);
+    --accent-glow-2: rgba(251, 146, 60, 0.12);
+}
+
+/* 2. ACCENT WIRED INTO EACH PAGE SYSTEM ------------------------------------
+   Each page system reads --blue (WordPress: --brand below the hero).
+   Inside the page, that becomes the family accent.                          */
+
+.cm-themed :is(.cmds, .cmsh-page, .cmvps, .cmwp, .cmcloud, .cmdedi, .cmreseller, .cmbiz) {
+    --blue: var(--accent);
+    --blue-dark: var(--accent-dark);
+    --blue-soft: var(--accent-soft);
+    --brand: var(--accent);
+}
+
+/* Buttons keep CloudMate blue on every page, so the call to action looks the same everywhere */
+.cm-themed :is(.cmds, .cmsh-page, .cmvps, .cmwp, .cmcloud, .cmdedi, .cmreseller, .cmbiz) :is([class*="-btn-primary"], [class*="-btn-outline"]) {
+    --blue: var(--brand-blue);
+    --blue-dark: var(--brand-blue-dark);
+    --brand: var(--brand-blue);
+}
+
+/* 3. TYPE -------------------------------------------------------------------- */
+
+.cm-themed main :is(h1, h2) {
+    font-family: var(--display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.035em;
+}
+.cm-themed main h1 {
+    font-weight: 750;
+    letter-spacing: -0.045em;
+}
+.cm-themed main h3 {
+    letter-spacing: -0.015em;
+}
+
+/* Technical details in monospace (server and hardware pages) */
+:is([data-family="servers"], [data-family="infra"]) main :is(code, kbd, samp, .cmds-spec-value, .cmco-spec strong) {
+    font-family: var(--mono);
+    letter-spacing: -0.01em;
+}
+
+/* 4. HERO -------------------------------------------------------------------- */
+
+.cm-themed :is(.cmds-hero, .cmsh-hero, .cmvps-hero, .cmwp-hero, .cmcloud-hero, .cmdedi-hero, .cmres-hero, .cmbiz-hero) {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: 72px;
+    background:
+        radial-gradient(40% 65% at 92% 12%, var(--accent-glow), transparent 70%),
+        radial-gradient(32% 55% at 2% 100%, var(--accent-glow-2), transparent 70%),
+        linear-gradient(180deg, var(--accent-tint) 0%, #fff 92%);
+    /* Gentle curve along the bottom edge */
+    -webkit-mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - 44px) no-repeat,
+        radial-gradient(75% 88px at 50% 0, #000 99%, transparent 100%) bottom / 100% 44px no-repeat;
+    mask:
+        linear-gradient(#000 0 0) top / 100% calc(100% - 44px) no-repeat,
+        radial-gradient(75% 88px at 50% 0, #000 99%, transparent 100%) bottom / 100% 44px no-repeat;
+}
+
+/* Dot grid that fades out towards the edges */
+.cm-themed :is(.cmds-hero, .cmsh-hero, .cmvps-hero, .cmwp-hero, .cmcloud-hero, .cmdedi-hero, .cmres-hero, .cmbiz-hero)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1.2px, transparent 1.4px);
+    background-size: 22px 22px;
+    transform: none;
+    -webkit-mask: radial-gradient(ellipse 60% 70% at 70% 35%, #000 10%, transparent 70%);
+    mask: radial-gradient(ellipse 60% 70% at 70% 35%, #000 10%, transparent 70%);
+    pointer-events: none;
+}
+.cm-themed .cmbiz-hero::after {
+    display: none;
+}
+/* Content sits above the texture */
+.cm-themed :is(.cmds-hero, .cmsh-hero, .cmvps-hero, .cmwp-hero, .cmcloud-hero, .cmdedi-hero, .cmres-hero, .cmbiz-hero) > * {
+    position: relative;
+}
+
+/* Hero icon chips pick up the accent */
+.cm-themed :is(.cmds-highlight-icon, .cmvps-highlight-icon, .cmcloud-highlight-icon) {
+    border-color: var(--accent-line);
+    background: #fff;
+    color: var(--accent);
+    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* 5. LABELS AND HIGHLIGHTED WORDS ------------------------------------------- */
+
+/* Eyebrow labels become small pills with a dot */
+.cm-themed main :is(.cmds-eyebrow, .cmsh-eyebrow, .cmvps-eyebrow, .cmwp-eyebrow, .cmcloud-eyebrow) {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    gap: 8px;
+    padding: 5px 12px 5px 10px;
+    border: 1px solid var(--accent-line);
+    border-radius: 30px;
+    background: color-mix(in srgb, var(--accent-soft) 70%, #fff);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+}
+.cm-themed main :is(.cmds-eyebrow, .cmsh-eyebrow, .cmvps-eyebrow, .cmwp-eyebrow, .cmcloud-eyebrow)::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);
+}
+/* Pages whose labels are already pills (Business, Reseller, Dedicated): accent colours only */
+.cm-themed main :is(.cmbiz-pill, .cmres-pill, .cmdedi-pill) {
+    border-color: var(--accent-line);
+    background: color-mix(in srgb, var(--accent-soft) 70%, #fff);
+    color: var(--accent);
+}
+.cm-themed main :is(.cmbiz-pill, .cmres-pill, .cmdedi-pill) i {
+    color: var(--accent);
+}
+
+/* ...except on the dark compare band, which keeps its own label */
+.cm-themed main .cmds-compare-section .cmds-eyebrow {
+    border-color: rgba(124, 192, 255, 0.3);
+    background: rgba(124, 192, 255, 0.1);
+    color: #9fd0ff;
+}
+
+/* The highlighted part of each hero heading gets a thick marker underline
+   (an underline follows every line when the words wrap) */
+.cm-themed :is(.cmds-hero, .cmsh-hero, .cmvps-hero, .cmwp-hero, .cmcloud-hero, .cmdedi-hero, .cmres-hero, .cmbiz-hero) h1 span {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent-2) 30%, transparent);
+    text-decoration-thickness: 0.28em;
+    text-underline-offset: -0.14em;
+    text-decoration-skip-ink: none;
+}
+
+/* 6. SECTION RHYTHM ---------------------------------------------------------- */
+
+/* Tinted sections use the family tint with a faint texture */
+.cm-themed :is(.cmds-tint, .cmsh-section-tint) {
+    position: relative;
+    background:
+        radial-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1.2px) 0 0 / 26px 26px,
+        var(--accent-tint);
+}
+
+/* Section headings: a short accent rule under centred headings */
+.cm-themed main .cmds-section:not(.cmds-compare-section) .cmds-heading-center h2::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* Bento sections: editorial heading, title on the left and text on the right */
+@media (min-width: 1000px) {
+    .cm-themed main .cmds-bento-section .cmds-heading-center {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: end;
+        column-gap: 64px;
+        max-width: none;
+        text-align: left;
+    }
+    .cm-themed main .cmds-bento-section .cmds-heading-center .cmds-eyebrow {
+        grid-column: 1;
+        justify-self: start;
+    }
+    .cm-themed main .cmds-bento-section .cmds-heading-center h2 {
+        grid-column: 1;
+        margin-bottom: 0;
+    }
+    .cm-themed main .cmds-bento-section .cmds-heading-center h2::after {
+        margin-left: 0;
+    }
+    .cm-themed main .cmds-bento-section .cmds-heading-center p {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: end;
+        max-width: 560px;
+        margin: 0;
+        padding-left: 24px;
+        border-left: 3px solid var(--accent-line);
+    }
+}
+
+/* 7. CARDS -------------------------------------------------------------------- */
+
+.cm-themed main :is(.cmds-feature, .cmds-bento-card, .cmvps-feature-card, .cmcloud-feature, .cmdedi-feature, .cmres-feature-card, .cmbiz-feature-card, .cmco-link-card, .cmds-step) {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+.cm-themed main :is(.cmds-feature, .cmds-bento-card, .cmvps-feature-card, .cmcloud-feature, .cmdedi-feature, .cmres-feature-card, .cmbiz-feature-card, .cmco-link-card, .cmds-step):hover {
+    border-color: var(--accent-line);
+    box-shadow: 0 22px 44px -24px color-mix(in srgb, var(--accent) 55%, transparent);
+    transform: translateY(-4px);
+}
+
+/* Plan cards lift on hover; the popular plan stands out */
+.cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card, .cmbiz-plan-card, .cmcloud-plan-card) {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+.cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card, .cmbiz-plan-card, .cmcloud-plan-card):hover {
+    box-shadow: 0 26px 50px -26px rgba(16, 32, 61, 0.35);
+    transform: translateY(-5px);
+}
+.cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular {
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent-2) 30%, transparent),
+        0 30px 60px -28px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+@media (min-width: 1101px) {
+    .cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular {
+        z-index: 1;
+        transform: translateY(-8px);
+    }
+    .cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular:hover {
+        transform: translateY(-12px);
+    }
+}
+
+/* 8. HERO LAYOUTS --------------------------------------------------------------- */
+
+/* CENTERED: heading in the middle, image below, cropped by the section edge */
+@media (min-width: 851px) {
+    [data-hero="centered"] .cmds-hero .cmds-hero-grid,
+    [data-hero="centered"] .cmvps-hero .cmvps-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        min-height: 0;
+        text-align: center;
+    }
+    [data-hero="centered"] :is(.cmds-hero-copy, .cmvps-hero-copy) {
+        max-width: 980px;
+        margin-inline: auto;
+        padding-top: 36px;
+    }
+    [data-hero="centered"] :is(.cmds-hero, .cmvps-hero) h1,
+    [data-hero="centered"] :is(.cmds-hero-description, .cmvps-hero-description) {
+        margin-inline: auto;
+    }
+    [data-hero="centered"] :is(.cmds-hero, .cmvps-hero) h1 {
+        max-width: 900px;
+        font-size: clamp(44px, 4.6vw, 70px);
+    }
+    [data-hero="centered"] .cmds-hero h1 span {
+        margin-inline: auto;
+    }
+    [data-hero="centered"] :is(.cmds-hero-description, .cmvps-hero-description) {
+        max-width: 700px;
+    }
+    [data-hero="centered"] :is(.cmds-hero-highlights, .cmvps-hero-highlights) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 32px;
+        max-width: none;
+        margin-inline: auto;
+        text-align: left;
+    }
+    [data-hero="centered"] :is(.cmds-hero-actions, .cmvps-hero-actions, .cmvps-hero-copy > div:last-child) {
+        justify-content: center;
+    }
+    [data-hero="centered"] :is(.cmds-hero-visual, .cmvps-hero-visual) {
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 0;
+        max-height: 430px;
+        overflow: hidden;
+        -webkit-mask: linear-gradient(#000 72%, transparent);
+        mask: linear-gradient(#000 72%, transparent);
+    }
+    [data-hero="centered"] :is(.cmds-hero-visual, .cmvps-hero-visual) > :is(img, picture, svg, div) {
+        width: 100%;
+        max-width: 1000px;
+    }
+}
+
+/* BLEED: the image sits on a tinted stage that runs off the right edge */
+@media (min-width: 1101px) {
+    [data-hero="bleed"] .cmds-hero .cmds-hero-grid,
+    [data-hero="bleed"] .cmdedi-hero .cmdedi-hero-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+    [data-hero="bleed"] :is(.cmds-hero-visual, .cmdedi-hero-visual) {
+        position: relative;
+        margin-right: calc((100vw - 100%) / -2);
+        margin-right: min(-40px, calc((min(100vw, 2000px) - min(100vw - 80px, 1480px)) / -2));
+        padding: 48px 0 48px 48px;
+    }
+    [data-hero="bleed"] :is(.cmds-hero-visual, .cmdedi-hero-visual)::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 0;
+        z-index: -1;
+        border: 1px solid var(--accent-line);
+        border-right: 0;
+        border-radius: 32px 0 0 32px;
+        background:
+            linear-gradient(color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(135deg, var(--accent-soft), #fff 70%);
+    }
+    [data-hero="bleed"] :is(.cmds-hero-visual, .cmdedi-hero-visual) > img {
+        max-width: 760px;
+    }
+}
+
+/* PRICE: the starting price, big (components/hero-price.blade.php) */
+.cm-hero-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin: 4px 0 28px;
+    padding: 12px 22px 12px 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 16px 34px -20px color-mix(in srgb, var(--accent) 60%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.cm-hero-price-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 18px;
+}
+.cm-hero-price small {
+    display: block;
+    color: var(--brand-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.cm-hero-price strong {
+    font-family: var(--display);
+    color: var(--brand-ink);
+    font-size: clamp(34px, 3.2vw, 46px);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+}
+.cm-hero-price strong span {
+    color: var(--brand-muted);
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* SEARCH: the domain search is the focus */
+[data-hero="search"] .cmds-hero .cmds-search {
+    border-color: var(--accent-line);
+    box-shadow:
+        0 0 0 8px color-mix(in srgb, var(--accent-2) 14%, transparent),
+        0 30px 60px -30px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+[data-hero="search"] .cmds-hero .cmds-search:focus-within {
+    box-shadow:
+        0 0 0 8px color-mix(in srgb, var(--accent-2) 28%, transparent),
+        0 30px 60px -30px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* 9. SCROLL REVEAL (classes added by theme.js, so nothing is hidden without JS) */
+
+.cm-themed main .cm-reveal.cm-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.7s ease var(--reveal-delay, 0s),
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+.cm-themed main .cm-reveal.cm-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* 10. STAT STRIP ---------------------------------------------------------------- */
+
+.cm-stats {
+    padding: 8px 0 56px;
+    background: #fff;
+}
+.cm-stats-inner {
+    display: grid;
+    grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
+    width: min(100% - 80px, 1480px);
+    margin-inline: auto;
+    border: 1px solid var(--accent-line);
+    border-radius: 26px;
+    background:
+        radial-gradient(60% 120% at 100% 0%, var(--accent-glow), transparent 60%),
+        var(--accent-tint);
+    overflow: hidden;
+}
+.cm-stat {
+    padding: 30px 32px 28px;
+}
+.cm-stat + .cm-stat {
+    border-left: 1px dashed var(--accent-line);
+}
+.cm-stat strong {
+    display: block;
+    background: linear-gradient(100deg, var(--accent-dark), var(--accent) 60%, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--display);
+    font-size: clamp(36px, 3.6vw, 56px);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+.cm-stat strong.is-long {
+    font-size: clamp(28px, 2.4vw, 40px);
+    line-height: 1.15;
+}
+.cm-stat span {
+    display: block;
+    margin-top: 10px;
+    color: var(--brand-ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+.cm-stat small {
+    display: block;
+    margin-top: 2px;
+    color: var(--brand-muted);
+    font-size: 12.5px;
+}
+@media (max-width: 1100px) {
+    .cm-stats-inner {
+        width: calc(100% - 48px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cm-stat:nth-child(odd) {
+        border-left: 0;
+    }
+    .cm-stat:nth-child(n + 3) {
+        border-top: 1px dashed var(--accent-line);
+    }
+}
+@media (max-width: 600px) {
+    .cm-stats {
+        padding-bottom: 38px;
+    }
+    .cm-stats-inner {
+        width: calc(100% - 32px);
+        border-radius: 20px;
+    }
+    .cm-stat {
+        padding: 20px 16px;
+    }
+    .cm-stat span {
+        font-size: 12.5px;
+    }
+    .cm-stat small {
+        font-size: 11px;
+    }
+}
+
+/* 11. REDUCED MOTION ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .cm-themed main * {
+        transition-duration: 0.01ms !important;
+    }
+    .cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular,
+    .cm-themed main :hover {
+        transform: none !important;
+    }
+}

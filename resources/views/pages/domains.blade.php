@@ -72,6 +72,14 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.domains'))
+            @include('components.sig-tld-marquee')
+        @endif
+
         {{-- 02. POPULAR EXTENSIONS: two large cards, then compact cards --}}
         <section class="cmds-section" aria-labelledby="cmds-extensions-title">
             <div class="cmds-container">

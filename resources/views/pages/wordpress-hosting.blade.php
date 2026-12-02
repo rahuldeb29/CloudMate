@@ -117,6 +117,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- ── Business & WooCommerce use cases ── --}}
         <section class="cmwp-section cmwp-business-section" aria-labelledby="cmwp-business-heading">
             <div class="cmwp-container">

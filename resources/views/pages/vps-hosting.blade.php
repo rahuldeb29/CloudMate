@@ -135,6 +135,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- ── Pricing ──
         pricing.js swaps prices and links using the data-* attributes on each card. --}}
         <section class="cmvps-section cmvps-pricing" id="cmvps-plans" aria-labelledby="cmvps-pricing-title">

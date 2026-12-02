@@ -91,6 +91,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- 02. PLANS --}}
         <section class="cmds-section" id="cmco-cs-plans" aria-labelledby="cmco-cs-plans-title">
             <div class="cmds-container">
@@ -129,6 +132,11 @@
                 </p>
             </div>
         </section>
+
+        {{-- Signature section (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if (config('theme.pages.cloud-servers'))
+            @include('components.sig-cloud-builder')
+        @endif
 
         {{-- 03. INCLUDED WITH EVERY SERVER --}}
         <section class="cmds-section cmds-tint" aria-labelledby="cmco-cs-included-title">

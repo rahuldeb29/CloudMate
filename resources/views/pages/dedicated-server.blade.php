@@ -98,6 +98,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- 02. TRUST STRIP --}}
         <div class="cmdedi-trust-section">
             <div class="cmdedi-container">

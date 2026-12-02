@@ -85,6 +85,9 @@
             </div>
         </section>
 
+        {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
+        @include('components.stat-strip')
+
         {{-- 02. PLANS --}}
         <section class="cmds-section" id="cmco-product-plans" aria-labelledby="cmco-product-plans-title">
             <div class="cmds-container">
@@ -115,6 +118,11 @@
                 <p class="cmds-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{ $page['note'] }}</p>
             </div>
         </section>
+
+        {{-- Signature sections (redesign; shown only while the page has a theme in config/theme.php) --}}
+        @if ($product === 'colocation' && config('theme.pages.colocation'))
+            @include('components.sig-rack-picker')
+        @endif
 
         {{-- BENTO GRID (config/page_design.php) --}}
         @php [[$bentoEyebrow, $bentoTitle, $bentoText], $bentoCards] = $design['bento']; @endphp
@@ -189,6 +197,10 @@
             </div>
         </section>
         @endunless
+
+        @if ($product === 'managed-vps' && config('theme.pages.managed-vps'))
+            @include('components.sig-managed-day')
+        @endif
 
         {{-- SELF-MANAGED VS MANAGED (optional) --}}
         @isset($page['compare'])
