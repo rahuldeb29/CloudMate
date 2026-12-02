@@ -1,0 +1,572 @@
+/* =====================================================================
+   CARD SCENES (components/card-scene.blade.php)
+   An animated picture in the background of a card. Hidden until the card is
+   hovered or focused (touch screens: .is-playing, added by theme.js when the
+   card scrolls into view). The card's text sits above it and never moves.
+
+   Base styles are the finished picture, so with motion turned off the scene
+   still shows, just without moving. Keyframes start from the hidden state.
+   Colours come from the page's accent (theme.css), with blue as a fallback.
+   ===================================================================== */
+
+.cm-scene-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.cm-scene-card > :not(.cm-scene) {
+    position: relative;
+    z-index: 1;
+}
+.cm-scene {
+    --sc-accent: var(--accent, #0878d4);
+    --sc-accent-2: var(--accent-2, #38a6f5);
+    --sc-soft: var(--accent-soft, #e6f1fd);
+    --sc-line: #cfdae6;
+    --sc-ink: #10203d;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+/* The card's background tints while the scene plays */
+.cm-scene-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--accent-2, #38a6f5) 14%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--accent, #0878d4) 4%, #fff), #fff 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+.cm-scene-card:is(:hover, :focus-within, .is-playing)::before,
+.cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene {
+    opacity: 1;
+}
+
+/* Shared shapes */
+.cm-scene text {
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+}
+.cm-scene :is(.sc-window rect, .sc-cart path, .sc-tile rect, .sc-toast rect) {
+    fill: #fff;
+    stroke: var(--sc-line);
+    stroke-width: 1.2;
+}
+.cm-scene .sc-window path {
+    fill: none;
+    stroke: var(--sc-line);
+    stroke-width: 1.2;
+}
+.cm-scene .sc-window circle {
+    fill: var(--sc-line);
+}
+.cm-scene .sc-amb > * {
+    opacity: 0.35;
+}
+.cm-scene * {
+    transform-box: fill-box;
+}
+
+/* ---------- E-COMMERCE: products into a cart ---------- */
+
+.cm-scene-commerce .sc-belt {
+    stroke: var(--sc-line);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+}
+.cm-scene-commerce .sc-item {
+    transform-box: view-box;
+    transform: translate(calc(150px + var(--i) * 46px), 78px);
+}
+.cm-scene-commerce .sc-item rect {
+    fill: var(--sc-soft);
+    stroke: var(--sc-accent);
+    stroke-width: 1.3;
+}
+.cm-scene-commerce .sc-item path {
+    fill: none;
+    stroke: var(--sc-accent);
+    stroke-width: 1.3;
+}
+.cm-scene-commerce .sc-cart path {
+    fill: none;
+    stroke: var(--sc-ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cm-scene-commerce .sc-cart circle {
+    fill: #fff;
+    stroke: var(--sc-ink);
+    stroke-width: 1.8;
+}
+.cm-scene-commerce .sc-badge circle {
+    fill: var(--sc-accent);
+}
+.cm-scene-commerce .sc-badge text {
+    fill: #fff;
+    font-size: 10px;
+    text-anchor: middle;
+    opacity: 0;
+}
+.cm-scene-commerce .sc-badge text:last-child {
+    opacity: 1;
+}
+.cm-scene-commerce .sc-toast circle {
+    fill: var(--sc-accent);
+}
+.cm-scene-commerce .sc-toast path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cm-scene-commerce .sc-toast text {
+    fill: var(--sc-ink);
+}
+.cm-scene-commerce .sc-amb path {
+    fill: var(--sc-soft);
+    stroke: var(--sc-accent);
+    stroke-width: 1;
+}
+
+/* ---------- SAAS: code, then deploy ---------- */
+
+.cm-scene-saas .sc-code {
+    transform-origin: left center;
+}
+.cm-scene-saas .sc-code-a {
+    fill: var(--sc-accent);
+}
+.cm-scene-saas .sc-code-b {
+    fill: #c3cfdc;
+}
+.cm-scene-saas .sc-code-c {
+    fill: var(--sc-accent-2);
+}
+.cm-scene-saas .sc-pill {
+    transform-origin: center;
+}
+.cm-scene-saas .sc-pill rect {
+    fill: var(--sc-accent);
+}
+.cm-scene-saas .sc-pill path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cm-scene-saas .sc-pill text {
+    fill: #fff;
+}
+.cm-scene-saas .sc-bar {
+    fill: var(--sc-accent);
+    transform-origin: bottom center;
+}
+
+/* ---------- BUSINESS WEBSITES: a site loads, a visitor clicks ---------- */
+
+.cm-scene-business .sc-url {
+    fill: #f1f5f9;
+    stroke: none;
+}
+.cm-scene-business .sc-online {
+    fill: #16a34a;
+}
+.cm-scene-business .sc-nav {
+    fill: #e2e8f0;
+}
+.cm-scene-business .sc-hero {
+    fill: var(--sc-soft);
+    stroke: color-mix(in srgb, var(--sc-accent) 30%, transparent);
+}
+.cm-scene-business .sc-line {
+    fill: #cbd5e1;
+}
+.cm-scene-business .sc-btn {
+    fill: var(--sc-accent);
+    transform-origin: center;
+}
+.cm-scene-business .sc-cursor {
+    fill: var(--sc-ink);
+    stroke: #fff;
+    stroke-width: 1;
+    transform-box: view-box;
+    transform: translate(262px, 77px);
+}
+.cm-scene-business .sc-tower {
+    fill: var(--sc-soft);
+    stroke: var(--sc-accent);
+    stroke-width: 1;
+}
+.cm-scene-business .sc-win {
+    fill: var(--sc-accent-2);
+}
+
+/* ---------- DEVELOPERS & AGENCIES: client sites launch ---------- */
+
+.cm-scene-agency .sc-fav {
+    fill: var(--sc-soft);
+    stroke: var(--sc-accent);
+    stroke-width: 1.2;
+}
+.cm-scene-agency .sc-tile text {
+    fill: var(--sc-ink);
+    font-size: 8.5px;
+    font-weight: 500;
+}
+.cm-scene-agency .sc-tick {
+    transform-origin: center;
+}
+.cm-scene-agency .sc-tick circle {
+    fill: #16a34a;
+}
+.cm-scene-agency .sc-tick path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cm-scene-agency .sc-link {
+    fill: none;
+    stroke: var(--sc-accent);
+    stroke-width: 1.2;
+    stroke-dasharray: 160;
+}
+.cm-scene-agency .sc-node {
+    fill: #fff;
+    stroke: var(--sc-accent);
+    stroke-width: 1.4;
+    transform-origin: center;
+}
+
+/* =====================================================================
+   MOTION: only while the card is active, and only if motion is allowed
+   ===================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* E-commerce */
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-belt {
+        animation: sc-belt 0.8s linear infinite;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-item {
+        animation: sc-item 3s cubic-bezier(0.4, 0, 0.3, 1) calc(var(--i) * 1s) infinite backwards;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-cart {
+        animation: sc-cart 1s ease-out 2s infinite;
+        transform-origin: 310px 70px;
+        transform-box: view-box;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-badge text {
+        animation: sc-count 3s linear calc(2.05s + var(--i) * 1s) infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-badge {
+        animation: sc-pop 1s ease-out 2.05s infinite;
+        transform-origin: 342px 38px;
+        transform-box: view-box;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-toast {
+        animation: sc-toast 3s ease 0.4s infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene-commerce .sc-amb path {
+        animation: sc-float 3s ease-in-out calc(var(--i) * 0.5s) infinite;
+    }
+    /* SaaS */
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-code {
+        animation: sc-type 3.6s ease calc(var(--i) * 0.35s) infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-pill {
+        animation: sc-deploy 3.6s ease infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-bar {
+        animation: sc-rise 1.8s ease-in-out calc(var(--i) * 0.15s) infinite alternate both;
+    }
+    /* Business websites */
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-part {
+        animation: sc-load 4s ease calc(var(--i) * 0.25s) infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-cursor {
+        animation: sc-cursor 4s ease infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-btn {
+        animation: sc-load 4s ease 1s infinite both, sc-click 4s ease infinite;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-online {
+        animation: sc-blink 1.2s ease-in-out infinite;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-win {
+        animation: sc-light 2.4s steps(1, end) calc(var(--i) * 0.4s) infinite;
+    }
+    /* Developers & agencies */
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-tile {
+        animation: sc-tile 4.2s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 0.45s) infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-tick {
+        animation: sc-tick 4.2s ease calc(var(--i) * 0.45s) infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-link {
+        animation: sc-draw 4.2s ease infinite both;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .sc-node {
+        animation: sc-node 1.6s ease-in-out calc(var(--i) * 0.2s) infinite alternate;
+    }
+}
+
+@keyframes sc-belt {
+    to {
+        stroke-dashoffset: -12;
+    }
+}
+@keyframes sc-item {
+    0% {
+        opacity: 0;
+        transform: translate(118px, 78px);
+    }
+    10% {
+        opacity: 1;
+    }
+    55% {
+        transform: translate(268px, 78px);
+    }
+    68% {
+        opacity: 1;
+        transform: translate(306px, 54px) scale(0.85);
+    }
+    76%,
+    100% {
+        opacity: 0;
+        transform: translate(312px, 64px) scale(0.6);
+    }
+}
+@keyframes sc-cart {
+    0%,
+    100% {
+        transform: none;
+    }
+    12% {
+        transform: translateY(2px) rotate(-3deg);
+    }
+    26% {
+        transform: none;
+    }
+}
+@keyframes sc-count {
+    0% {
+        opacity: 0;
+    }
+    0.1%,
+    33.3% {
+        opacity: 1;
+    }
+    33.4%,
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes sc-pop {
+    0%,
+    100% {
+        transform: none;
+    }
+    12% {
+        transform: scale(1.25);
+    }
+    28% {
+        transform: none;
+    }
+}
+@keyframes sc-toast {
+    0%,
+    30% {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    40%,
+    85% {
+        opacity: 1;
+        transform: none;
+    }
+    95%,
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+@keyframes sc-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-5px) rotate(-6deg);
+    }
+}
+@keyframes sc-type {
+    0%,
+    6% {
+        transform: scaleX(0);
+    }
+    24%,
+    88% {
+        transform: scaleX(1);
+    }
+    100% {
+        transform: scaleX(0);
+    }
+}
+@keyframes sc-deploy {
+    0%,
+    52% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+    66%,
+    88% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+@keyframes sc-rise {
+    from {
+        transform: scaleY(0.35);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+@keyframes sc-load {
+    0%,
+    4% {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    16%,
+    90% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes sc-cursor {
+    0%,
+    30% {
+        opacity: 0;
+        transform: translate(338px, 92px);
+    }
+    38% {
+        opacity: 1;
+    }
+    58% {
+        transform: translate(262px, 77px);
+    }
+    62% {
+        transform: translate(262px, 77px) scale(0.85);
+    }
+    66%,
+    88% {
+        opacity: 1;
+        transform: translate(262px, 77px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(262px, 77px);
+    }
+}
+@keyframes sc-click {
+    0%,
+    60% {
+        filter: none;
+    }
+    63% {
+        filter: brightness(1.25);
+    }
+    70%,
+    100% {
+        filter: none;
+    }
+}
+@keyframes sc-blink {
+    50% {
+        opacity: 0.35;
+    }
+}
+@keyframes sc-light {
+    0% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+@keyframes sc-tile {
+    0%,
+    4% {
+        opacity: 0;
+        transform: translateX(26px);
+    }
+    18%,
+    86% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+@keyframes sc-tick {
+    0%,
+    26% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    34% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    40%,
+    86% {
+        opacity: 1;
+        transform: none;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes sc-draw {
+    0% {
+        stroke-dashoffset: 160;
+    }
+    45%,
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+@keyframes sc-node {
+    to {
+        transform: scale(1.3);
+    }
+}

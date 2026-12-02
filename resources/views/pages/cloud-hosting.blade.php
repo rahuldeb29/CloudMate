@@ -446,7 +446,11 @@
 
                 @foreach ($useCases as $case)
 
-                    <article class="cmcloud-usecase">
+                    <article @class(['cmcloud-usecase', 'cm-scene-card' => isset($case['scene'])])>
+
+                        @isset($case['scene'])
+                            @include('components.card-scene', ['scene' => $case['scene']])
+                        @endisset
 
                         <span class="cmcloud-usecase-icon">
 

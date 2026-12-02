@@ -2,7 +2,7 @@
 | Page theme behaviour (config/theme.php). Loaded on inner pages only.
 |  1. Plan builder (Cloud Servers)     4. Plan finder (Shared Hosting)
 |  2. Rack picker (Colocation)        5. Count-up numbers (stat strip)
-|  3. SSL finder (SSL Certificates)
+|  3. SSL finder (SSL Certificates)   6. Card scenes on touch screens
 | Every widget is filled in on the server, so it still reads correctly without JavaScript.
 */
 
@@ -205,4 +205,17 @@ cmEach("[data-pf]", function (box) {
     }, { threshold: 0.4 });
 
     cmEach(".cm-stat strong[data-count]", function (el) { observer.observe(el); });
+})();
+
+// 6. CARD SCENES: on touch screens (no hover) a card's background scene plays
+// while the card is in view (components/card-scene.blade.php)
+(function () {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(hover: hover)").matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            entry.target.classList.toggle("is-playing", entry.isIntersecting);
+        });
+    }, { threshold: 0.6 });
+    cmEach(".cm-scene-card", function (card) { observer.observe(card); });
 })();
