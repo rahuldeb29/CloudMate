@@ -175,7 +175,8 @@ cmEach("[data-pf]", function (box) {
     function run(el) {
         var text = el.getAttribute("data-count");
         var m = text.match(pattern);
-        if (!m || text.indexOf("/") !== -1) return;
+        // Plain figures only (₹944, 16 GB, 99.99%); phrases like "1U to 5U" stay as they are
+        if (!m || text.indexOf("/") !== -1 || !/^\s?[A-Za-z%+]{0,5}$/.test(m[3])) return;
         var target = parseFloat(m[2].replace(/,/g, ""));
         var decimals = (m[2].split(".")[1] || "").length;
         var commas = m[2].indexOf(",") !== -1 || target >= 1000;

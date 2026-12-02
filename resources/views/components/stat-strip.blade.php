@@ -152,14 +152,14 @@
             @foreach ($stats as $stat)
                 @php [$big, $label, $note] = $stat; @endphp
                 <div class="cm-stat">
-                    <span class="cm-stat-icon" aria-hidden="true"><i class="{{ $stat[3] ?? ($icons[$label] ?? 'fa-solid fa-circle-check') }}"></i></span>
-                    <div class="cm-stat-body">
-                        <strong @class(['is-long' => mb_strlen((string) $big) > 7]) data-count="{{ $big }}">{{ $big }}</strong>
-                        <span>{{ $label }}</span>
-                        @if ($note)
-                            <small>{{ $note }}</small>
-                        @endif
+                    <div class="cm-stat-head">
+                        <span class="cm-stat-icon">@include('components.line-icon', ['name' => $stat[3] ?? ($icons[$label] ?? 'check')])</span>
+                        <span class="cm-stat-label">{{ $label }}</span>
                     </div>
+                    <strong @class(['cm-stat-value', 'is-long' => mb_strlen((string) $big) > 7]) data-count="{{ $big }}">{{ $big }}</strong>
+                    @if ($note)
+                        <small class="cm-stat-note">{{ $note }}</small>
+                    @endif
                 </div>
             @endforeach
         </div>
