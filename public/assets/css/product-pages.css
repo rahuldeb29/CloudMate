@@ -242,13 +242,6 @@
 }
 
 /* Two-column comparison */
-.cmpp-table {
-    max-width: 920px;
-    margin-inline: auto;
-}
-.cmpp-table .cmds-table {
-    min-width: 0;
-}
 
 /* Animated hero (Managed VPS) */
 .cmpp-lottie {

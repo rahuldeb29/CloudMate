@@ -272,28 +272,9 @@
    04. BREADCRUMB
    ========================================================== */
 
-.cmbiz-breadcrumb {
-    display: flex;
-    align-items: center;
 
-    gap: 11px;
-    margin-bottom: 22px;
 
-    font-size: 12px;
-    font-weight: 500;
-}
 
-.cmbiz-breadcrumb a {
-    color: var(--muted);
-}
-
-.cmbiz-breadcrumb a:hover {
-    color: var(--blue);
-}
-
-.cmbiz-breadcrumb > span:nth-child(2) {
-    color: #95a9c1;
-}
 
 
 /* ==========================================================

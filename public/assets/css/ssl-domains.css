@@ -1165,11 +1165,6 @@
     color: var(--blue);
     font-size: 13px;
 }
-.cmds-table-tld {
-    color: var(--blue);
-    font-size: 16px;
-    font-weight: 700;
-}
 .cmds-table strong {
     font-weight: 600;
 }

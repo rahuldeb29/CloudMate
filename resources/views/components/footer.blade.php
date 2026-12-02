@@ -113,7 +113,7 @@
                     </li>
                     <li>
                         <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                        <span><a href="mailto:{{ config('cloudmate.support_email') }}">{{ config('cloudmate.support_email') }}</a><small>Tickets answered 24/7</small></span>
+                        <span><strong class="cm-footer-email">{{ config('cloudmate.support_email') }}</strong><small>Tickets answered 24/7</small></span>
                     </li>
                 </ul>
 

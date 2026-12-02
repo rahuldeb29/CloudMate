@@ -252,7 +252,8 @@
   min-width: 0;
 }
 
-.cm-footer-contact a {
+.cm-footer-contact a,
+.cm-footer-email {
   color: var(--ft-ink);
   font-size: 14px;
   font-weight: 500;
