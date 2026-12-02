@@ -27,7 +27,7 @@
     $hasImage = static fn(string $file): bool => file_exists(public_path("assets/images/{$file}"));
     // First file that exists, so a page-specific image can be dropped in later and take over from the fallback.
     $firstImage = static fn(string ...$files): ?string => collect($files)->first($hasImage);
-    // Hero: add public/assets/images/dedi-hero.webp and it appears here; until then the space stays empty.
+    // Hero: the static server illustration (dedi-hero.webp).
     $heroImage = $firstImage('dedi-hero.webp');
     // Infrastructure: the server illustration, unless dedi-infrastructure.webp is added.
     $infraImage = $firstImage('dedi-infrastructure.webp', 'cloudmate-server.webp');
