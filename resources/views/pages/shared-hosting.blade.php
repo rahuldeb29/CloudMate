@@ -80,14 +80,14 @@
                             @include('components.hero-price', [
                                 'amount' => '₹' . number_format(min(array_map(fn ($p) => (float) ($p['monthly_price'] ?? $p['price']), $plans)), 2),
                                 'note' => 'Prices include 18% GST',
+                                'cta' => ['Explore plans', '#cmsh-plans', 'cmsh-btn cmsh-btn-primary'],
                             ])
-                            <br>
+                        @else
+                            <a href="#cmsh-plans" class="cmsh-btn cmsh-btn-primary">
+                                Explore plans
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         @endif
-
-                        <a href="#cmsh-plans" class="cmsh-btn cmsh-btn-primary">
-                            Explore plans
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
 
                     </div>
 
