@@ -1,5 +1,6 @@
 /**
- * Plays the animated hero on the Managed VPS page (data-lottie = path to the animation).
+ * Plays an animated hero (Managed VPS, WordPress Hosting): data-lottie = path to the animation.
+ * Whatever is inside the box (a card or an image) shows until the animation loads, and stays if it can't.
  * Visitors who ask for reduced motion see a still frame, and it pauses off screen.
  */
 
@@ -20,7 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // The static card stays as a fallback until the animation is ready.
     animation.addEventListener("DOMLoaded", () => {
-        box.querySelector(".cmco-profile")?.remove();
+        Array.from(box.children).forEach((child) => {
+            if (child.tagName.toLowerCase() !== "svg") child.remove();
+        });
         box.classList.add("cmpp-lottie");
         animation.resize();
         if (still) animation.goToAndStop(60, true);

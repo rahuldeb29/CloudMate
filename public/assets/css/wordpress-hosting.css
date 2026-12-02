@@ -2307,3 +2307,12 @@
         transform: none !important;
     }
 }
+
+/* Hero animation (animated SVG, replaces the hero image) */
+.cmwp-hero-animation {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin-inline: auto;
+}
