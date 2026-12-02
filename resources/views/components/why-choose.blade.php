@@ -57,7 +57,8 @@
             <div class="why-side-column">
 
                 <!-- MAXIMUM RELIABILITY -->
-                <article class="why-feature-card reliability">
+                <article class="why-feature-card reliability cm-scene-card">
+                    @include('components.card-scene', ['scene' => 'pulse'])
                     <div class="why-card-heading">
                         <span class="why-icon"><i class="fa-solid fa-shield-halved"></i></span>
                         <h3>Maximum Reliability</h3>
@@ -75,7 +76,8 @@
                 </article>
 
                 <!-- POWERFUL HARDWARE -->
-                <article class="why-feature-card hardware">
+                <article class="why-feature-card hardware cm-scene-card">
+                    @include('components.card-scene', ['scene' => 'chip'])
                     <div class="why-card-heading">
                         <span class="why-icon"><i class="fa-solid fa-microchip"></i></span>
                         <h3>Powerful Hardware</h3>
@@ -91,7 +93,8 @@
             </div>
 
             <!-- CENTER: HUMAN SUPPORT -->
-            <article class="why-support-card">
+            <article class="why-support-card cm-scene-card">
+                @include('components.card-scene', ['scene' => 'support', 'place' => 'top'])
                 <div class="why-support-content">
                     <span class="why-icon support-icon"><i class="fa-solid fa-headset"></i></span>
 
@@ -121,7 +124,8 @@
             <div class="why-side-column">
 
                 <!-- NETWORK SECURITY -->
-                <article class="why-feature-card network">
+                <article class="why-feature-card network cm-scene-card">
+                    @include('components.card-scene', ['scene' => 'network'])
                     <div class="why-card-heading">
                         <span class="why-icon"><i class="fa-solid fa-network-wired"></i></span>
                         <h3>Network Security</h3>
@@ -139,7 +143,8 @@
                 </article>
 
                 <!-- BUILT TO SCALE -->
-                <article class="why-feature-card scalability">
+                <article class="why-feature-card scalability cm-scene-card">
+                    @include('components.card-scene', ['scene' => 'scale'])
                     <div class="why-card-heading">
                         <span class="why-icon"><i class="fa-solid fa-chart-simple"></i></span>
                         <h3>Built to Scale</h3>

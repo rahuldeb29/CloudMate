@@ -74,7 +74,8 @@
 
                 <div class="cmco-link-grid">
                     @foreach ($copy['account'] as [$icon, $title, $text, $url])
-                        <a href="{{ $url }}" class="cmco-link-card" target="_blank" rel="noopener">
+                        <a href="{{ $url }}" class="cmco-link-card cm-scene-card" target="_blank" rel="noopener">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'support')])
                             <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>
@@ -98,7 +99,8 @@
 
                 <ol class="cmds-steps cmds-steps-cards">
                     @foreach ($copy['steps'] as [$icon, $title, $text])
-                        <li class="cmds-step">
+                        <li class="cmds-step cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'support')])
                             <span class="cmds-step-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>

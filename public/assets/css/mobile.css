@@ -90,10 +90,6 @@ html {
 /* READABLE TEXT AND EASIER TAPPING */
 
 @media (max-width: 600px) {
-    .cm-footer a {
-        font-size: 13px;
-    }
-
     .cm-faq-section .cm-faq-question {
         font-size: 14px;
     }

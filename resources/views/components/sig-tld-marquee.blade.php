@@ -18,7 +18,8 @@
         @foreach ([false, true] as $copy)
             <ul class="cm-marquee-track" @if ($copy) aria-hidden="true" @endif>
                 @foreach ($domains as [$tld, $text, $price, $featured, $type])
-                    <li @class(['cm-tld', 'is-featured' => $featured])>
+                    <li @class(['cm-scene-card', 'cm-tld', 'is-featured' => $featured])>
+                        @include('components.card-scene', ['scene' => 'domain'])
                         <strong>{{ $tld }}</strong>
                         <span>₹{{ number_format($price, 2) }}<small>/year</small></span>
                         <em>{{ $type }}</em>

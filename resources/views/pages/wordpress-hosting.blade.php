@@ -134,7 +134,8 @@
 
                 <div class="cmwp-usecase-grid">
                     @foreach ($useCases as $case)
-                        <article class="cmwp-usecase cmwp-usecase-{{ $case['slug'] }}">
+                        <article class="cmwp-usecase cmwp-usecase-{{ $case['slug'] }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $case['label'] . ' ' . $case['title'], 'website'), 'place' => 'top'])
                             <div class="cmwp-usecase-copy">
                                 <div class="cmwp-usecase-label">
                                     <span class="cmwp-usecase-icon">{!! $icon($case['icon']) !!}</span>
@@ -184,9 +185,10 @@
                         @endphp
 
                         <article
-                            class="cmwp-plan cmwp-plan-{{ $style['type'] }} {{ $plan['popular'] ? 'cmwp-plan-popular' : '' }}"
+                            class="cmwp-plan cmwp-plan-{{ $style['type'] }} {{ $plan['popular'] ? 'cmwp-plan-popular' : '' }} cm-scene-card"
                             data-plan-card="{{ $loop->index }}" data-monthly="{{ $monthlyRate }}" data-yearly="{{ $yearlyRate }}"
                             data-yearly-total="{{ $yearlyTotal }}">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name']), 'place' => 'top'])
 
                             <div class="cmwp-plan-ribbon {{ $style['ribbon'] === '' ? 'cmwp-ribbon-empty' : '' }}">
                                 {{ $style['ribbon'] }}</div>
@@ -285,7 +287,8 @@
 
                 <div class="cmwp-bento-grid">
                     @foreach ($bentoCards as $card)
-                        <article class="cmwp-bento-card cmwp-bento-{{ $card['slug'] }}">
+                        <article class="cmwp-bento-card cmwp-bento-{{ $card['slug'] }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $card['label'] . ' ' . $card['title'], 'install'), 'place' => 'top'])
                             <div class="cmwp-bento-content">
                                 <span class="cmwp-bento-number">{{ $card['label'] }}</span>
                                 <h3>{!! $card['title'] !!}</h3>

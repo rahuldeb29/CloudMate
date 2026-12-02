@@ -187,7 +187,8 @@
 
                 <div class="cmco-spec-grid">
                     @foreach ($page['specs'] as [$icon, $value, $label])
-                        <div class="cmco-spec">
+                        <div class="cmco-spec cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $label . ' ' . $value, 'server')])
                             <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <strong>{{ $value }}</strong>
                             <span>{{ $label }}</span>

@@ -9,14 +9,17 @@
    Colours come from the page's accent (theme.css), with blue as a fallback.
    ===================================================================== */
 
+/* The card is its own stacking context, so the tint and the scene (z-index -1) paint
+   above the card's background but under all of its content, without touching how
+   that content is positioned. Only the scene layers are clipped to the card's corners,
+   so badges that stick out of a card (a plan's "Most popular") still show. */
 .cm-scene-card {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
 }
-.cm-scene-card > :not(.cm-scene) {
-    position: relative;
-    z-index: 1;
+.cm-scene-card > .cm-scene {
+    border-radius: inherit;
+    overflow: hidden;
 }
 .cm-scene {
     --sc-accent: var(--accent, #0878d4);
@@ -26,7 +29,7 @@
     --sc-ink: #10203d;
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
     opacity: 0;
@@ -34,18 +37,19 @@
     transition: opacity 0.35s ease;
 }
 /* The card's background tints while the scene plays */
-.cm-scene-card::before {
-    content: "";
+.cm-scene-tint {
+    border-radius: inherit;
+    pointer-events: none;
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     background:
         radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--accent-2, #38a6f5) 14%, transparent), transparent 70%),
-        linear-gradient(180deg, color-mix(in srgb, var(--accent, #0878d4) 4%, #fff), #fff 70%);
+        linear-gradient(180deg, color-mix(in srgb, var(--accent, #0878d4) 4%, transparent), transparent 70%);
     opacity: 0;
     transition: opacity 0.35s ease;
 }
-.cm-scene-card:is(:hover, :focus-within, .is-playing)::before,
+.cm-scene-card:is(:hover, :focus-within, .is-playing) > .cm-scene-tint,
 .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene {
     opacity: 1;
 }
@@ -569,4 +573,307 @@
     to {
         transform: scale(1.3);
     }
+}
+
+/* =====================================================================
+   MINI SCENES (components/card-scene-mini.blade.php)
+   For cards with the icon beside the text. A 200×120 picture pinned to the
+   bottom-right, in pale tones so the text over it stays readable.
+   Shapes take a colour class (k-*) and, if they move, a motion class (a-*).
+   --i staggers an element; --d is the length of one loop.
+   ===================================================================== */
+
+.cm-scene--mini {
+    --d: 4s;
+    --st: 0.3s;
+    inset: auto 0 0 auto;
+    width: min(60%, 220px);
+    height: 100%;
+    max-height: 150px;
+    /* Fades out towards the text on the left */
+    -webkit-mask-image: linear-gradient(100deg, transparent 8%, #000 52%);
+    mask-image: linear-gradient(100deg, transparent 8%, #000 52%);
+}
+.cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini {
+    opacity: 0.8;
+}
+/* Cards with a full-width button at the bottom (home page) keep the picture above it */
+.cm-scene-card:has(.why-price-btn) .cm-scene--mini {
+    inset: auto 0 64px auto;
+    height: 110px;
+}
+/* Tint from the bottom-right, where the picture is */
+.cm-scene-tint--corner {
+    background:
+        radial-gradient(80% 90% at 100% 100%, color-mix(in srgb, var(--accent-2, #38a6f5) 13%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--accent, #0878d4) 3%, transparent), transparent 70%);
+}
+
+/* Colours */
+.cm-scene--mini .k-card { fill: #fff; stroke: var(--sc-line); stroke-width: 1.2; }
+.cm-scene--mini .k-soft { fill: var(--sc-soft); stroke: color-mix(in srgb, var(--sc-accent) 40%, transparent); stroke-width: 1.2; }
+.cm-scene--mini .k-acc-soft { fill: color-mix(in srgb, var(--sc-accent) 22%, #fff); stroke: color-mix(in srgb, var(--sc-accent) 50%, transparent); stroke-width: 1.2; }
+.cm-scene--mini .k-acc { fill: var(--sc-accent); }
+.cm-scene--mini .k-acc2 { fill: var(--sc-accent-2); }
+.cm-scene--mini .k-white { fill: #fff; }
+.cm-scene--mini .k-pale { fill: #dfe6ee; }
+.cm-scene--mini .k-pale-dark { fill: #c3cfdc; }
+.cm-scene--mini .k-pale-map { fill: #eef3f8; stroke: var(--sc-line); stroke-width: 1.2; }
+.cm-scene--mini .k-ink { fill: var(--sc-ink); }
+.cm-scene--mini .k-ok { fill: #16a34a; }
+.cm-scene--mini .k-ok-soft { fill: #e7f6ec; stroke: #9bd8ae; stroke-width: 1; }
+.cm-scene--mini .k-threat { fill: #f59e0b; }
+.cm-scene--mini .k-coin { fill: #fde68a; stroke: #d6a21e; stroke-width: 1.2; }
+.cm-scene--mini .k-flame { fill: #f59e0b; }
+.cm-scene--mini .k-stamp { fill: #fff; stroke: #16a34a; stroke-width: 1.6; }
+.cm-scene--mini .k-node { fill: #fff; stroke: var(--sc-accent); stroke-width: 1.5; }
+.cm-scene--mini .k-toggle { fill: var(--sc-accent); }
+.cm-scene--mini .k-knob { fill: #fff; }
+.cm-scene--mini .k-cursor { fill: var(--sc-ink); stroke: #fff; stroke-width: 1; }
+.cm-scene--mini .k-cart-wheel { stroke: var(--sc-ink); stroke-width: 1.8; }
+.cm-scene--mini :is(.k-stroke, .k-line, .k-line-acc, .k-pale-line, .k-ok-line, .k-road, .k-track, .k-arc, .k-needle, .k-check, .k-mark, .k-ring, .k-orbit, .k-flow, .k-gear, .k-cart) {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cm-scene--mini .k-stroke { stroke: var(--sc-accent); stroke-width: 1.5; }
+.cm-scene--mini .k-thick { stroke-width: 2.6; }
+.cm-scene--mini .k-line { stroke: var(--sc-line); stroke-width: 1.4; }
+.cm-scene--mini .k-line-acc { stroke: color-mix(in srgb, var(--sc-accent) 45%, transparent); stroke-width: 1.2; }
+.cm-scene--mini .k-pale-line { stroke: #dfe6ee; stroke-width: 2.4; }
+.cm-scene--mini .k-ok-line { stroke: #16a34a; stroke-width: 1.6; }
+.cm-scene--mini .k-road { stroke: #fff; stroke-width: 6; }
+.cm-scene--mini .k-track { stroke: #e3e9f0; stroke-width: 7; }
+.cm-scene--mini .k-arc { stroke: var(--sc-accent); stroke-width: 7; }
+.cm-scene--mini .k-needle { stroke: var(--sc-ink); stroke-width: 2.6; }
+.cm-scene--mini .k-check { stroke: var(--sc-accent); stroke-width: 3.2; }
+.cm-scene--mini .k-mark { stroke: #fff; stroke-width: 1.7; }
+.cm-scene--mini .k-ring { stroke: var(--sc-accent); stroke-width: 1.4; opacity: 0; }
+.cm-scene--mini .k-orbit { stroke: var(--sc-accent); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.cm-scene--mini .k-flow { stroke: var(--sc-accent); stroke-width: 1.8; stroke-dasharray: 4 7; }
+.cm-scene--mini .k-gear { stroke: var(--sc-accent); stroke-width: 4; stroke-dasharray: 2.8 2.7; stroke-linecap: butt; }
+.cm-scene--mini .k-cart { stroke: var(--sc-ink); stroke-width: 1.8; }
+.cm-scene--mini .k-t { font-size: 8.5px; fill: #64748b; }
+.cm-scene--mini .k-t-big { font-size: 11px; fill: var(--sc-ink); }
+.cm-scene--mini .k-t-acc { fill: var(--sc-accent); }
+.cm-scene--mini .k-t-ok { fill: #15803d; }
+.cm-scene--mini .k-t-white { fill: #fff; }
+
+/* Where each kind of motion turns or grows from */
+.cm-scene--mini [class*="a-"] { transform-origin: center; }
+.cm-scene--mini :is(.a-grow-x, .a-type) { transform-origin: left center; }
+.cm-scene--mini .a-grow-y { transform-origin: center bottom; }
+.cm-scene--mini .a-swing { transform-origin: 50% 0; }
+.cm-scene--mini .a-sweep { transform-origin: 50% 100%; transform: rotate(48deg); }
+.cm-scene--mini .a-draw { stroke-dasharray: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini :is(.a-in, .a-drop, .a-pop, .a-stamp, .a-grow-x, .a-type, .a-draw, .a-move, .a-land, .a-latch, .a-toggle, .a-knob, .a-row, .a-sweep) {
+        animation-duration: var(--d);
+        animation-delay: calc(var(--i, 0) * var(--st));
+        animation-iteration-count: infinite;
+        animation-fill-mode: both;
+        animation-timing-function: ease;
+    }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-in { animation-name: m-in; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-drop { animation-name: m-drop; animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1); }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-pop { animation-name: m-pop; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-stamp { animation-name: m-stamp; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-grow-x { animation-name: m-grow-x; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-type { animation-name: m-type; animation-timing-function: steps(8, end); }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-draw { animation-name: m-draw; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-move { animation-name: m-move; animation-duration: calc(var(--d) * 0.6); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-land { animation-name: m-land; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-latch { animation-name: m-latch; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-toggle { animation-name: m-toggle; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-knob { animation-name: m-knob; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-row { animation-name: m-row; animation-duration: calc(var(--d) * 0.5); }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-sweep { animation-name: m-sweep; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-blink { animation: m-blink 1.2s ease-in-out calc(var(--i, 0) * 0.2s) infinite; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-pulse { animation: m-pulse 1.6s ease-in-out calc(var(--i, 0) * 0.2s) infinite alternate; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-ring { animation: m-ring 2s ease-out calc(var(--i, 0) * 1s) infinite; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-grow-y { animation: m-grow-y calc(var(--d) * 0.45) ease-in-out calc(var(--i, 0) * var(--st)) infinite alternate both; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-float { animation: m-float 1.4s ease-in-out infinite alternate; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-swing { animation: m-swing 1.8s ease-in-out infinite alternate; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-spin { animation: m-spin 5s linear infinite; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-spin-slow { animation-duration: 40s; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .a-seek { animation: m-seek var(--d) ease-in-out infinite both; }
+    .cm-scene-card:is(:hover, :focus-within, .is-playing) .cm-scene--mini .k-flow { animation: m-flow 0.9s linear calc(var(--i, 0) * 0.3s) infinite; }
+}
+
+/* Scenes added for plans, steps, reviews and the rest */
+.cm-scene--mini .k-star { fill: #f5b301; }
+.cm-scene--mini .k-star-empty { fill: #e3e8ef; }
+.cm-scene--mini .k-glass { fill: rgba(255, 255, 255, 0.55); stroke: var(--sc-accent); stroke-width: 2.6; }
+.cm-scene--mini .k-hand { fill: none; stroke: var(--sc-accent); stroke-width: 2.2; stroke-linecap: round; }
+
+@keyframes m-seek {
+    0% { transform: translate(0, -32px); }
+    30% { transform: translate(44px, -10px); }
+    55%, 88% { transform: translate(26px, 14px); }
+    100% { transform: translate(0, -32px); }
+}
+
+/* Top-right placement, for tall cards whose bottom holds a list or a button (plans, bento, reviews) */
+.cm-scene--mini.cm-scene--top {
+    inset: 0 0 auto auto;
+    width: min(46%, 220px);
+    height: 150px;
+    max-height: none;
+    -webkit-mask-image: linear-gradient(225deg, #000 40%, transparent 85%);
+    mask-image: linear-gradient(225deg, #000 40%, transparent 85%);
+}
+/* Reviews start their quote high up, so the picture stays in the corner above it */
+.testimonial-card .cm-scene--mini.cm-scene--top {
+    height: 92px;
+}
+.cm-scene-tint--top {
+    background:
+        radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--accent-2, #38a6f5) 13%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--accent, #0878d4) 3%, transparent), transparent 60%);
+}
+
+/* ON COLOUR: cards with white text on a strong colour get a white, see-through picture */
+:is(.cmcloud-bento:not(.cmcloud-bento-support), .cmwp-bento-card:not(.cmwp-bento-support), .cmds-bento-card:not(.cmds-bento-4),
+    .cmds-tld-hero, .cm-faq-help, .cmpp-locations a, .why-feature-card.network) .cm-scene--mini {
+    --sc-accent: #fff;
+    --sc-accent-2: rgba(255, 255, 255, 0.75);
+    --sc-soft: rgba(255, 255, 255, 0.14);
+    --sc-line: rgba(255, 255, 255, 0.4);
+    --sc-ink: #fff;
+}
+:is(.cmcloud-bento:not(.cmcloud-bento-support), .cmwp-bento-card:not(.cmwp-bento-support), .cmds-bento-card:not(.cmds-bento-4),
+    .cmds-tld-hero, .cm-faq-help, .cmpp-locations a, .why-feature-card.network) .cm-scene--mini {
+    & :is(.k-card, .sc-window rect) { fill: rgba(255, 255, 255, 0.1); }
+    & .k-pale, & .k-pale-map, & .k-star-empty { fill: rgba(255, 255, 255, 0.28); }
+    & .k-pale-dark { fill: rgba(255, 255, 255, 0.45); }
+    & .k-acc-soft { fill: rgba(255, 255, 255, 0.24); stroke: rgba(255, 255, 255, 0.55); }
+    & .k-glass { fill: rgba(255, 255, 255, 0.15); }
+    & .k-node { fill: rgba(255, 255, 255, 0.2); }
+    & .k-track { stroke: rgba(255, 255, 255, 0.22); }
+    & .k-road { stroke: rgba(255, 255, 255, 0.35); }
+    & .k-t { fill: rgba(255, 255, 255, 0.85); }
+    & .k-t-white { fill: #10203d; }
+    & .k-cursor { stroke: transparent; }
+}
+:is(.cmcloud-bento:not(.cmcloud-bento-support), .cmwp-bento-card:not(.cmwp-bento-support), .cmds-bento-card:not(.cmds-bento-4),
+    .cmds-tld-hero, .cm-faq-help, .cmpp-locations a, .why-feature-card.network) > .cm-scene-tint {
+    background: radial-gradient(70% 70% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
+}
+
+@keyframes m-in {
+    0%, 4% { opacity: 0; transform: translateY(5px); }
+    16%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: none; }
+}
+@keyframes m-drop {
+    0%, 4% { opacity: 0; transform: translateY(-16px); }
+    20%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: none; }
+}
+@keyframes m-pop {
+    0%, 44% { opacity: 0; transform: scale(0.5); }
+    52% { opacity: 1; transform: scale(1.1); }
+    58%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: none; }
+}
+@keyframes m-stamp {
+    0%, 50% { opacity: 0; transform: scale(1.8); }
+    58% { opacity: 1; transform: scale(0.92); }
+    64%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: none; }
+}
+@keyframes m-grow-x {
+    0%, 6% { transform: scaleX(0); }
+    28%, 88% { transform: none; }
+    100% { transform: scaleX(0); }
+}
+@keyframes m-type {
+    0%, 4% { clip-path: inset(0 100% 0 0); }
+    36%, 88% { clip-path: inset(0 0 0 0); }
+    100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes m-draw {
+    0% { stroke-dashoffset: 1; opacity: 1; }
+    45%, 88% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes m-move {
+    0% { opacity: 0; transform: none; }
+    12% { opacity: 1; }
+    72% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+    84%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.6); }
+}
+@keyframes m-land {
+    0%, 8% { opacity: 0; transform: translate(var(--fx), var(--fy)); }
+    18% { opacity: 1; transform: translate(var(--fx), var(--fy)); }
+    48%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: none; }
+}
+@keyframes m-latch {
+    0%, 30% { transform: translateY(-4px); }
+    40%, 90% { transform: none; }
+    100% { transform: translateY(-4px); }
+}
+@keyframes m-toggle {
+    0%, 30% { fill: #cfd9e4; }
+    40%, 88% { fill: var(--sc-accent); }
+    100% { fill: #cfd9e4; }
+}
+@keyframes m-knob {
+    0%, 30% { transform: translateX(-12px); }
+    40%, 88% { transform: none; }
+    100% { transform: translateX(-12px); }
+}
+@keyframes m-row {
+    0%, 20% { fill: var(--sc-soft); }
+    35%, 60% { fill: color-mix(in srgb, var(--sc-accent) 45%, #fff); }
+    80%, 100% { fill: var(--sc-soft); }
+}
+@keyframes m-sweep {
+    0% { transform: rotate(-80deg); }
+    40% { transform: rotate(58deg); }
+    50% { transform: rotate(42deg); }
+    58%, 88% { transform: rotate(48deg); }
+    100% { transform: rotate(-80deg); }
+}
+@keyframes m-blink {
+    50% { opacity: 0.25; }
+}
+@keyframes m-pulse {
+    to { transform: scale(1.18); }
+}
+@keyframes m-ring {
+    0% { opacity: 0.8; transform: scale(0.85); }
+    100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes m-grow-y {
+    from { transform: scaleY(0.35); }
+    to { transform: none; }
+}
+@keyframes m-float {
+    from { transform: translateY(2px); }
+    to { transform: translateY(-4px); }
+}
+@keyframes m-swing {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+@keyframes m-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes m-flow {
+    to { stroke-dashoffset: -11; }
+}
+
+/* No free space beside the card's content (card-scenes.js): show only the tint */
+.cm-scene-card.cm-scene-none .cm-scene {
+    display: none;
+}
+
+/* Paused while card-scenes.js measures the finished drawing */
+.cm-scene-measure,
+.cm-scene-measure * {
+    animation: none !important;
+    transition: none !important;
 }

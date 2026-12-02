@@ -43,7 +43,8 @@
         </div>
 
         <!-- FEATURED CASE STUDY -->
-        <article class="case-featured">
+        <article class="case-featured cm-scene-card">
+            @include('components.card-scene', ['scene' => 'publish', 'place' => 'top'])
 
             <div class="case-featured-content">
 
@@ -158,7 +159,8 @@
         <div class="case-grid">
 
             <!-- CARD 1 -->
-            <article class="case-card case-green">
+            <article class="case-card case-green cm-scene-card">
+                @include('components.card-scene', ['scene' => 'publish', 'place' => 'top'])
 
                 <span class="case-category">HOSTING GUIDE</span>
 
@@ -203,7 +205,8 @@
             </article>
 
             <!-- CARD 2 -->
-            <article class="case-card case-purple">
+            <article class="case-card case-purple cm-scene-card">
+                @include('components.card-scene', ['scene' => 'cloud', 'place' => 'top'])
 
                 <span class="case-category">CLOUD &amp; BUSINESS</span>
 
@@ -242,7 +245,8 @@
             </article>
 
             <!-- CARD 3 -->
-            <article class="case-card case-yellow">
+            <article class="case-card case-yellow cm-scene-card">
+                @include('components.card-scene', ['scene' => 'shield', 'place' => 'top'])
 
                 <span class="case-category">CLOUD SECURITY</span>
 

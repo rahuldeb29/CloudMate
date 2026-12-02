@@ -229,10 +229,11 @@
 
                         <article class="cmsh-plan-card
                                    cmsh-plan-{{ $plan['key'] }}
-                                   {{ $plan['popular'] ? 'is-popular' : '' }}" data-plan-card="{{ $plan['key'] }}"
+                                   {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card" data-plan-card="{{ $plan['key'] }}"
                             data-monthly="{{ $monthlyRate }}" data-yearly="{{ $yearlyRate }}"
                             data-yearly-total="{{ $yearlyTotal }}"
                             data-monthly-url="{{ $monthlyUrl }}" data-yearly-url="{{ $yearlyUrl }}">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name'] ?? ''), 'place' => 'top'])
 
 
                             {{-- COLOURED PLAN RIBBON --}}
@@ -418,7 +419,8 @@
 
                     <ul class="cmsh-benefits-grid">
                         @foreach ($benefits as [$icon, $title, $text])
-                            <li class="cmsh-benefit">
+                            <li class="cmsh-benefit cm-scene-card">
+                                @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                                 <span class="cmsh-benefit-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                                 <div>
                                     <h3>{{ $title }}</h3>

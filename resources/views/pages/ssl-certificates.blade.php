@@ -220,7 +220,8 @@
 
                 <div class="cmds-plan-grid">
                     @foreach ($certificates as $cert)
-                        <article @class(['cmds-plan-card', 'cmds-plan-' . $cert['key'], 'is-popular' => $cert['popular']])>
+                        <article @class(['cm-scene-card', 'cmds-plan-card', 'cmds-plan-' . $cert['key'], 'is-popular' => $cert['popular']])>
+                            @include('components.card-scene', ['scene' => 'lock', 'place' => 'top'])
                             <div class="cmds-plan-ribbon {{ $cert['ribbon'] === '' ? 'is-empty' : '' }}">{{ $cert['ribbon'] }}</div>
 
                             <div class="cmds-plan-body">
@@ -433,7 +434,8 @@
 
                 <div class="cmds-bento-grid">
                     @foreach ($copy['validation_bento'] as $card)
-                        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }}">
+                        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $card['label'] . ' ' . $card['title'], 'lock'), 'place' => 'top'])
                             <div class="cmds-bento-content">
                                 <span class="cmds-bento-number">{{ $card['label'] }}</span>
                                 <h3>{{ $card['title'] }}</h3>
@@ -516,7 +518,8 @@
 
                 <ol class="cmds-steps cmds-steps-cards">
                     @foreach ($copy['steps'] as [$icon, $title, $text])
-                        <li class="cmds-step">
+                        <li class="cmds-step cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'lock')])
                             <span class="cmds-step-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>

@@ -7,7 +7,8 @@
 | $ribbon (optional text; the card is highlighted when set), $accent (optional: wildcard,
 | business or extended, which reuse the SSL card colours), $cta (optional button text, default "Order Now").
 --}}
-<article @class(['cmds-plan-card', 'cmds-plan-' . ($accent ?? 'default'), 'is-popular' => ! empty($ribbon)])>
+<article @class(['cm-scene-card', 'cmds-plan-card', 'cmds-plan-' . ($accent ?? 'default'), 'is-popular' => ! empty($ribbon)])>
+    @include('components.card-scene', ['scene' => \App\Support\CardScene::plan($icon, $name), 'place' => 'top'])
     @if (! empty($ribbon))
         <div class="cmds-plan-ribbon">{{ $ribbon }}</div>
     @endif

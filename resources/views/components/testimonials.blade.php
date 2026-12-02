@@ -87,7 +87,8 @@
                 <div class="testimonial-track" id="testimonialTrack">
 
                     @foreach ($reviews as $review)
-                        <article class="testimonial-card {{ $loop->index === $activeIndex ? 'active' : '' }}">
+                        <article class="testimonial-card {{ $loop->index === $activeIndex ? 'active' : '' }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => 'review', 'place' => 'top'])
                             <div class="testimonial-card-top">
                                 <span class="testimonial-quote" aria-hidden="true">“</span>
                             </div>

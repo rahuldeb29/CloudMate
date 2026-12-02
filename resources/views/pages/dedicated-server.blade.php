@@ -319,7 +319,8 @@
             <div class="cmdedi-container">
                 <div class="cmdedi-feature-grid">
                     @foreach ($features as [$icon, $title, $text, $theme])
-                        <article class="cmdedi-feature cmdedi-feature-{{ $theme }}">
+                        <article class="cmdedi-feature cmdedi-feature-{{ $theme }} cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                             <span class="cmdedi-feature-icon"><i class="fa-solid {{ $icon }}" aria-hidden="true"></i></span>
                             <div>
                                 <h3>{{ $title }}</h3>
@@ -341,7 +342,8 @@
 
                 <div class="cmdedi-usecase-grid">
                     @foreach ($useCases as [$icon, $title])
-                        <article class="cmdedi-usecase">
+                        <article class="cmdedi-usecase cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                             <i class="fa-solid {{ $icon }}" aria-hidden="true"></i>
                             <h3>{{ $title }}</h3>
                         </article>

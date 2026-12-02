@@ -224,12 +224,13 @@
                 @foreach ($cloudPlans as $plan)
 
                     <article
-                        class="cmcloud-plan cmcloud-plan-{{ $plan['key'] }}"
+                        class="cmcloud-plan cmcloud-plan-{{ $plan['key'] }} cm-scene-card"
                         data-plan-card="{{ $plan['key'] }}"
                         data-monthly="{{ $plan['monthly'] }}"
                         data-yearly="{{ round($plan['monthly'] * 0.8, 2) }}"
                         data-monthly-url="{{ $checkoutUrl($plan, 'monthly') }}"
                         data-yearly-url="{{ $checkoutUrl($plan, 'yearly') }}">
+                        @include('components.card-scene', ['scene' => 'cloud', 'place' => 'top'])
 
                         <div class="cmcloud-plan-ribbon
                             {{ empty($plan['ribbon']) ? 'is-empty' : '' }}">
@@ -387,7 +388,8 @@
 
                         @foreach ($cloudFeatures as $feature)
 
-                            <article class="cmcloud-feature">
+                            <article class="cmcloud-feature cm-scene-card">
+                                @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($feature['icon'], $feature['title'])])
 
                                 <span class="cmcloud-feature-icon">
 
@@ -506,7 +508,8 @@
 
                 @foreach ($bentoCards as $card)
 
-                    <article class="cmcloud-bento cmcloud-bento-{{ $card['key'] }}">
+                    <article class="cmcloud-bento cmcloud-bento-{{ $card['key'] }} cm-scene-card">
+                        @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $card['category'] . ' ' . $card['title'], 'cloud'), 'place' => 'top'])
 
                         <div class="cmcloud-bento-copy">
 

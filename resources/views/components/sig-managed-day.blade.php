@@ -24,7 +24,8 @@
 
         <ol class="cm-day">
             @foreach ($day as [$time, $icon, $title, $text, $tag])
-                <li class="cm-day-item cm-sig-card">
+                <li class="cm-day-item cm-sig-card cm-scene-card">
+                    @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $tag . ' ' . $title, 'pulse')])
                     <time>{{ $time }}</time>
                     <span class="cm-day-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                     <div>

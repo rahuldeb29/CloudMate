@@ -105,7 +105,8 @@
 
                     <div class="cmco-stats">
                         @foreach ($copy['stats'] as [$value, $label])
-                            <div class="cmco-stat">
+                            <div class="cmco-stat cm-scene-card">
+                                @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $value . ' ' . $label, 'pin')])
                                 <strong>{{ $value }}</strong>
                                 <span>{{ $label }}</span>
                             </div>
@@ -138,7 +139,8 @@
 
                 <div class="cmds-feature-grid cmds-feature-grid-4">
                     @foreach ($copy['values'] as [$icon, $title, $text])
-                        <article class="cmds-feature">
+                        <article class="cmds-feature cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])
                             <i class="{{ $icon }}" aria-hidden="true"></i>
                             <div>
                                 <h3>{{ $title }}</h3>

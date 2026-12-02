@@ -67,8 +67,9 @@
 
                 <div class="cmco-article-list" id="cmco-kb-list">
                     @foreach ($copy['articles'] as [$topic, $title, $url])
-                        <a href="{{ $url }}" class="cmco-article" target="_blank" rel="noopener"
+                        <a href="{{ $url }}" class="cmco-article cm-scene-card" target="_blank" rel="noopener"
                             data-search="{{ strtolower($topic . ' ' . $title) }}">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $topic . ' ' . $title, 'publish')])
                             <span class="cmco-article-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
                             <span class="cmco-article-text">
                                 <small>{{ $topic }}</small>
@@ -105,7 +106,8 @@
                 <h3 class="cmco-more-title">More topics</h3>
                 <div class="cmco-link-grid cmco-link-grid-4">
                     @foreach ($copy['more_topics'] as [$icon, $name, $guides, $text, $url])
-                        <a href="{{ $url }}" class="cmco-link-card" target="_blank" rel="noopener">
+                        <a href="{{ $url }}" class="cmco-link-card cm-scene-card" target="_blank" rel="noopener">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $name, 'publish')])
                             <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $name }}</h3>
                             <p>{{ $text }}</p>

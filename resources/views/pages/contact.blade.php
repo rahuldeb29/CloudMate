@@ -69,28 +69,32 @@
                         </header>
 
                         <ul class="cmco-info">
-                            <li>
+                            <li class="cm-scene-card">
+                                @include('components.card-scene', ['scene' => 'pin'])
                                 <span class="cmco-info-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
                                 <div>
                                     <strong>Address</strong>
                                     <span>{!! implode('<br>', array_map('e', $company['address'])) !!}</span>
                                 </div>
                             </li>
-                            <li>
+                            <li class="cm-scene-card">
+                                @include('components.card-scene', ['scene' => 'clock'])
                                 <span class="cmco-info-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
                                 <div>
                                     <strong>Office hours</strong>
                                     <span>{{ $company['office_hours'] }}<br>Ticket support: {{ $company['ticket_hours'] }}</span>
                                 </div>
                             </li>
-                            <li>
+                            <li class="cm-scene-card">
+                                @include('components.card-scene', ['scene' => 'support'])
                                 <span class="cmco-info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
                                 <div>
                                     <strong>Phone</strong>
                                     <a href="tel:{{ str_replace(' ', '', $phone) }}">{{ $phone }}</a>
                                 </div>
                             </li>
-                            <li>
+                            <li class="cm-scene-card">
+                                @include('components.card-scene', ['scene' => 'email'])
                                 <span class="cmco-info-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
                                 <div>
                                     <strong>Email</strong>
@@ -123,7 +127,8 @@
 
                 <div class="cmco-link-grid cmco-link-grid-4">
                     @foreach ($copy['teams'] as [$icon, $title, $text, $url, $linkText])
-                        <a href="{{ $url ?? route('reseller-hosting') }}" class="cmco-link-card" @if ($url) target="_blank" rel="noopener" @endif>
+                        <a href="{{ $url ?? route('reseller-hosting') }}" class="cmco-link-card cm-scene-card" @if ($url) target="_blank" rel="noopener" @endif>
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title, 'support')])
                             <span class="cmco-link-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
                             <h3>{{ $title }}</h3>
                             <p>{{ $text }}</p>

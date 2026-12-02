@@ -97,7 +97,8 @@
         <div class="products-grid">
 
             @foreach ($products as $p)
-                <article class="product-card product-card-{{ $p['size'] }} {{ $p['class'] }}">
+                <article class="product-card product-card-{{ $p['size'] }} {{ $p['class'] }} cm-scene-card">
+                    @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($p['icon'], $p['title'], 'cloud'), 'place' => 'top'])
 
                     <div class="product-content">
 

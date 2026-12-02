@@ -160,10 +160,11 @@
                 <div class="cmvps-plan-grid">
                     @foreach ($plans as $plan)
                         <article
-                            class="cmvps-plan-card cmvps-plan-{{ $plan['key'] }} {{ $plan['popular'] ? 'is-popular' : '' }}"
+                            class="cmvps-plan-card cmvps-plan-{{ $plan['key'] }} {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card"
                             data-plan-card="{{ $plan['key'] }}" data-monthly="{{ $plan['price'] }}"
                             data-yearly="{{ $plan['yearly_price'] }}" data-monthly-url="{{ $plan['monthly_url'] }}"
                             data-yearly-url="{{ $plan['yearly_url'] }}">
+                            @include('components.card-scene', ['scene' => 'server', 'place' => 'top'])
 
                             <div class="cmvps-plan-ribbon {{ $plan['ribbon'] === '' ? 'is-empty' : '' }}">{{ $plan['ribbon'] }}
                             </div>
@@ -385,7 +386,8 @@
 
                     <div class="cmvps-feature-card-grid">
                         @foreach ($features as [$name, $title, $text])
-                            <article class="cmvps-feature-card">
+                            <article class="cmvps-feature-card cm-scene-card">
+                                @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($name, $title)])
                                 <span class="cmvps-feature-icon">{!! $icon($name) !!}</span>
                                 <div>
                                     <h3>{{ $title }}</h3>
@@ -408,7 +410,8 @@
 
                 <div class="cmvps-usecase-grid">
                     @foreach ($useCases as [$name, $title, $text])
-                        <article class="cmvps-usecase">
+                        <article class="cmvps-usecase cm-scene-card">
+                            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($name, $title)])
                             <span class="cmvps-usecase-icon">{!! $icon($name) !!}</span>
                             <div>
                                 <h3>{{ $title }}</h3>

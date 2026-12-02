@@ -1,18 +1,38 @@
 {{--
 | Animated background for a card (styles: public/assets/css/card-scenes.css).
 | Plays while the card is hovered or focused; on touch screens it plays once the card
-| scrolls into view (theme.js, "CARD SCENES"). The card's text never moves.
-| Drawn in a 360×250 box: the main picture sits in the top-right, beside the card's icon,
-| and a faint detail runs along the bottom-right, under the card's link.
+| scrolls into view (assets/js/card-scenes.js). The card's text never moves.
+| Before it first shows, card-scenes.js fits the picture into the card's free space (right edge,
+| clear of the text, icons and buttons); a card with no room for it shows only the tint.
+| Give the card the class "cm-scene-card".
 |
-| @include('components.card-scene', ['scene' => 'commerce'])   commerce | saas | business | agency
+| Tall cards (icon on top): commerce | saas | business | agency, drawn in a 360×250 box with the
+| main picture in the top-right, beside the card's icon.
+| Every other scene is a compact one for cards with the icon beside the text
+| (components/card-scene-mini.blade.php). \App\Support\CardScene::pick() chooses one from a card's title and icon.
+|
+| @include('components.card-scene', ['scene' => 'commerce'])
+| @include('components.card-scene', ['scene' => \App\Support\CardScene::pick($icon, $title)])   (null: no scene)
+| Add 'place' => 'top' to put a compact scene in the top-right corner instead (tall cards with a list or button at the bottom).
 --}}
 @once
     @push('styles')
         <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/card-scenes.css') }}">
     @endpush
+    @push('scripts')
+        <script src="{{ \App\Support\Asset::url('assets/js/card-scenes.js') }}" defer></script>
+    @endpush
 @endonce
 
+@php $wide = in_array($scene, ['commerce', 'saas', 'business', 'agency'], true); @endphp
+@if ($scene)
+    {{-- Tint over the card's background while the scene plays --}}
+    <span class="cm-scene-tint cm-scene-tint--{{ $wide ? 'wide' : ($place ?? 'corner') }}" aria-hidden="true"></span>
+@endif
+@if (! $scene)
+@elseif (! $wide)
+    @include('components.card-scene-mini')
+@else
 <svg class="cm-scene cm-scene-{{ $scene }}" viewBox="0 0 360 250" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" focusable="false">
     @switch($scene)
         @case('commerce')
@@ -115,3 +135,4 @@
             @break
     @endswitch
 </svg>
+@endif

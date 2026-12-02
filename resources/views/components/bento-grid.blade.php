@@ -15,7 +15,8 @@
             $art = $card['art'];
         @endphp
 
-        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }}">
+        <article class="cmds-bento-card cmds-bento-{{ $loop->iteration }} cm-scene-card">
+            @include('components.card-scene', ['scene' => \App\Support\CardScene::pick(null, $card['label'] . ' ' . $card['title'], 'checklist'), 'place' => 'top'])
             <div class="cmds-bento-content">
                 <span class="cmds-bento-number">{{ $card['label'] }}</span>
                 <h3>{{ $card['title'] }}</h3>
