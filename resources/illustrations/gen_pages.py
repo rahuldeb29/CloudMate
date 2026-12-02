@@ -180,17 +180,143 @@ def data_center():
 {chip("fa-car-battery", "Standby power", "Takes over by itself", "", "left:0;top:630px")}"""
 
 
+def _chart(series, w, h, ticks, gid):
+    """series: list of (points, colour, stroke width, filled). An SVG with grid lines, then the x-axis labels."""
+    grid = "".join(f'<path d="M0 {y}H{w}" stroke="#e8ecf2"/>' for y in (1, round(h / 3), round(2 * h / 3), h - 1))
+    under, lines, fill = "", "", "#2f6fed"
+    for pts, color, width, filled in series:
+        d = "M" + " L".join(f"{x} {y}" for x, y in pts)
+        if filled:
+            under += f'<path d="{d} V{h} H0Z" fill="url(#{gid})"/>'
+            fill = color
+        lines = f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round"/>' + lines
+    axis = "".join(f"<span>{t}</span>" for t in ticks)
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" style="display:block;overflow:visible"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop stop-color="{fill}" stop-opacity=".2"/><stop offset="1" stop-color="{fill}" stop-opacity="0"/></linearGradient></defs>{grid}{under}{lines}</svg>'
+            f'<div class="r" style="justify-content:space-between;margin-top:9px;font-size:11px;color:#60708a">{axis}</div>')
+
+
+def _series(rnd, n, w, h, base, swing, noise, trend=0.0, period=None):
+    import math
+    pts = []
+    for i in range(n):
+        t = i / (n - 1)
+        wave = math.sin(i / period * 2 * math.pi) * swing if period else 0
+        v = base + trend * t + wave + rnd.uniform(-noise, noise)
+        pts.append((round(i * w / (n - 1), 1), round(h - max(.04, min(.96, v)) * h, 1)))
+    return pts
+
+
+def _app(title, search, right, nav, body):
+    """An app window like the SEO image: white top bar, side navigation, light grey workspace."""
+    items = "".join(f'<div class="r" style="gap:13px;padding:10px 18px;border-radius:0 22px 22px 0;font-size:13.5px;font-weight:{600 if on else 500};{"background:#dfeafd;color:#1554c0" if on else "color:#4a5a73"}"><i class="fa-solid {i}" style="width:17px;text-align:center"></i>{n}</div>' for i, n, on in nav)
+    return f"""
+<div class="abs" style="left:6px;top:12px;width:978px;height:668px;overflow:hidden;border-radius:16px;border:1px solid #d9e1ec;background:#f6f8fc;box-shadow:0 18px 34px -16px rgba(16,32,61,.38)">
+ <div class="r" style="height:58px;padding:0 22px;background:#fff;border-bottom:1px solid #e3e8ef"><b style="font-size:18px;font-weight:600;white-space:nowrap">{title}</b>
+  <span class="r" style="gap:10px;width:340px;margin-left:16px;padding:8px 16px;border-radius:9px;background:#eff3f9;color:#60708a;font-size:13px;white-space:nowrap"><i class="fa-solid fa-magnifying-glass"></i> {search}</span><span class="r" style="margin-left:auto;gap:14px;white-space:nowrap">{right}</span></div>
+ <div class="abs" style="left:0;top:76px;width:190px;display:grid;gap:3px">{items}</div>
+ <div class="abs" style="left:208px;top:76px;right:20px">{body}</div></div>"""
+
+
+def _tiles(tiles):
+    cells = ""
+    for i, (n, v, sub, bg) in enumerate(tiles):
+        on = bg is not None
+        edge = "" if on or i == len(tiles) - 1 else "border-right:1px solid #e3e8ef"
+        cells += (f'<div style="padding:14px 18px 12px;background:{bg or "#fff"};color:{"#fff" if on else "#42526b"};{edge}">'
+                  f'<div class="r" style="gap:8px;font-size:13px;font-weight:500"><i class="{"fa-solid fa-square-check" if on else "fa-regular fa-square"}"></i>{n}</div>'
+                  f'<div style="margin-top:2px;font-size:29px;font-weight:600;letter-spacing:-.03em;line-height:1.2">{v}</div>'
+                  f'<div style="font-size:11.5px;opacity:.85">{sub}</div></div>')
+    return f'<div style="display:grid;grid-template-columns:repeat({len(tiles)},1fr);border-bottom:1px solid #e3e8ef">{cells}</div>'
+
+
+def _filters(items):
+    out = "".join(f'<span style="padding:6px 14px;border-radius:20px;{"background:#dfeafd;color:#1554c0" if on else "border:1px solid #cfd8e5;color:#4a5a73"}">{label}</span>' for label, on in items)
+    return f'<div class="r" style="gap:9px;margin-bottom:13px;font-size:12.5px;font-weight:500">{out}</div>'
+
+
+def _status(text, color="#079e48", soft="#ddf6e8"):
+    return f'<span class="r" style="display:inline-flex;gap:6px;padding:3px 10px;border-radius:20px;background:{soft};color:{color};font-size:12px;font-weight:600"><i style="width:7px;height:7px;border-radius:50%;background:currentColor"></i>{text}</span>'
+
+
+def _legend(items):
+    out = "".join(f'<span class="r" style="gap:7px"><i style="width:14px;height:3px;border-radius:2px;background:{c}"></i>{n}</span>' for n, c in items)
+    return f'<div class="r" style="gap:18px;margin-bottom:10px;font-size:11.5px;font-weight:500;color:#4a5a73">{out}</div>'
+
+
 def colocation():
-    rows = [(1, "server"), (1, "blank"), (2, "server"), (1, "blank"), (2, "you"), (1, "blank"), (1, "server"), (1, "server"), (1, "blank"), (2, "server"), (1, "blank")]
-    def tag(y, i, c, t, s):
-        return f'<div class="abs" style="left:452px;top:{y + 33}px;width:60px;height:2px;background:#9cc3ea"></div><div class="card abs r" style="left:512px;top:{y}px;width:400px;padding:15px 20px">{ico(i, c)}<div style="font-weight:600;font-size:18px">{t}<div class="label" style="font-size:14px">{s}</div></div></div>'
-    return f"""{rack(60, 40, 400, rows)}
-{tag(70, "fa-network-wired", "teal", "1 Gbps port", "Copper or fiber")}
-{tag(190, "fa-layer-group", "", "1U to 5U, or a rack", "Space that fits your hardware")}
-{tag(310, "fa-plug", "orange", "C13 power @ 220V", "Pay for what you use")}
-{tag(430, "fa-right-left", "green", "30 TB traffic", "Every month")}
-{tag(550, "fa-globe", "purple", "IPv4 and IPv6", "Or bring your own")}
-{chip("fa-location-dot", "Noida or Mumbai", "India", "solid", "left:10px;top:646px")}"""
+    # A colocation customer portal: bandwidth and power for the customer's space, their devices, and the
+    # rack with their server highlighted (where the SEO image has its phone). Figures are made up (Sample data).
+    rnd = random.Random(11)
+    w, h, n = 660, 165, 60
+    traffic = _series(rnd, n, w, h, .45, .12, .05, .2, period=n / 4.3)
+    power = _series(rnd, n, w, h, .26, .025, .015, .05)
+    chart = _chart([(traffic, "#2f6fed", 3, True), (power, "#f08c00", 2.4, False)], w, h, ("1 Nov", "8 Nov", "15 Nov", "22 Nov", "30 Nov"), "cg")
+    tiles = _tiles([("Bandwidth", "18.6 TB", "of 30 TB this month", "#2f6fed"), ("Power draw", "1.42 kW", "C13 @ 220V, metered", "#e07b00"),
+                    ("Port", "1 Gbps", "Fiber uplink", None), ("Inlet temp", "22.4°C", "Within range", None)])
+    rows = "".join(f'<tr><td><i class="fa-solid fa-server" style="color:#2f6fed;margin-right:9px"></i>{d}</td><td>{u}</td><td style="font-family:Consolas,monospace;font-size:13.5px">{ip}</td><td>{_status("Online")}</td></tr>'
+                   for d, u, ip in (("web-01", "2U · U18", "203.0.113.24"), ("db-01", "1U · U16", "203.0.113.25"), ("backup-01", "1U · U12", "203.0.113.26")))
+    right = '<span class="r" style="gap:8px;padding:6px 12px;border-radius:9px;border:1px solid #cfd8e5;font-size:12.5px;font-weight:500;color:#344967"><i class="fa-solid fa-location-dot" style="color:#0878d4"></i>Noida · Rack B-14</span><span style="font-size:12.5px;color:#60708a">Sample data</span>'
+    body = f"""{_filters((("Overview", 1), ("Last 30 days", 1), ("Rack B-14", 0)))}
+  <div style="overflow:hidden;border:1px solid #e3e8ef;border-radius:13px;background:#fff">{tiles}
+   <div style="padding:14px 32px 10px">{_legend((("Traffic", "#2f6fed"), ("Power", "#f08c00")))}{chart}</div></div>
+  <div style="margin-top:12px;padding:8px 20px 4px;border:1px solid #e3e8ef;border-radius:13px;background:#fff"><table style="width:520px"><tr><th>Your devices</th><th>Space</th><th>IPv4</th><th>Status</th></tr>{rows}</table></div>"""
+    page = _app("Colocation", "Search devices, IPs and tickets", right, (
+        ("fa-house", "Overview", 1), ("fa-server", "Rack view", 0), ("fa-plug", "Power", 0), ("fa-right-left", "Bandwidth", 0),
+        ("fa-network-wired", "IP addresses", 0), ("fa-hand", "Remote hands", 0), ("fa-id-card", "Site access", 0)), body)
+    units = [("srv", 1), ("blank", 1), ("srv", 2), ("blank", 1), ("you", 2), ("srv", 1), ("blank", 1), ("srv", 1), ("blank", 1), ("srv", 2)]
+    slots = ""
+    for kind, u in units:
+        hh = u * 15 + (u - 1) * 3
+        if kind == "you":
+            slots += f'<div class="r" style="height:{hh}px;gap:7px;padding:0 9px;border-radius:4px;background:linear-gradient(90deg,#0878d4,#2ba4f8);color:#fff;font-size:11px;font-weight:700;box-shadow:0 0 0 2px #a9d8ff,0 6px 18px rgba(21,153,237,.7)"><i class="fa-solid fa-server" style="font-size:10px"></i>Your server<span class="led" style="margin-left:auto;width:6px;height:6px"></span></div>'
+        elif kind == "blank":
+            slots += f'<div style="height:{hh}px;border-radius:3px;background:repeating-linear-gradient(90deg,#16294b 0 5px,#122342 5px 10px)"></div>'
+        else:
+            slots += f'<div class="r" style="height:{hh}px;gap:5px;padding:0 8px;border-radius:3px;background:linear-gradient(#2c4470,#223659)"><span class="led" style="width:5px;height:5px"></span><span class="led" style="width:5px;height:5px;background:#3aa8ff;box-shadow:0 0 6px #3aa8ff"></span><span style="flex:1;height:5px;border-radius:2px;background:repeating-linear-gradient(90deg,#405b88 0 3px,#2b4268 3px 6px)"></span></div>'
+    rack = f"""
+<div class="abs card" style="right:8px;top:322px;width:214px;padding:14px 14px 12px;border-radius:20px;z-index:3">
+ <div class="r" style="justify-content:space-between;margin-bottom:10px"><div><div style="font-size:13.5px;font-weight:600">Rack B-14</div><div style="font-size:11px;color:#60708a">42U · Noida</div></div>{_status("Live")}</div>
+ <div style="display:grid;gap:3px;padding:9px 8px;border-radius:10px;background:#0c1a33;border:5px solid #1b2f55">{slots}</div>
+ <div class="r" style="justify-content:space-between;margin-top:10px;font-size:11px;color:#60708a"><span><i class="fa-solid fa-temperature-half" style="color:#0e8f87"></i> 22.4°C</span><span><i class="fa-solid fa-bolt" style="color:#f08c00"></i> 1.42 kW</span><span><i class="fa-solid fa-lock" style="color:#079e48"></i> Locked</span></div>
+</div>"""
+    return page + rack
+
+
+def cloud_servers():
+    # A cloud control panel for one CS-3 instance, plus an SSH session in the corner. Figures are made up (Sample data).
+    rnd = random.Random(5)
+    w, h, n = 660, 165, 72
+    cpu = _series(rnd, n, w, h, .3, .12, .05, .04, period=n / 3)
+    net = _series(rnd, n, w, h, .45, .17, .05, .08, period=n / 3)
+    chart = _chart([(net, "#2f6fed", 3, True), (cpu, "#7c4dcc", 2.4, False)], w, h, ("00:00", "06:00", "12:00", "18:00", "Now"), "sg")
+    tiles = _tiles([("Network", "412 Mbps", "of 1 Gbps port", "#2f6fed"), ("CPU", "31%", "4 vCore @ 2.4 GHz", "#5b35b1"),
+                    ("Memory", "4.6 GB", "of 8 GB DDR4", None), ("NVMe disk", "38 GB", "of 160 GB", None)])
+    rows = "".join(f'<tr><td><i class="fa-solid fa-cloud" style="color:#2f6fed;margin-right:9px"></i>{d}</td><td>{p}</td><td style="font-family:Consolas,monospace;font-size:13.5px">{ip}</td><td>{st}</td></tr>'
+                   for d, p, ip, st in (("cs3-01", "CS-3 · 8 GB", "203.0.113.24", _status("Running")), ("cs2-web", "CS-2 · 4 GB", "203.0.113.31", _status("Running")),
+                                        ("cs1-staging", "CS-1 · 2 GB", "203.0.113.40", _status("Stopped", "#60738c", "#eef2f7"))))
+    right = '<span class="r" style="gap:8px;padding:7px 14px;border-radius:9px;background:#0878d4;color:#fff;font-size:12.5px;font-weight:600"><i class="fa-solid fa-plus"></i>Deploy server</span><span style="font-size:12.5px;color:#60708a">Sample data</span>'
+    body = f"""{_filters((("cs3-01", 1), ("Last 24 hours", 1), ("Snapshots", 0), ("Firewall", 0)))}
+  <div style="overflow:hidden;border:1px solid #e3e8ef;border-radius:13px;background:#fff">{tiles}
+   <div style="padding:14px 32px 10px">{_legend((("Network", "#2f6fed"), ("CPU", "#7c4dcc")))}{chart}</div></div>
+  <div style="margin-top:12px;padding:8px 20px 4px;border:1px solid #e3e8ef;border-radius:13px;background:#fff"><table style="width:470px"><tr><th>Servers</th><th>Plan</th><th>IPv4</th><th>Status</th></tr>{rows}</table></div>"""
+    page = _app("Cloud Servers", "Search servers, IPs and snapshots", right, (
+        ("fa-server", "Servers", 1), ("fa-chart-line", "Graphs", 0), ("fa-camera", "Snapshots", 0), ("fa-fire-flame-simple", "Firewall", 0),
+        ("fa-network-wired", "Networking", 0), ("fa-shield-halved", "DDoS protection", 0), ("fa-terminal", "Console", 0)), body)
+    p, c, m = '<span style="color:#34c77b">root@cs3-01:~#</span>', "color:#7fb8f0", "color:#8aa0bf"
+    term = f"""
+<div class="abs" style="right:8px;top:392px;width:312px;overflow:hidden;border-radius:14px;background:#0f1f3d;border:1px solid #1d3157;box-shadow:0 18px 34px -12px rgba(10,28,66,.6);z-index:3">
+ <div class="r" style="gap:7px;padding:11px 14px;border-bottom:1px solid #1d3157"><i style="width:9px;height:9px;border-radius:50%;background:#ff6159"></i><i style="width:9px;height:9px;border-radius:50%;background:#ffbd2e"></i><i style="width:9px;height:9px;border-radius:50%;background:#28c941"></i><span style="margin-left:6px;font-size:11.5px;font-weight:600;color:#9db4d6">ssh root@cs3-01</span></div>
+ <div style="padding:12px 15px 14px;font:11.5px/1.9 Consolas,monospace;color:#cfe0f7;white-space:pre">{p} <span style="{c}">uptime</span>
+<span style="{m}"> up 214 days, load 0.42 0.38</span>
+{p} <span style="{c}">df -h /</span>
+<span style="{m}">/dev/vda1  160G  38G  122G  24%</span>
+{p} <span style="{c}">systemctl is-active nginx</span>
+<span style="color:#5fd39a">active</span>
+{p} <span style="display:inline-block;width:7px;height:13px;vertical-align:-2px;background:#cfe0f7"></span></div>
+</div>"""
+    return page + term
+
 
 
 def console(title, lines, side):
@@ -277,9 +403,9 @@ def abuse():
 
 
 PAGES = {"web-development": web_development, "seo": seo, "email-marketing": email_marketing, "data-center": data_center,
-         "colocation": colocation, "vps-india": vps_india, "vps-uk": vps_uk, "windows-hosting": windows_hosting,
+         "colocation": colocation, "cloud-servers": cloud_servers, "vps-india": vps_india, "vps-uk": vps_uk, "windows-hosting": windows_hosting,
          "city-hosting": city_hosting, "investor": investor, "abuse": abuse, "about": about}
-FILES = {"about": "about-hero"}  # pages whose file is not hero-<name>
+FILES = {"about": "about-hero", "cloud-servers": "cs-hero"}  # pages whose file is not hero-<name>
 
 OUT.mkdir(exist_ok=True)
 for name in sys.argv[1:] or PAGES:

@@ -186,19 +186,36 @@ return [
             ['fa-solid fa-box', 'Packages', 'Installed and kept current'],
             ['fa-solid fa-infinity', 'Unlimited', 'Service requests'],
         ],
-        'compare' => ['Self-managed or managed?', 'Same server, two ways to run it.', 'Self-managed', 'Managed', [
-            ['fa-solid fa-terminal', 'Root access', true, true],
-            ['fa-solid fa-table-columns', 'cPanel / WHM', 'Optional', 'Optional'],
-            ['fa-solid fa-bell', 'Monitoring and alerts', false, 'Every 5 minutes'],
-            ['fa-solid fa-user-shield', 'Monitoring and remediation', false, true],
-            ['fa-solid fa-compact-disc', 'Server setup', 'Paid option', true],
-            ['fa-solid fa-globe', 'DNS setup', 'Paid option', true],
-            ['fa-solid fa-lock', 'SSL installation', 'Paid option', true],
-            ['fa-solid fa-fire-flame-simple', 'Firewall rules', 'Paid option', true],
-            ['fa-solid fa-gauge-high', 'MySQL optimization', 'Paid option', true],
-            ['fa-solid fa-truck-fast', 'Content migration', 'Paid option', '1 site free'],
-            ['fa-solid fa-headset', 'Service requests', 'Paid option', 'Unlimited'],
-        ]],
+        // Self-managed vs managed table. Cells: true = included, false = not included,
+        // 'Paid option' = paid add-on, any other text is shown as written.
+        'compare' => [
+            'title' => 'Self-managed or managed?',
+            'text' => 'Same server and the same hardware. The difference is who looks after it.',
+            // [name, icon, who it suits, what you pay, [button label, route or #anchor]]
+            'plans' => [
+                ['Self-managed', 'fa-solid fa-terminal', 'You run the server yourself', 'Server price only', ['View VPS India', 'vps-india']],
+                ['Managed', 'fa-solid fa-user-gear', 'Our team runs it for you', 'Server + management, by quote', ['Get a Quote', 'contact']],
+            ],
+            'groups' => [
+                ['Access and control', [
+                    ['fa-solid fa-terminal', 'Root access', true, true],
+                    ['fa-solid fa-table-columns', 'cPanel / WHM', 'Optional', 'Optional'],
+                ]],
+                ['Setup and security', [
+                    ['fa-solid fa-compact-disc', 'Server setup', 'Paid option', true],
+                    ['fa-solid fa-globe', 'DNS setup', 'Paid option', true],
+                    ['fa-solid fa-lock', 'SSL installation', 'Paid option', true],
+                    ['fa-solid fa-fire-flame-simple', 'Firewall rules', 'Paid option', true],
+                    ['fa-solid fa-truck-fast', 'Content migration', 'Paid option', '1 site free'],
+                ]],
+                ['Ongoing care', [
+                    ['fa-solid fa-bell', 'Monitoring and alerts', false, 'Every 5 minutes'],
+                    ['fa-solid fa-user-shield', 'Monitoring and remediation', false, true],
+                    ['fa-solid fa-gauge-high', 'MySQL optimization', 'Paid option', true],
+                    ['fa-solid fa-headset', 'Service requests', 'Paid option', 'Unlimited'],
+                ]],
+            ],
+        ],
         'steps' => ['From first message to fully managed.', [
             ['fa-solid fa-comments', 'Tell us what you run', 'Your websites, apps and traffic.'],
             ['fa-solid fa-file-invoice', 'Get your quote', 'One price for the server and its management.'],

@@ -54,7 +54,8 @@ def image(name, w, h, css=""):
 
 # ───────────────────────────── CLOUD SERVERS ─────────────────────────────
 
-@image("cs-hero", 1000, 600, ".main{left:60px;top:70px;width:820px}")
+# The page hero now comes from gen_pages.py (cloud-servers); this older version is kept for reference.
+@image("cs-hero-card", 1000, 600, ".main{left:60px;top:70px;width:820px}")
 def _():
     return f'''
 <div class="card panel main" style="padding:0">{win("CS-3 Instance · root@cs3-01")}

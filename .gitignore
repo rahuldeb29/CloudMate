@@ -21,3 +21,14 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+# Development backups and archives
+/_archive/
+/_backup/
+/migration-backup/
+
+# SQLite database
+/database/*.sqlite*
+
+# Additional environment protection
+/.env.*
+!/.env.example

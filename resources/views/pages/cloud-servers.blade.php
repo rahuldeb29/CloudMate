@@ -60,7 +60,7 @@
                     <div class="cmds-hero-visual" @if (! file_exists(public_path('assets/images/cs-hero.webp'))) aria-hidden="true" @endif>
                         @if (file_exists(public_path('assets/images/cs-hero.webp')))
                             <img src="{{ asset('assets/images/cs-hero.webp') }}" {!! \App\Support\ImageSize::attr(public_path('assets/images/cs-hero.webp')) !!}
-                                 class="cmds-hero-img" alt="CloudMate cloud server dashboard with CPU, memory, NVMe storage and network traffic" fetchpriority="high" decoding="async">
+                                 class="cmds-hero-img" alt="Cloud server control panel with network and CPU graphs, your servers and an SSH session (sample data)" fetchpriority="high" decoding="async">
                         @else
                         <div class="cmco-profile">
                             <div class="cmco-profile-head">

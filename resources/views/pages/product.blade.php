@@ -192,42 +192,110 @@
 
         {{-- SELF-MANAGED VS MANAGED (optional) --}}
         @isset($page['compare'])
-            @php [$compareTitle, $compareText, $first, $second, $rows] = $page['compare']; @endphp
-            <section class="cmds-section cmds-compare-section" id="cmco-product-compare" aria-labelledby="cmco-product-compare-title">
+            @php
+                $compare = $page['compare'];
+                // "Included as standard" score per plan: out of the rows where at least one plan includes it
+                $isIncluded = fn ($v) => $v === true || (is_string($v) && ! in_array($v, ['Paid option', 'Optional'], true));
+                $allRows = collect($compare['groups'])->flatMap(fn ($g) => $g[1]);
+                $scoredRows = $allRows->filter(fn ($r) => $isIncluded($r[2]) || $isIncluded($r[3]));
+                $scores = [$scoredRows->filter(fn ($r) => $isIncluded($r[2]))->count(), $scoredRows->filter(fn ($r) => $isIncluded($r[3]))->count()];
+                $scoreOf = $scoredRows->count();
+            @endphp
+            <section class="cmds-section cmds-compare-section cmvc-section" id="cmco-product-compare" aria-labelledby="cmco-product-compare-title">
                 <div class="cmds-container">
                     <header class="cmds-heading cmds-heading-center">
                         <span class="cmds-eyebrow">Compare</span>
-                        <h2 id="cmco-product-compare-title">{{ $compareTitle }}</h2>
-                        <p>{{ $compareText }}</p>
+                        <h2 id="cmco-product-compare-title">{{ $compare['title'] }}</h2>
+                        <p>{{ $compare['text'] }}</p>
                     </header>
-                    <div class="cmds-table-scroll cmpp-table" role="region" aria-label="{{ $compareTitle }}" tabindex="0">
-                        <table class="cmds-table">
+
+                    <div class="cmvc" role="region" aria-label="{{ $compare['title'] }}" tabindex="0">
+                        <table class="cmvc-table">
+                            <caption class="cmpp-sr">{{ $compare['title'] }}: what is included with each option</caption>
+                            <colgroup><col class="cmvc-col-feature"><col><col class="cmvc-col-pick"></colgroup>
                             <thead>
                                 <tr>
-                                    <th scope="col" class="cmds-table-corner"><span>What's included</span></th>
-                                    <th scope="col" class="cmds-table-plan"><span class="cmds-table-plan-name">{{ $first }}</span></th>
-                                    <th scope="col" class="cmds-table-plan cmds-recommended"><span class="cmds-table-plan-name">{{ $second }}</span></th>
+                                    <td class="cmvc-corner">
+                                        <strong>What's included</strong>
+                                        <small>Same VPS hardware on both</small>
+                                        <ul class="cmvc-key" aria-hidden="true">
+                                            <li><span class="cmvc-yes"><i class="fa-solid fa-check"></i></span> Included</li>
+                                            <li><span class="cmvc-addon"><i class="fa-solid fa-plus"></i></span> Paid add-on</li>
+                                            <li><span class="cmvc-no"><i class="fa-solid fa-xmark"></i></span> Not included</li>
+                                        </ul>
+                                    </td>
+                                    @foreach ($compare['plans'] as [$planName, $planIcon, $planWho, $planPrice, [$planCta, $planLink]])
+                                        <th scope="col" @class(['cmvc-plan', 'is-pick' => $loop->last])>
+                                            @if ($loop->last)
+                                                <span class="cmvc-ribbon"><i class="fa-solid fa-star" aria-hidden="true"></i> Recommended</span>
+                                            @endif
+                                            <span class="cmvc-plan-icon"><i class="{{ $planIcon }}" aria-hidden="true"></i></span>
+                                            <span class="cmvc-plan-name">{{ $planName }}</span>
+                                            <span class="cmvc-plan-who">{{ $planWho }}</span>
+                                            <span class="cmvc-plan-price">{{ $planPrice }}</span>
+                                            <a href="{{ str_starts_with($planLink, '#') ? $planLink : route($planLink) }}" class="cmvc-plan-cta">
+                                                {{ $planCta }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                            </a>
+                                        </th>
+                                    @endforeach
                                 </tr>
                             </thead>
-                            <tbody>
-                                @foreach ($rows as [$icon, $label, $left, $right])
-                                    <tr>
-                                        <th scope="row"><span class="cmds-table-feature"><i class="{{ $icon }}" aria-hidden="true"></i>{{ $label }}</span></th>
-                                        @foreach ([$left, $right] as $value)
-                                            <td @class(['cmds-recommended' => $loop->last])>
-                                                @if ($value === true)
-                                                    <i class="fa-solid fa-circle-check cmds-table-check" role="img" aria-label="Included"></i>
-                                                @elseif ($value === false)
-                                                    <i class="fa-solid fa-minus cmds-table-minus" role="img" aria-label="Not included"></i>
-                                                @else
-                                                    {{ $value }}
-                                                @endif
-                                            </td>
-                                        @endforeach
+                            @foreach ($compare['groups'] as [$groupName, $rows])
+                                <tbody>
+                                    <tr class="cmvc-group">
+                                        <th scope="colgroup" colspan="3">{{ $groupName }}</th>
                                     </tr>
-                                @endforeach
-                            </tbody>
+                                    @foreach ($rows as [$icon, $label, $left, $right])
+                                        <tr>
+                                            <th scope="row"><span class="cmvc-feature"><i class="{{ $icon }}" aria-hidden="true"></i>{{ $label }}</span></th>
+                                            @foreach ([$left, $right] as $value)
+                                                <td @class(['is-pick' => $loop->last])>
+                                                    @if ($value === true)
+                                                        <span class="cmvc-yes"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Included</span></span>
+                                                    @elseif ($value === false)
+                                                        <span class="cmvc-no"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Not included</span></span>
+                                                    @elseif ($value === 'Paid option')
+                                                        <span class="cmvc-addon"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Paid add-on</span></span>
+                                                    @elseif ($value === 'Optional')
+                                                        <span class="cmvc-text">Optional</span>
+                                                    @else
+                                                        <span class="cmvc-yes is-value"><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ $value }}</span></span>
+                                                    @endif
+                                                </td>
+                                            @endforeach
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            @endforeach
+                            <tfoot>
+                                <tr>
+                                    <th scope="row">
+                                        <strong>Included as standard</strong>
+                                        <small>Without paying for add-ons</small>
+                                    </th>
+                                    @foreach ($compare['plans'] as [$planName, , , , [$planCta, $planLink]])
+                                        <td @class(['is-pick' => $loop->last])>
+                                            <span class="cmvc-score"><strong>{{ $scores[$loop->index] }}</strong> of {{ $scoreOf }}</span>
+                                            <span class="cmvc-meter" aria-hidden="true"><span style="width: {{ round($scores[$loop->index] / max(1, $scoreOf) * 100) }}%"></span></span>
+                                            <a href="{{ str_starts_with($planLink, '#') ? $planLink : route($planLink) }}" class="cmvc-plan-cta">
+                                                {{ $planCta }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                            </a>
+                                        </td>
+                                    @endforeach
+                                </tr>
+                            </tfoot>
                         </table>
+                    </div>
+
+                    <p class="cmvc-help">
+                        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                        <span>Not sure which one you need? <a href="{{ route('contact') }}">Ask our team</a> and we will help you choose.</span>
+                    </p>
+
+                    <div class="cmvc-legend" aria-hidden="true">
+                        <span><span class="cmvc-yes"><i class="fa-solid fa-check"></i></span> Included</span>
+                        <span><span class="cmvc-addon"><i class="fa-solid fa-plus"></i></span> Paid add-on</span>
+                        <span><span class="cmvc-no"><i class="fa-solid fa-xmark"></i></span> Not included</span>
                     </div>
                 </div>
             </section>
