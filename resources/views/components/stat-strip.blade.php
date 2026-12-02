@@ -119,25 +119,47 @@
                 [$inr($from, $decimals($from)), 'Starting price', 'a ' . ltrim($page['plans'][0]['period'] ?? '/month', '/')],
                 [count($page['plans']), 'Plans', 'to choose from'],
             ];
-            foreach (array_slice($page['highlights'], 1, 2) as [, $title, $text]) {
-                $stats[] = [$title, $text, null];
+            // Two figures from the page's spec tiles that the hero and trust row don't already show,
+            // numbers first (3.0 GHz, 1U to 5U, Unlimited...)
+            $shown = collect($page['highlights'])->pluck(1)->merge(collect(config('page_design.' . $route . '.trust', []))->pluck(1))
+                ->map(fn ($t) => mb_strtolower($t));
+            $fresh = collect($page['specs'] ?? [])->reject(fn ($spec) => $shown->contains(fn ($t) => str_contains($t, mb_strtolower($spec[1]))));
+            $picked = $fresh->filter(fn ($spec) => preg_match('/^(\d|Unlimited)/', $spec[1]))->merge($fresh)->unique(1)->take(2);
+            foreach ($picked as [$icon, $title, $text]) {
+                $stats[] = [$title, $text, null, $icon];
             }
             break;
     }
 
     $stats = config('theme.pages.' . $route) ? $stats : [];
+
+    // Icon for each stat, by its label (a stat can also bring its own as a 4th value)
+    $icons = [
+        'Starting price' => 'fa-solid fa-tag', 'Lowest price' => 'fa-solid fa-tag', 'Websites' => 'fa-solid fa-globe',
+        'Plans' => 'fa-solid fa-layer-group', 'Expert support' => 'fa-solid fa-headset', 'SSL and backups' => 'fa-solid fa-shield-halved',
+        'WordPress sites' => 'fa-brands fa-wordpress', 'RAM' => 'fa-solid fa-memory', 'DDR4 memory' => 'fa-solid fa-memory',
+        'Storage' => 'fa-solid fa-hard-drive', 'Monthly traffic' => 'fa-solid fa-right-left', 'Network port' => 'fa-solid fa-network-wired',
+        'Uptime' => 'fa-solid fa-signal', 'Full access' => 'fa-solid fa-terminal', 'Servers' => 'fa-solid fa-server',
+        'CPU cores' => 'fa-solid fa-microchip', 'cPanel accounts' => 'fa-solid fa-users', 'and cPanel' => 'fa-solid fa-sliders',
+        'Extensions' => 'fa-solid fa-earth-asia', '.in domain' => 'fa-solid fa-flag', 'DNS management' => 'fa-solid fa-sitemap',
+        'Certificates' => 'fa-solid fa-certificate', 'Brands' => 'fa-solid fa-award', 'Types' => 'fa-solid fa-list-check',
+    ];
 @endphp
 
 @if ($stats)
     <section class="cm-stats" aria-label="At a glance">
         <div class="cm-stats-inner" style="--count: {{ count($stats) }}">
-            @foreach ($stats as [$big, $label, $note])
+            @foreach ($stats as $stat)
+                @php [$big, $label, $note] = $stat; @endphp
                 <div class="cm-stat">
-                    <strong @class(['is-long' => mb_strlen((string) $big) > 7])>{{ $big }}</strong>
-                    <span>{{ $label }}</span>
-                    @if ($note)
-                        <small>{{ $note }}</small>
-                    @endif
+                    <span class="cm-stat-icon" aria-hidden="true"><i class="{{ $stat[3] ?? ($icons[$label] ?? 'fa-solid fa-circle-check') }}"></i></span>
+                    <div class="cm-stat-body">
+                        <strong @class(['is-long' => mb_strlen((string) $big) > 7]) data-count="{{ $big }}">{{ $big }}</strong>
+                        <span>{{ $label }}</span>
+                        @if ($note)
+                            <small>{{ $note }}</small>
+                        @endif
+                    </div>
                 </div>
             @endforeach
         </div>

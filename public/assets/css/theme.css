@@ -11,8 +11,8 @@
     6. Section rhythm: tinted sections, textures, editorial headings
     7. Cards: hover lift, popular plan
     8. Hero layouts: centered, bleed, price, search
-    9. Scroll reveal (theme.js)
-   10. Stat strip (components/stat-strip.blade.php)
+    9. Scroll reveal (moved to reveal.css)
+   10. Strips: stat strip and trust rows
    11. Reduced motion
 
    ROLLBACK: remove the page from config/theme.php, or delete this file's
@@ -493,67 +493,112 @@
         0 30px 60px -30px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
-/* 9. SCROLL REVEAL (classes added by theme.js, so nothing is hidden without JS) */
+/* 9. SCROLL REVEAL: see reveal.css and reveal.js */
 
-.cm-themed main .cm-reveal.cm-reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition:
-        opacity 0.7s ease var(--reveal-delay, 0s),
-        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s),
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
-}
-.cm-themed main .cm-reveal.cm-reveal.is-in {
-    opacity: 1;
-    transform: none;
-}
+/* 10. STRIPS --------------------------------------------------------------------
+   a) Stat strip (components/stat-strip.blade.php): a floating card of big numbers.
+      It tucks up over the hero's curved edge when the hero has no trust row.
+   b) Trust rows under the heroes (every page system): one shared, lighter style. */
 
-/* 10. STAT STRIP ---------------------------------------------------------------- */
-
+/* a) Stat strip */
 .cm-stats {
-    padding: 8px 0 56px;
-    background: #fff;
+    position: relative;
+    z-index: 3;
+    padding: 0 0 64px;
+    background: transparent;
+}
+.cm-themed :is(.cmds-hero, .cmsh-hero, .cmvps-hero, .cmwp-hero, .cmcloud-hero, .cmdedi-hero, .cmres-hero, .cmbiz-hero):not(:has([class*="trust"], [class*="assurances"])) + .cm-stats {
+    margin-top: -58px;
 }
 .cm-stats-inner {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
-    width: min(100% - 80px, 1480px);
+    width: min(100% - 80px, 1320px);
     margin-inline: auto;
+    padding: 8px;
     border: 1px solid var(--accent-line);
-    border-radius: 26px;
-    background:
-        radial-gradient(60% 120% at 100% 0%, var(--accent-glow), transparent 60%),
-        var(--accent-tint);
-    overflow: hidden;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 1px 0 #fff inset,
+        0 40px 70px -40px color-mix(in srgb, var(--accent) 55%, rgba(16, 32, 61, 0.5)),
+        0 10px 24px -14px rgba(16, 32, 61, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+/* Accent line along the top edge */
+.cm-stats-inner::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 48px;
+    right: 48px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent-2) 80%, transparent);
 }
 .cm-stat {
-    padding: 30px 32px 28px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    padding: 26px 24px 24px;
+    border-radius: 21px;
+    transition: background 0.25s;
 }
-.cm-stat + .cm-stat {
-    border-left: 1px dashed var(--accent-line);
+.cm-stat:hover {
+    background: var(--accent-tint);
+}
+/* Soft dividers that fade out at both ends */
+.cm-stat + .cm-stat::before {
+    content: "";
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(transparent, var(--accent-line), transparent);
+}
+.cm-stat-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 18px;
+    box-shadow: 0 12px 22px -12px var(--accent);
+    transition: transform 0.25s;
+}
+.cm-stat:hover .cm-stat-icon {
+    transform: rotate(-6deg) scale(1.06);
+}
+.cm-stat-body {
+    min-width: 0;
 }
 .cm-stat strong {
     display: block;
-    background: linear-gradient(100deg, var(--accent-dark), var(--accent) 60%, var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--brand-ink);
     font-family: var(--display);
-    font-size: clamp(36px, 3.6vw, 56px);
+    font-size: clamp(30px, 2.7vw, 44px);
+    font-variant-numeric: tabular-nums;
     font-weight: 750;
     letter-spacing: -0.045em;
     line-height: 1;
 }
 .cm-stat strong.is-long {
-    font-size: clamp(28px, 2.4vw, 40px);
+    font-size: clamp(22px, 1.9vw, 30px);
     line-height: 1.15;
 }
-.cm-stat span {
+.cm-stat-body > span {
     display: block;
-    margin-top: 10px;
-    color: var(--brand-ink);
-    font-size: 14px;
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 13px;
     font-weight: 600;
 }
 .cm-stat small {
@@ -561,46 +606,95 @@
     margin-top: 2px;
     color: var(--brand-muted);
     font-size: 12.5px;
+    line-height: 1.45;
 }
 @media (max-width: 1100px) {
     .cm-stats-inner {
         width: calc(100% - 48px);
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .cm-stat:nth-child(odd) {
-        border-left: 0;
+    .cm-stat:nth-child(odd)::before {
+        display: none;
     }
     .cm-stat:nth-child(n + 3) {
         border-top: 1px dashed var(--accent-line);
+        border-radius: 0 0 21px 21px;
     }
 }
 @media (max-width: 600px) {
     .cm-stats {
-        padding-bottom: 38px;
+        padding-bottom: 40px;
+    }
+    .cm-themed :is(.cmds-hero, .cmsh-hero, .cmvps-hero, .cmwp-hero, .cmcloud-hero, .cmdedi-hero, .cmres-hero, .cmbiz-hero):not(:has([class*="trust"], [class*="assurances"])) + .cm-stats {
+        margin-top: -36px;
     }
     .cm-stats-inner {
         width: calc(100% - 32px);
-        border-radius: 20px;
+        padding: 4px;
+        border-radius: 22px;
     }
     .cm-stat {
-        padding: 20px 16px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px 14px;
     }
-    .cm-stat span {
-        font-size: 12.5px;
+    .cm-stat-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 14px;
+    }
+    .cm-stat strong {
+        font-size: 28px;
+    }
+    .cm-stat strong.is-long {
+        font-size: 20px;
+    }
+    .cm-stat-body > span {
+        font-size: 12px;
     }
     .cm-stat small {
         font-size: 11px;
     }
 }
 
+/* b) Trust rows under the heroes */
+.cm-themed main :is(.cmds-trust-strip, .cmvps-trust-strip, .cmcloud-trust-strip, .cmbiz-trust-strip, .cmres-trust-strip, .cmdedi-trust-strip, .cmsh-value-strip) {
+    border: 1px solid var(--accent-line);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--accent) 60%, rgba(16, 32, 61, 0.4));
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.cm-themed main :is(.cmds-trust-item, .cmvps-trust-item, .cmcloud-trust-item, .cmbiz-trust-item, .cmres-trust-item, .cmdedi-trust-item, .cmsh-value-strip > li) {
+    color: var(--brand-ink);
+    font-weight: 500;
+    transition: background 0.2s;
+}
+.cm-themed main :is(.cmds-trust-item, .cmvps-trust-item, .cmcloud-trust-item, .cmbiz-trust-item, .cmres-trust-item, .cmdedi-trust-item, .cmsh-value-strip > li):hover {
+    background: var(--accent-tint);
+}
+/* Icons sit in small accent chips */
+.cm-themed main :is(.cmds-trust-item, .cmvps-trust-item, .cmcloud-trust-item, .cmbiz-trust-item, .cmsh-value-strip > li) > i,
+.cm-themed main :is(.cmres-trust-icon, .cmdedi-trust-icon) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+}
+.cm-themed main :is(.cmres-trust-icon, .cmdedi-trust-icon) i {
+    color: var(--accent);
+}
+
 /* 11. REDUCED MOTION ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-    .cm-reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
     .cm-themed main * {
         transition-duration: 0.01ms !important;
     }

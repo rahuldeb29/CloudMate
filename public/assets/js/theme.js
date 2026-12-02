@@ -1,7 +1,7 @@
 /*
 | Page theme behaviour (config/theme.php). Loaded on inner pages only.
-|  1. Plan builder (Cloud Servers)     4. Site fit (Shared Hosting)
-|  2. Rack picker (Colocation)        5. Scroll reveal
+|  1. Plan builder (Cloud Servers)     4. Plan finder (Shared Hosting)
+|  2. Rack picker (Colocation)        5. Count-up numbers (stat strip)
 |  3. SSL finder (SSL Certificates)
 | Every widget is filled in on the server, so it still reads correctly without JavaScript.
 */
@@ -99,59 +99,109 @@ cmEach("[data-finder]", function (box) {
     pick();
 });
 
-// 4. SITE FIT: the smallest shared plan for the number of websites
-cmEach("[data-fit]", function (box) {
-    var plans = JSON.parse(box.getAttribute("data-fit"));
-    var max = +box.getAttribute("data-fit-max");
-    var input = box.querySelector("[data-fit-input]");
-    var sites = box.querySelectorAll("[data-fit-sites] span");
-    var cards = box.querySelectorAll("[data-fit-plan]");
+// 4. PLAN FINDER (Shared Hosting): websites, mailboxes and storage -> the smallest plan that covers all three
+cmEach("[data-pf]", function (box) {
+    var plans = JSON.parse(box.getAttribute("data-pf"));
+    var max = +box.getAttribute("data-pf-max");
+    var range = box.querySelector("[data-pf-range]");
+    var rungs = box.querySelectorAll("[data-pf-rung]");
+    var result = box.querySelector(".cm-pf-result");
+    var lastPick = 0;
+
+    function checked(name) {
+        return +box.querySelector('[name="' + name + '"]:checked').value;
+    }
 
     function update() {
-        var n = +input.value;
-        cmSetText(box, "[data-fit-out]", n >= max ? max - 1 + "+" : String(n));
-        input.style.setProperty("--fill", ((n - 1) / (max - 1)) * 100 + "%");
-        Array.prototype.forEach.call(sites, function (s, i) { s.classList.toggle("is-on", i < n); });
-        var pick = 0;
-        while (pick < plans.length - 1 && plans[pick].sites < n) pick++;
-        Array.prototype.forEach.call(cards, function (c, i) { c.classList.toggle("is-pick", i === pick); });
+        var sites = +range.value;
+        var mail = checked("cm-pf-mail");
+        var disk = checked("cm-pf-disk");
+        var pick = plans.length - 1;
+        for (var i = 0; i < plans.length; i++) {
+            if (plans[i].sites >= sites && plans[i].mail >= mail && plans[i].disk >= disk) { pick = i; break; }
+        }
+        var p = plans[pick];
+
+        cmSetText(box, "[data-pf-sites]", sites >= max ? max - 1 + "+" : String(sites));
+        range.style.setProperty("--fill", ((sites - 1) / (max - 1)) * 100 + "%");
+        Array.prototype.forEach.call(rungs, function (r, i) {
+            r.classList.toggle("is-on", i === pick);
+            r.classList.toggle("is-past", i < pick);
+        });
+        box.querySelector('[data-pf-step="-1"]').disabled = sites <= 1;
+        box.querySelector('[data-pf-step="1"]').disabled = sites >= max;
+
+        cmSetText(box, "[data-pf-name]", p.name);
+        cmSetText(box, "[data-pf-text]", p.text);
+        cmSetText(box, "[data-pf-price]", p.price);
+        ["sitesText", "mailText", "diskText", "resources"].forEach(function (k) { cmSetText(box, '[data-pf-field="' + k + '"]', p[k]); });
+        box.querySelector("[data-pf-link]").href = p.url;
+
+        var next = plans[pick + 1];
+        var nextLine = box.querySelector("[data-pf-next]");
+        nextLine.hidden = !next;
+        if (next) {
+            cmSetText(box, "[data-pf-next-name]", next.name);
+            cmSetText(box, "[data-pf-next-detail]", next.sitesText + ", " + next.price + "/month");
+        }
+
+        if (pick !== lastPick) {
+            result.classList.remove("is-change");
+            void result.offsetWidth; // restart the highlight
+            result.classList.add("is-change");
+            lastPick = pick;
+        }
     }
-    input.addEventListener("input", update);
+
+    range.addEventListener("input", update);
+    box.addEventListener("change", update);
+    Array.prototype.forEach.call(box.querySelectorAll("[data-pf-step]"), function (b) {
+        b.addEventListener("click", function () {
+            range.value = Math.min(max, Math.max(1, +range.value + +b.getAttribute("data-pf-step")));
+            update();
+        });
+    });
     update();
 });
 
-// 5. SCROLL REVEAL: section headings and cards fade up as they come into view.
-// The classes are added here, so without JavaScript everything simply shows.
+// 5. COUNT-UP: numbers in the stat strip count up once when they come into view.
+// Only plain numbers animate (₹4,248.00, 16 GB, 99.99%); words and "24/7" stay as they are.
 (function () {
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    var main = document.getElementById("main-content");
-    if (!main) return;
+    var pattern = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/;
 
-    // Headings, then cards (staggered within their row). The hero is left alone.
-    var selectors = [
-        "section:not(:first-child) [class$='-heading'], section:not(:first-child) [class*='-heading ']",
-        "[class*='-feature-card']", ".cmds-feature", ".cmds-bento-card", ".cmcloud-feature", ".cmdedi-feature",
-        ".cmds-step", ".cmco-link-card", "[class*='-plan-card']", ".cm-stat", ".cm-sig-card",
-    ];
-    var items = main.querySelectorAll(selectors.join(","));
-    var fold = window.innerHeight;
+    function run(el) {
+        var text = el.getAttribute("data-count");
+        var m = text.match(pattern);
+        if (!m || text.indexOf("/") !== -1) return;
+        var target = parseFloat(m[2].replace(/,/g, ""));
+        var decimals = (m[2].split(".")[1] || "").length;
+        var commas = m[2].indexOf(",") !== -1 || target >= 1000;
+        var start = null;
+        var duration = 1100;
+
+        function frame(now) {
+            if (start === null) start = now;
+            var t = Math.min(1, (now - start) / duration);
+            var eased = 1 - Math.pow(1 - t, 3);
+            var value = (target * eased).toFixed(decimals);
+            if (commas) value = Number(value).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            el.textContent = m[1] + value + m[3];
+            if (t < 1) requestAnimationFrame(frame);
+            else el.textContent = text;
+        }
+        requestAnimationFrame(frame);
+    }
 
     var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-in");
             observer.unobserve(entry.target);
+            run(entry.target);
         });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { threshold: 0.4 });
 
-    items.forEach(function (el) {
-        if (el.closest("[class*='-hero']")) return;
-        if (el.getBoundingClientRect().top < fold) return; // already on screen: no animation
-        var index = Array.prototype.indexOf.call(el.parentNode.children, el);
-        el.style.setProperty("--reveal-delay", Math.min(index, 5) * 0.07 + "s");
-        el.classList.add("cm-reveal");
-        observer.observe(el);
-    });
+    cmEach(".cm-stat strong[data-count]", function (el) { observer.observe(el); });
 })();

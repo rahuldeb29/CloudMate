@@ -157,6 +157,10 @@
 
     @stack('styles')
 
+    @if ($theme || $path === '/')
+        <!-- SCROLL REVEAL: home page and themed pages -->
+        <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/reveal.css') }}">
+    @endif
     @if ($theme)
         <!-- PAGE THEME (config/theme.php): accent colours, type, textures, hero layouts -->
         <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/theme.css') }}">
@@ -191,6 +195,9 @@
 
     @if ($theme)
         <script src="{{ \App\Support\Asset::url('assets/js/theme.js') }}" defer></script>
+    @endif
+    @if ($theme || $path === '/')
+        <script src="{{ \App\Support\Asset::url('assets/js/reveal.js') }}" defer></script>
     @endif
 
     {{-- Live chat (config/cloudmate.php, 'tawk') --}}
