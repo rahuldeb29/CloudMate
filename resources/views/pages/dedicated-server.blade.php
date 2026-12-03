@@ -226,7 +226,8 @@
                                             <span class="cmdedi-brand-logo cmdedi-brand-{{ $brand }}">
                                                 @if ($brandLogos[$brand])
                                                     <img src="{{ asset("assets/images/{$brand}-logo.svg") }}"
-                                                        alt="{{ strtoupper($brand) }}" loading="lazy">
+                                                        {!! \App\Support\ImageSize::attr(public_path("assets/images/{$brand}-logo.svg")) !!}
+                                                        alt="{{ strtoupper($brand) }}" loading="lazy" decoding="async">
                                                 @else
                                                     {{ $brand === 'intel' ? 'intel' : 'AMD' }}
                                                 @endif

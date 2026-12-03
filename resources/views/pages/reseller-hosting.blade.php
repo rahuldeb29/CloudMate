@@ -346,16 +346,10 @@
     $planRibbons = config('pages.reseller.ribbons');
 @endphp
 
-<div class="cmres-plan-grid">
-
+<div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
     @foreach ($plans as $plan)
-
         @php
-            $yearlyPrice = round(
-                $plan['monthly'] *
-                (1 - $yearlyDiscount / 100),
-                2
-            );
+            $yearlyPrice = round($plan['monthly'] * (1 - $yearlyDiscount / 100), 2);
 
             $planFeatures = array_merge(
                 [
@@ -365,137 +359,28 @@
                 ],
                 array_column($includedFeatures, 'label')
             );
-
-            $ribbon = $planRibbons[$plan['key']] ?? '';
         @endphp
 
-        <article
-            class="cmres-plan-card
-                   cmres-plan-{{ $plan['key'] }}
-                   {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card"
-
-            data-plan-card="{{ $plan['key'] }}"
-            data-monthly="{{ $plan['monthly'] }}"
-            data-yearly="{{ $yearlyPrice }}"
-            data-monthly-url="{{ $checkoutUrl($plan, 'monthly') }}"
-            data-yearly-url="{{ $checkoutUrl($plan, 'yearly') }}">
-            @include('components.card-scene', ['scene' => 'clients', 'place' => 'top'])
-
-            {{-- FULL WIDTH TOP RIBBON --}}
-
-            <div class="cmres-plan-ribbon
-                {{ empty($ribbon) ? 'is-empty' : '' }}">
-
-                {{ $ribbon }}
-
-            </div>
-
-
-            <div class="cmres-plan-body">
-
-                {{-- PLAN HEADER --}}
-
-                <div class="cmres-plan-header">
-
-                    <div class="cmres-plan-title">
-
-                        <span class="cmres-plan-icon">
-
-                            <i class="{{ $plan['icon'] }}"
-                               aria-hidden="true"></i>
-
-                        </span>
-
-                        <h3>{{ $plan['name'] }}</h3>
-
-                    </div>
-
-                    <p>{{ $plan['description'] }}</p>
-
-                </div>
-
-
-                {{-- PRICE --}}
-
-                <div class="cmres-plan-price">
-
-                    <strong data-plan-price>
-
-                        ₹{{ number_format($plan['monthly']) }}
-
-                    </strong>
-
-                    <span>/month</span>
-
-                </div>
-
-
-                {{-- BILLING LABEL --}}
-
-                <span
-                    class="cmres-billing-label"
-                    data-plan-billing>
-
-                    Billed Monthly
-
-                </span>
-
-
-                {{-- PLAN BUTTON --}}
-
-                <a
-                    href="{{ $checkoutUrl($plan) }}"
-                    class="cmres-btn
-                           cmres-btn-primary
-                           cmres-plan-button"
-                    data-plan-checkout>
-
-                    Choose {{ $plan['name'] }}
-
-                    <i class="fa-solid fa-arrow-right"
-                       aria-hidden="true"></i>
-
-                </a>
-
-
-                {{-- DIVIDER --}}
-
-                <div class="cmres-plan-divider"></div>
-
-
-                {{-- TOP FEATURES --}}
-
-                <h4 class="cmres-plan-feature-heading">
-                    Top Features
-                </h4>
-
-                <ul class="cmres-plan-features">
-
-                    @foreach ($planFeatures as $feature)
-
-                        <li>
-
-                            <span class="cmres-plan-check">
-
-                                <i class="fa-solid fa-check"
-                                   aria-hidden="true"></i>
-
-                            </span>
-
-                            <span>{{ $feature }}</span>
-
-                        </li>
-
-                    @endforeach
-
-                </ul>
-
-            </div>
-
-        </article>
-
+        @include('components.plan-card', [
+            'key' => $plan['key'],
+            'name' => $plan['name'],
+            'description' => $plan['description'],
+            'icon' => $plan['icon'],
+            'ribbon' => $planRibbons[$plan['key']] ?? '',
+            'popular' => $plan['popular'],
+            'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
+            'scene' => 'clients',
+            'price' => '₹' . number_format($plan['monthly']),
+            'billing' => 'Billed Monthly',
+            'monthly' => $plan['monthly'],
+            'yearly' => $yearlyPrice,
+            'monthlyUrl' => $checkoutUrl($plan, 'monthly'),
+            'yearlyUrl' => $checkoutUrl($plan, 'yearly'),
+            'url' => $checkoutUrl($plan),
+            'cta' => 'Choose ' . $plan['name'],
+            'groups' => ['Top Features' => $planFeatures],
+        ])
     @endforeach
-
 </div>
 
             <p class="cmres-pricing-note">

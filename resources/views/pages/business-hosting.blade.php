@@ -529,16 +529,10 @@
 
             {{-- PRICING CARDS --}}
 
-            <div class="cmbiz-plan-grid">
-
+            <div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
                 @foreach ($plans as $plan)
-
                     @php
-
-                        $yearlyTotal = round(
-                            $plan['yearly'] * 12,
-                            2
-                        );
+                        $yearlyTotal = round($plan['yearly'] * 12, 2);
 
                         $planFeatures = [
                             $plan['websites'],
@@ -551,132 +545,29 @@
                         if ($plan['email']) {
                             $planFeatures[] = $plan['email'];
                         }
-
                     @endphp
 
-                    <article
-                        class="cmbiz-plan-card cmbiz-plan-{{ $plan['key'] }} cm-scene-card"
-
-                        data-plan-card="{{ $plan['key'] }}"
-                        data-monthly="{{ $plan['monthly'] }}"
-                        data-yearly="{{ $plan['yearly'] }}"
-                        data-yearly-total="{{ $yearlyTotal }}"
-                        data-monthly-url="{{ $checkoutUrl($plan, 'monthly') }}"
-                        data-yearly-url="{{ $checkoutUrl($plan, 'yearly') }}">
-                        @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name']), 'place' => 'top'])
-
-                        {{-- COLOURED TOP RIBBON --}}
-
-                        <div class="cmbiz-plan-ribbon
-                            {{ empty($plan['ribbon']) ? 'is-empty' : '' }}">
-
-                            {{ $plan['ribbon'] }}
-
-                        </div>
-
-
-                        <div class="cmbiz-plan-body">
-
-                            <div class="cmbiz-plan-header">
-
-                                <div class="cmbiz-plan-title">
-
-                                    <span class="cmbiz-plan-icon">
-
-                                        <i class="{{ $plan['icon'] }}"
-                                           aria-hidden="true"></i>
-
-                                    </span>
-
-                                    <h3>{{ $plan['name'] }}</h3>
-
-                                </div>
-
-                                <p>{{ $plan['description'] }}</p>
-
-                            </div>
-
-
-                            {{-- PRICE --}}
-
-                            <div class="cmbiz-plan-price">
-
-                                <strong data-plan-price>
-                                    ₹{{ number_format($plan['yearly']) }}
-                                </strong>
-
-                                <span>/month</span>
-
-                            </div>
-
-
-                            {{-- BILLING LABEL --}}
-
-                            <div class="cmbiz-plan-billing-row">
-
-                                <span
-                                    class="cmbiz-billing-label is-yearly"
-                                    data-plan-billing>
-
-                                    Billed ₹{{ number_format($yearlyTotal) }} yearly
-
-                                </span>
-
-                            </div>
-
-
-                            {{-- CTA BUTTON --}}
-
-                            <a href="{{ $checkoutUrl($plan, 'yearly') }}"
-                               class="cmbiz-btn cmbiz-btn-primary cmbiz-plan-button"
-                               data-plan-checkout>
-
-                                Choose {{ $plan['name'] }}
-
-                                <i class="fa-solid fa-arrow-right"
-                                   aria-hidden="true"></i>
-
-                            </a>
-
-
-                            <div class="cmbiz-plan-divider"></div>
-
-
-                            {{-- PLAN FEATURES --}}
-
-                            <h4 class="cmbiz-plan-feature-heading">
-
-                                Top Features
-
-                            </h4>
-
-                            <ul class="cmbiz-plan-features">
-
-                                @foreach ($planFeatures as $feature)
-
-                                    <li>
-
-                                        <span class="cmbiz-plan-check">
-
-                                            <i class="fa-solid fa-check"
-                                               aria-hidden="true"></i>
-
-                                        </span>
-
-                                        <span>{{ $feature }}</span>
-
-                                    </li>
-
-                                @endforeach
-
-                            </ul>
-
-                        </div>
-
-                    </article>
-
+                    @include('components.plan-card', [
+                        'key' => $plan['key'],
+                        'name' => $plan['name'],
+                        'description' => $plan['description'],
+                        'icon' => $plan['icon'],
+                        'ribbon' => $plan['ribbon'] ?? '',
+                        'popular' => $plan['popular'] ?? str_contains(strtolower($plan['ribbon'] ?? ''), 'popular'),
+                        'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
+                        'price' => '₹' . number_format($plan['yearly']),
+                        'billing' => 'Billed ₹' . number_format($yearlyTotal) . ' yearly',
+                        'billingYearly' => true,
+                        'monthly' => $plan['monthly'],
+                        'yearly' => $plan['yearly'],
+                        'yearlyTotal' => $yearlyTotal,
+                        'monthlyUrl' => $checkoutUrl($plan, 'monthly'),
+                        'yearlyUrl' => $checkoutUrl($plan, 'yearly'),
+                        'url' => $checkoutUrl($plan, 'yearly'),
+                        'cta' => 'Choose ' . $plan['name'],
+                        'groups' => ['Top Features' => $planFeatures],
+                    ])
                 @endforeach
-
             </div>
 
 

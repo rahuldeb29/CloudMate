@@ -2,7 +2,7 @@
     width: 100%;
     padding: 50px 0 80px;
     background: #f7faff;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     overflow: hidden;
 }
 

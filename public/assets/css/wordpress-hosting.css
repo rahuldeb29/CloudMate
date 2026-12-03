@@ -21,7 +21,7 @@
     --line: #e9eef4;
 
     color: var(--navy);
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
     overflow: hidden;
 }
 
@@ -774,8 +774,7 @@
     color: #fff;
     box-shadow: 0 3px 8px rgba(8, 120, 212, 0.18);
 }
-.cmwp-billing-option:focus-visible,
-.cmwp-plan-cta:focus-visible {
+.cmwp-billing-option:focus-visible {
     outline: 3px solid #90c7ff;
     outline-offset: 3px;
 }
@@ -791,250 +790,9 @@
     white-space: nowrap;
 }
 
-/* Plan cards. Each plan sets its own accent, soft tint, border and ribbon. */
-.cmwp-pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 1480px;
-    margin-inline: auto;
-}
-
-.cmwp-plan {
-    --plan-accent: var(--brand);
-    --plan-soft: #e8f3ff;
-    --plan-border: #d5e2f2;
-    --plan-ribbon: transparent;
-
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    border: 1px solid var(--plan-border);
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 4px 12px rgba(25, 55, 100, 0.035);
-    overflow: hidden;
-    transition:
-        transform 0.25s,
-        box-shadow 0.25s,
-        border-color 0.25s;
-}
-.cmwp-plan:hover {
-    border-color: var(--plan-accent);
-    box-shadow: 0 14px 35px rgba(25, 55, 100, 0.1);
-    transform: translateY(-5px);
-}
-
-.cmwp-plan-business {
-    --plan-border: var(--brand);
-    --plan-ribbon: linear-gradient(110deg, var(--brand-blue), #1295f5);
-    box-shadow: 0 8px 25px rgba(8, 120, 212, 0.12);
-}
-.cmwp-plan-woocommerce {
-    --plan-accent: #8754d5;
-    --plan-soft: #f1eaff;
-    --plan-border: #d9c8f5;
-    --plan-ribbon: linear-gradient(110deg, #7543c8, #9b65e5);
-}
-.cmwp-plan-scale {
-    --plan-accent: #16865d;
-    --plan-soft: #e4f7ef;
-    --plan-border: #c5e5d8;
-    --plan-ribbon: linear-gradient(110deg, #117c57, #23a879);
-}
-
-.cmwp-plan-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 8px 10px;
-    background: var(--plan-ribbon);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.035em;
-    text-align: center;
-}
-.cmwp-plan-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: 23px 24px 27px;
-}
-
-.cmwp-plan-header {
-    min-height: 92px;
-    margin-bottom: 10px;
-}
-.cmwp-plan-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-.cmwp-plan-icon {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--plan-soft);
-    color: var(--plan-accent);
-    font-size: 16px;
-}
-.cmwp-plan-header h3 {
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-}
-.cmwp-plan-header p {
-    color: #60738f;
-    font-size: 12px;
-    line-height: 1.65;
-}
-
-.cmwp-plan-price {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin-bottom: 10px;
-}
-.cmwp-plan-price strong {
-    font-size: clamp(30px, 2.8vw, 40px);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.055em;
-    font-variant-numeric: tabular-nums;
-}
-.cmwp-plan-price span {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.cmwp-plan-billing {
-    min-height: 26px;
-    margin-bottom: 16px;
-}
-.cmwp-billing-badge {
-    display: inline-flex;
-    padding: 6px 11px;
-    border-radius: 30px;
-    background: #eaf0f6;
-    color: #344b74;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 1.4;
-}
-.cmwp-billing-badge.is-yearly {
-    background: #dff6e9;
-    color: #147647;
-}
-
-.cmwp-plan-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 12px 10px;
-    border-radius: 6px;
-    background: var(--brand);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    text-align: center;
-    transition:
-        background 0.2s,
-        box-shadow 0.2s;
-}
-.cmwp-plan-cta:hover {
-    background: var(--brand-blue-dark);
-    box-shadow: 0 5px 12px rgba(8, 120, 212, 0.2);
-    color: #fff;
-}
-.cmwp-plan-cta i {
-    font-size: 11px;
-}
-
-.cmwp-plan-divider {
-    height: 1px;
-    margin: 22px 0 20px;
-    background: var(--brand-line);
-}
-.cmwp-plan-feature-content {
-    flex: 1;
-}
-.cmwp-plan-feature-content h4 {
-    margin-bottom: 15px;
-    font-size: 13px;
-    font-weight: 600;
-}
-.cmwp-plan-features {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-.cmwp-plan-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    color: #344866;
-    font-size: 12px;
-    line-height: 1.5;
-}
-.cmwp-feature-check {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 14px;
-    height: 14px;
-    margin-top: 2px;
-    border-radius: 50%;
-    background: #0bc77a;
-    color: #fff;
-    font-size: 8px;
-}
-
-@media (max-width: 1200px) {
-    .cmwp-pricing-grid {
-        gap: 12px;
-    }
-    .cmwp-plan-ribbon {
-        font-size: 10px;
-    }
-    .cmwp-plan-body {
-        padding: 20px 17px 24px;
-    }
-    .cmwp-plan-header h3 {
-        font-size: 18px;
-    }
-}
-
-@media (max-width: 900px) {
-    .cmwp-pricing-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-    }
-    .cmwp-plan-body {
-        padding: 24px;
-    }
-    .cmwp-plan-header h3 {
-        font-size: 21px;
-    }
-}
-
 @media (max-width: 600px) {
     .cmwp-pricing-section {
         padding: 30px 0;
-    }
-    .cmwp-pricing-grid {
-        grid-template-columns: 1fr;
     }
     .cmwp-billing-wrapper {
         margin: 22px 0 28px;
@@ -1051,22 +809,6 @@
     }
     .cmwp-saving-badge {
         margin: 3px 0;
-    }
-    .cmwp-plan-body {
-        padding: 23px;
-    }
-    .cmwp-plan-header {
-        min-height: auto;
-        margin-bottom: 25px;
-    }
-    .cmwp-plan-price strong {
-        font-size: 36px;
-    }
-    .cmwp-ribbon-empty {
-        display: none;
-    }
-    .cmwp-plan:hover {
-        transform: none;
     }
 }
 

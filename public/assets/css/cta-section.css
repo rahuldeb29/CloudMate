@@ -21,7 +21,7 @@
     ),
     #fcfcff;
 
-  font-family: "Poppins", "Inter", sans-serif;
+  font-family: var(--font-body);
   box-sizing: border-box;
 }
 

@@ -157,50 +157,26 @@
                     </div>
                 </div>
 
-                <div class="cmvps-plan-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
                     @foreach ($plans as $plan)
-                        <article
-                            class="cmvps-plan-card cmvps-plan-{{ $plan['key'] }} {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card"
-                            data-plan-card="{{ $plan['key'] }}" data-monthly="{{ $plan['price'] }}"
-                            data-yearly="{{ $plan['yearly_price'] }}" data-monthly-url="{{ $plan['monthly_url'] }}"
-                            data-yearly-url="{{ $plan['yearly_url'] }}">
-                            @include('components.card-scene', ['scene' => 'server', 'place' => 'top'])
-
-                            <div class="cmvps-plan-ribbon {{ $plan['ribbon'] === '' ? 'is-empty' : '' }}">{{ $plan['ribbon'] }}
-                            </div>
-
-                            <div class="cmvps-plan-body">
-                                <div class="cmvps-plan-header">
-                                    <div class="cmvps-plan-title">
-                                        <span class="cmvps-plan-icon">{!! $icon($plan['icon']) !!}</span>
-                                        <h3>{{ $plan['name'] }}</h3>
-                                    </div>
-                                    <p>{{ $plan['description'] }}</p>
-                                </div>
-
-                                <div class="cmvps-price">
-                                    <strong data-plan-price>₹{{ number_format($plan['price']) }}</strong>
-                                    <span>/month</span>
-                                </div>
-
-                                <div class="cmvps-billing-label" data-plan-billing>Billed Monthly</div>
-
-                                <a href="{{ $plan['monthly_url'] }}" class="cmvps-btn cmvps-btn-primary cmvps-plan-button"
-                                    data-plan-checkout>
-                                    Choose {{ str_replace('VPS ', '', $plan['name']) }} {!! $icon('arrow') !!}
-                                </a>
-
-                                <div class="cmvps-plan-divider"></div>
-
-                                <h4 class="cmvps-plan-feature-heading">Top Features</h4>
-                                <ul class="cmvps-plan-features">
-                                    @foreach ($plan['features'] as $feature)
-                                        <li><span class="cmvps-plan-check">{!! $icon('check') !!}</span><span>{{ $feature }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </article>
+                        @include('components.plan-card', [
+                            'key' => $plan['key'],
+                            'name' => $plan['name'],
+                            'description' => $plan['description'],
+                            'iconHtml' => $icon($plan['icon']),
+                            'ribbon' => $plan['ribbon'],
+                            'popular' => $plan['popular'],
+                            'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
+                            'scene' => 'server',
+                            'price' => '₹' . number_format($plan['price']),
+                            'billing' => 'Billed Monthly',
+                            'monthly' => $plan['price'],
+                            'yearly' => $plan['yearly_price'],
+                            'monthlyUrl' => $plan['monthly_url'],
+                            'yearlyUrl' => $plan['yearly_url'],
+                            'cta' => 'Choose ' . str_replace('VPS ', '', $plan['name']),
+                            'groups' => ['Top Features' => $plan['features']],
+                        ])
                     @endforeach
                 </div>
 

@@ -25,7 +25,7 @@
     color: var(--ink);
     background: #ffffff;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     overflow: hidden;
 }
@@ -186,7 +186,7 @@
 
     color: var(--ink);
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(34px, 3.25vw, 58px);
     font-weight: 600;
@@ -311,7 +311,7 @@
 
     border-radius: 4px;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: 11px;
     font-weight: 600;
@@ -342,7 +342,7 @@
 
     color: var(--muted);
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(15px, 1.13vw, 20px);
     font-weight: 400;
@@ -400,7 +400,7 @@
     border: 1px solid var(--blue);
     border-radius: 8px;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: 14px;
     font-weight: 600;
@@ -765,7 +765,7 @@
     border: 1px solid #e1e7ef;
     border-radius: 10px;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     box-shadow:
         0 2px 5px rgba(16, 32, 61, 0.04),
@@ -897,7 +897,7 @@
 
     color: var(--ink);
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(14px, 1vw, 18px);
     font-weight: 600;
@@ -915,7 +915,7 @@
 
     border: 0;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(11px, 0.78vw, 14px);
     font-weight: 400;
@@ -995,7 +995,7 @@
         0 2px 5px rgba(16, 32, 61, 0.02),
         0 8px 24px rgba(16, 32, 61, 0.035);
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 }
 
 /* ==========================================================
@@ -1042,7 +1042,7 @@
 
     color: var(--ink);
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(16px, 1.2vw, 22px);
     font-weight: 600;
@@ -1056,7 +1056,7 @@
 
     color: var(--muted);
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(11px, 0.8vw, 14px);
     font-weight: 400;
@@ -1121,7 +1121,7 @@
 
     outline: none;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(12px, 0.95vw, 16px);
     font-weight: 400;
@@ -1173,7 +1173,7 @@
     border: 1px solid var(--blue);
     border-radius: 8px;
 
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 
     font-size: clamp(12px, 0.9vw, 16px);
     font-weight: 600;

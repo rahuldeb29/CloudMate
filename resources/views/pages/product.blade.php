@@ -97,7 +97,7 @@
                     <p>{{ $page['plans_text'] }}</p>
                 </header>
 
-                <div @class(['cmds-plan-grid', 'cmpp-plans', 'cmco-plan-grid-3' => count($page['plans']) === 3])>
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($page['plans']), 4) }}">
                     @foreach ($page['plans'] as $plan)
                         @include('components.plan-card', [
                             'name' => $plan['name'],

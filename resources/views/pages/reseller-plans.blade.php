@@ -77,7 +77,7 @@
                     <p>WHM accounts let you set up your own resellers, each with their own cPanel clients.</p>
                 </header>
 
-                <div class="cmds-plan-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($tiers['master']), 4) }}">
                     @foreach ($tiers['master'] as $plan)
                         @include('components.plan-card', [
                             'name' => $plan['name'],
@@ -104,7 +104,7 @@
                     <p>Master WHM accounts let you create Master Resellers of your own, for the largest reseller businesses.</p>
                 </header>
 
-                <div class="cmds-plan-grid cmco-plan-grid-2">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($tiers['alpha']), 4) }}">
                     @foreach ($tiers['alpha'] as $plan)
                         @include('components.plan-card', [
                             'name' => $plan['name'],

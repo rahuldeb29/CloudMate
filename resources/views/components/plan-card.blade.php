@@ -1,46 +1,171 @@
 {{--
-| Plan card in the SSL/Domains design (styles: public/assets/css/ssl-domains.css, "5. CERTIFICATE CARDS").
-| Used by the Cloud Servers and Reseller Plans pages.
+| PLAN CARD: the one pricing card for every page (styles: public/assets/css/plan-card.css).
+| Put cards in <div class="cm-plan-grid" style="--plan-cols: N"> (N = cards per row on wide screens).
 |
-| $name, $icon, $description, $price (formatted, e.g. "₹944"), $period ("/month"),
-| $tag (small badge under the price, optional), $features (list), $url (order link),
-| $ribbon (optional text; the card is highlighted when set), $accent (optional: wildcard,
-| business or extended, which reuse the SSL card colours), $cta (optional button text, default "Order Now").
+| @include('components.plan-card', [...])
+|
+| Content
+|   name          Plan name.
+|   description   One or two lines under the name.
+|   icon          Font Awesome class ("fa-solid fa-server"), or
+|   iconHtml      raw SVG markup instead (VPS page). Neither: no icon.
+|   ribbon        Text in the coloured band on top (optional). Cards without one keep an
+|                 empty band so a row of cards lines up.
+|   popular       Highlights the card (defaults to true when there is a ribbon).
+|   tone          null (page accent) | teal | purple | green. tier() below picks one by position.
+|   scene         Card scene name (components/card-scene), false for none.
+|                 Default: \App\Support\CardScene::plan($icon, $name).
+|
+| Price
+|   price         Price as first shown: "₹499" or, with currency, "1,319".
+|   currency      Optional symbol drawn small before the price ("₹").
+|   period        "/month" (default). periodTexts: ['/month', '/year'] to switch it with the toggle.
+|   billing       Text of the billing pill ("Billed Monthly"). billingMode "label" keeps it to
+|                 "Billed Monthly / Yearly"; billingYearly true starts it in the yearly colour.
+|   saving        true: add the "Save X%" pill pricing.js fills on yearly billing.
+|   tag           A fixed pill instead of / beside the billing pill ("DV · Domain validated").
+|
+| Price toggle (pricing.js, inside a [data-pricing] wrapper)
+|   key, monthly, yearly, yearlyTotal, monthlyUrl, yearlyUrl
+|
+| Button
+|   url, cta ("Order Now"), ctaLabel (aria-label), selectPlan (true: data-select-plan event)
+|
+| Features
+|   groups        ['Top Features' => [...], 'Hosting Essentials' => [...]], or
+|   features      a flat list (no group heading). Heading null: no heading.
+|   Each feature: "text", [text, tooltip] or ['label' => text, 'info' => tooltip].
+|
+| Older SSL-style calls still work: 'accent' (default|wildcard|business|extended) maps to tone.
 --}}
-<article @class(['cm-scene-card', 'cmds-plan-card', 'cmds-plan-' . ($accent ?? 'default'), 'is-popular' => ! empty($ribbon)])>
-    @include('components.card-scene', ['scene' => \App\Support\CardScene::plan($icon, $name), 'place' => 'top'])
-    @if (! empty($ribbon))
-        <div class="cmds-plan-ribbon">{{ $ribbon }}</div>
+
+@pushOnce('styles', 'plan-card-css')
+    <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/plan-card.css') }}">
+@endPushOnce
+
+@php
+    $ribbon = trim((string) ($ribbon ?? ''));
+    $popular = $popular ?? ($ribbon !== '');
+    $tone = $tone ?? (['wildcard' => 'teal', 'business' => 'purple', 'extended' => 'green'][$accent ?? ''] ?? null);
+
+    $icon = $icon ?? null;
+    $iconHtml = $iconHtml ?? null;
+    $scene = $scene ?? \App\Support\CardScene::plan($icon, $name);
+
+    $price = $price ?? null;
+    $period = $period ?? '/month';
+    $periodTexts = $periodTexts ?? null;
+    $billing = $billing ?? null;
+    $billingMode = $billingMode ?? null;
+
+    $monthly = $monthly ?? null;
+    $hasToggle = $monthly !== null;
+    $url = $url ?? $monthlyUrl ?? '#';
+    $checkout = $checkout ?? $hasToggle;
+
+    $groups = $groups ?? [null => $features ?? []];
+
+    // "text" | [text, tooltip] | ['label' => text, 'info' => tooltip]  ->  [text, tooltip]
+    $feature = function ($item): array {
+        if (is_array($item)) {
+            return array_key_exists('label', $item)
+                ? [$item['label'], $item['info'] ?? null]
+                : [$item[0] ?? '', $item[1] ?? null];
+        }
+
+        return [(string) $item, null];
+    };
+@endphp
+
+<article @class(['cm-plan-card', 'cm-scene-card', 'is-popular' => $popular, $class ?? null])
+    @if ($tone) data-tone="{{ $tone }}" @endif
+    @if (isset($key)) data-plan-card="{{ $key }}" @endif
+    @if ($hasToggle)
+        data-monthly="{{ $monthly }}" data-yearly="{{ $yearly }}"
+        @isset($yearlyTotal) data-yearly-total="{{ $yearlyTotal }}" @endisset
+        @isset($monthlyUrl) data-monthly-url="{{ $monthlyUrl }}" @endisset
+        @isset($yearlyUrl) data-yearly-url="{{ $yearlyUrl }}" @endisset
+    @endif>
+
+    @if ($scene)
+        @include('components.card-scene', ['scene' => $scene, 'place' => 'top'])
     @endif
 
-    <div class="cmds-plan-body">
-        <div class="cmds-plan-header">
-            <div class="cmds-plan-title">
-                <span class="cmds-plan-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
-                <h3>{{ $name }}</h3>
-            </div>
-            <p>{{ $description }}</p>
+    <div @class(['cm-plan-ribbon', 'is-empty' => $ribbon === ''])>{{ $ribbon }}</div>
+
+    <div class="cm-plan-body">
+        <div class="cm-plan-title">
+            @if ($iconHtml)
+                <span class="cm-plan-icon" aria-hidden="true">{!! $iconHtml !!}</span>
+            @elseif ($icon)
+                <span class="cm-plan-icon"><i class="{{ $icon }}" aria-hidden="true"></i></span>
+            @endif
+            <h3 class="cm-plan-name">{{ $name }}</h3>
         </div>
 
-        <div class="cmds-price">
-            <strong>{{ $price }}</strong>
-            <span>{{ $period }}</span>
-        </div>
-
-        @if (! empty($tag))
-            <span class="cmds-validation-tag">{{ $tag }}</span>
+        @if (! empty($description))
+            <p class="cm-plan-description">{{ $description }}</p>
         @endif
 
-        <a href="{{ $url }}" class="cmds-btn cmds-btn-primary cmds-plan-button">
-            {{ $cta ?? 'Order Now' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="cm-plan-price">
+            @if ($price === null || $price === '')
+                <span class="cm-plan-amount is-text">{{ $priceText ?? 'Custom' }}</span>
+            @else
+                <span class="cm-plan-amount">@if (! empty($currency))<span class="cm-plan-currency">{{ $currency }}</span>@endif<span data-plan-price>{{ $price }}</span></span>
+                @if ($periodTexts)
+                    <span class="cm-plan-period" data-plan-period data-text-monthly="{{ $periodTexts[0] }}"
+                        data-text-yearly="{{ $periodTexts[1] }}">{{ $periodTexts[0] }}</span>
+                @elseif ($period)
+                    <span class="cm-plan-period">{{ $period }}</span>
+                @endif
+            @endif
+        </div>
+
+        @if ($billing || ! empty($tag) || ! empty($saving))
+            <div class="cm-plan-meta">
+                @if ($billing)
+                    <span @class(['cm-plan-pill', 'is-yearly' => ! empty($billingYearly)])
+                        data-plan-billing{{ $billingMode === 'label' ? '=label' : '' }}>{{ $billing }}</span>
+                @endif
+                @if (! empty($saving))
+                    <span class="cm-plan-pill is-saving" data-plan-saving hidden></span>
+                @endif
+                @if (! empty($tag))
+                    <span class="cm-plan-pill">{{ $tag }}</span>
+                @endif
+            </div>
+        @endif
+
+        <a href="{{ $url }}" class="cm-plan-cta"
+            @if ($checkout) data-plan-checkout @endif
+            @if (! empty($selectPlan) && isset($key)) data-select-plan="{{ $key }}" @endif
+            @if (! empty($ctaLabel)) aria-label="{{ $ctaLabel }}" @endif>
+            {{ $cta ?? 'Order Now' }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </a>
 
-        <div class="cmds-plan-divider"></div>
+        @if (collect($groups)->flatten()->isNotEmpty())
+            <div class="cm-plan-divider"></div>
 
-        <ul class="cmds-plan-features">
-            @foreach ($features as $feature)
-                <li><span class="cmds-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span> {{ $feature }}</li>
+            @foreach ($groups as $heading => $items)
+                <div class="cm-plan-group">
+                    @if (is_string($heading) && $heading !== '')
+                        <h4 class="cm-plan-group-title">{{ $heading }}</h4>
+                    @endif
+                    <ul class="cm-plan-features">
+                        @foreach ($items as $item)
+                            @php [$label, $tooltip] = $feature($item); @endphp
+                            <li @if ($tooltip) data-tooltip="{{ $tooltip }}" @endif>
+                                <span class="cm-plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="3.2" stroke-linecap="round"
+                                        stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg></span>
+                                <span>{{ $label }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
             @endforeach
-        </ul>
+        @endif
     </div>
 </article>

@@ -15,7 +15,7 @@
 
     color: var(--navy);
     background: #ffffff;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
     overflow: hidden;
 }
 
@@ -660,241 +660,21 @@
     white-space: nowrap;
 }
 
-
 /* ==========================================================
    09. PRICING CARD GRID
    ========================================================== */
-
-.cmres-plan-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    align-items: stretch;
-
-    gap: 18px;
-}
-
-.cmres-plan-card {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-
-    padding: 25px 24px 23px;
-
-    background: #ffffff;
-
-    border: 1px solid var(--brand-line);
-    border-radius: 12px;
-
-    box-shadow:
-        0 4px 12px rgba(16, 32, 61, 0.025);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.cmres-plan-card:hover {
-    border-color: #8dbdf1;
-
-    box-shadow:
-        0 8px 22px rgba(16, 32, 61, 0.055);
-}
-
-
 /* ==========================================================
    10. MOST POPULAR BUSINESS PLAN
    ========================================================== */
-
-.cmres-plan-card.is-popular {
-    background: linear-gradient(
-        155deg,
-        #f2f7ff,
-        var(--brand-soft)
-    );
-
-    border-color: var(--brand-blue);
-
-    box-shadow:
-        0 0 0 1px var(--brand-blue),
-        0 6px 18px rgba(8, 120, 212, 0.055);
-}
-
-
 /* ==========================================================
    11. PLAN HEADER
    ========================================================== */
-
-.cmres-plan-header {
-    display: flex;
-    align-items: flex-start;
-
-    gap: 12px;
-
-    min-height: 76px;
-
-    margin-bottom: 17px;
-}
-
-.cmres-plan-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 35px;
-    height: 35px;
-
-    flex: 0 0 35px;
-
-    color: var(--blue);
-
-    font-size: 24px;
-}
-
-.cmres-plan-header h3 {
-    margin: 0 0 5px;
-
-    color: var(--navy);
-
-    font-size: 21px;
-    font-weight: 700;
-
-    line-height: 1.4;
-    letter-spacing: -0.035em;
-}
-
-.cmres-plan-header p {
-    color: var(--muted);
-
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-
 /* ==========================================================
    12. PLAN PRICE
    ========================================================== */
-
-.cmres-plan-price {
-    display: flex;
-    align-items: baseline;
-
-    flex-wrap: wrap;
-
-    gap: 5px;
-
-    margin-bottom: 9px;
-}
-
-.cmres-plan-price strong {
-    color: var(--navy);
-
-    font-size: clamp(29px, 2.7vw, 42px);
-    font-weight: 700;
-
-    line-height: 1.2;
-    letter-spacing: -0.055em;
-
-    font-variant-numeric: tabular-nums;
-}
-
-.cmres-plan-price > span {
-    color: var(--muted);
-
-    font-size: 11px;
-    font-weight: 400;
-}
-
-.cmres-billing-label {
-    align-self: flex-start;
-
-    margin-bottom: 21px;
-    padding: 5px 11px;
-
-    color: #52677f;
-    background: #eaf0f6;
-
-    border-radius: 30px;
-
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-.cmres-billing-label.is-yearly {
-    color: #14794d;
-    background: #daf4e7;
-}
-
-
 /* ==========================================================
    13. PRICING FEATURES
    ========================================================== */
-
-.cmres-plan-features {
-    display: flex;
-    flex-direction: column;
-
-    gap: 13px;
-
-    margin: 0 0 25px;
-    padding: 0;
-
-    list-style: none;
-}
-
-.cmres-plan-features li {
-    display: flex;
-    align-items: flex-start;
-
-    gap: 10px;
-
-    color: var(--navy);
-
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.6;
-}
-
-.cmres-plan-features li > i {
-    flex-shrink: 0;
-
-    margin-top: 3px;
-
-    color: var(--green);
-
-    font-size: 13px;
-}
-
-.cmres-plan-button {
-    width: 100%;
-    min-height: 42px;
-
-    margin-top: auto;
-
-    padding: 10px 14px;
-
-    border-radius: 7px;
-
-    font-size: 12px;
-}
-
-.cmres-plan-button.cmres-btn-outline {
-    color: var(--blue);
-
-    background: #ffffff;
-
-    border-color: #4296e6;
-}
-
-.cmres-plan-button.cmres-btn-outline:hover {
-    background: var(--brand-soft);
-}
 
 .cmres-pricing-note {
     display: flex;
@@ -1483,26 +1263,6 @@
         font-size: 10px;
     }
 
-    .cmres-plan-grid {
-        gap: 15px;
-    }
-
-    .cmres-plan-card {
-        padding: 24px 20px 21px;
-    }
-
-    .cmres-plan-header h3 {
-        font-size: 19px;
-    }
-
-    .cmres-plan-price strong {
-        font-size: 35px;
-    }
-
-    .cmres-plan-features li {
-        font-size: 11px;
-    }
-
     .cmres-trust-item {
         gap: 11px;
         padding: 16px;
@@ -1581,25 +1341,6 @@
 
     .cmres-float-brand {
         right: 0;
-    }
-
-    .cmres-plan-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 26px 20px;
-    }
-
-    .cmres-plan-card {
-        padding: 26px;
-    }
-
-    .cmres-plan-price strong {
-        font-size: 39px;
-    }
-
-    .cmres-plan-features li {
-        font-size: 12px;
     }
 
     .cmres-platform-grid {
@@ -1891,52 +1632,6 @@
     }
 
 
-    /* Pricing cards */
-
-    .cmres-plan-grid {
-        grid-template-columns: 1fr;
-
-        gap: 25px;
-
-        max-width: 440px;
-        margin-inline: auto;
-    }
-
-    .cmres-plan-card {
-        padding: 25px;
-    }
-
-    .cmres-plan-header {
-        min-height: 0;
-
-        margin-bottom: 23px;
-    }
-
-    .cmres-plan-header h3 {
-        font-size: 22px;
-    }
-
-    .cmres-plan-price strong {
-        font-size: 40px;
-    }
-
-    .cmres-plan-header p {
-        font-size: 12px;
-    }
-
-    .cmres-plan-features {
-        gap: 14px;
-    }
-
-    .cmres-plan-features li {
-        font-size: 13px;
-    }
-
-    .cmres-plan-button {
-        min-height: 46px;
-    }
-
-
     /* Platform features */
 
     .cmres-platform-visual {
@@ -2183,484 +1878,45 @@
     font-weight: 600;
 }
 
-
 /* ==========================================================
    03. PRICING GRID
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-plan-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    align-items: stretch;
-
-    gap: 17px;
-}
-
-
 /* ==========================================================
    04. BASE PRICING CARD
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-plan-card {
-    --plan-accent: var(--brand-blue);
-    --plan-border: #d5e3f3;
-    --plan-icon-bg: #e7f2ff;
-
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-
-    padding: 0;
-
-    background: #ffffff;
-
-    border: 1px solid var(--plan-border);
-    border-radius: 10px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 4px 14px rgba(16, 32, 61, 0.035);
-
-    transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-
-/* Remove the old highlighted card background */
-
-.cmreseller .cmres-pricing .cmres-plan-card.is-popular {
-    background: #ffffff;
-
-    border: 1px solid #1688ef;
-
-    box-shadow:
-        0 5px 18px rgba(8, 120, 212, 0.055);
-}
-
-.cmreseller .cmres-pricing .cmres-plan-card:hover {
-    border-color: var(--plan-accent);
-
-    box-shadow:
-        0 8px 24px rgba(16, 32, 61, 0.065);
-}
-
-
 /* ==========================================================
    05. INDIVIDUAL PLAN COLOURS
    ========================================================== */
-
-/* STARTER */
-
-.cmreseller .cmres-pricing .cmres-plan-starter {
-    --plan-accent: var(--brand-blue);
-    --plan-border: #d5e3f3;
-    --plan-icon-bg: #e7f2ff;
-}
-
-
-/* GROWTH */
-
-.cmreseller .cmres-pricing .cmres-plan-growth {
-    --plan-accent: #8b50d7;
-    --plan-border: #dbc5f7;
-    --plan-icon-bg: #f0e8fc;
-}
-
-
-/* BUSINESS */
-
-.cmreseller .cmres-pricing .cmres-plan-business {
-    --plan-accent: var(--brand-blue);
-    --plan-border: #1688ef;
-    --plan-icon-bg: #e7f2ff;
-}
-
-
-/* ENTERPRISE */
-
-.cmreseller .cmres-pricing .cmres-plan-enterprise {
-    --plan-accent: #15966d;
-    --plan-border: #bde6d6;
-    --plan-icon-bg: #dff5ec;
-}
-
-
 /* ==========================================================
    06. FULL WIDTH COLOURED RIBBONS
    ========================================================== */
-
-.cmreseller .cmres-plan-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 37px;
-
-    padding: 8px 10px;
-
-    color: #ffffff;
-    background: var(--plan-accent);
-
-    font-size: 10px;
-    font-weight: 700;
-
-    line-height: 1.5;
-    letter-spacing: 0.025em;
-
-    text-align: center;
-    text-transform: uppercase;
-}
-
-
-/* Starter has an invisible ribbon to maintain alignment */
-
-.cmreseller .cmres-plan-ribbon.is-empty {
-    visibility: hidden;
-    background: transparent;
-}
-
-
-/* Growth — purple ribbon */
-
-.cmreseller .cmres-plan-growth .cmres-plan-ribbon {
-    background: linear-gradient(
-        110deg,
-        #7340c1,
-        #9960e1
-    );
-}
-
-
-/* Business — blue ribbon */
-
-.cmreseller .cmres-plan-business .cmres-plan-ribbon {
-    background: linear-gradient(
-        110deg,
-        var(--brand-blue),
-        #1599ed
-    );
-}
-
-
-/* Enterprise — green ribbon */
-
-.cmreseller .cmres-plan-enterprise .cmres-plan-ribbon {
-    background: linear-gradient(
-        110deg,
-        #117b59,
-        #20a579
-    );
-}
-
-
 /* ==========================================================
    07. PRICING CARD CONTENT
    ========================================================== */
-
-.cmreseller .cmres-plan-body {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-
-    min-width: 0;
-
-    padding: 23px 24px 28px;
-}
-
-
 /* ==========================================================
    08. PLAN HEADER AND ICON
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-plan-header {
-    display: block;
-
-    min-height: 88px;
-
-    margin: 0 0 14px;
-}
-
-.cmreseller .cmres-plan-title {
-    display: flex;
-    align-items: center;
-
-    gap: 11px;
-
-    margin-bottom: 11px;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 35px;
-    height: 35px;
-
-    flex: 0 0 35px;
-
-    color: var(--plan-accent);
-    background: var(--plan-icon-bg);
-
-    border-radius: 8px;
-
-    font-size: 18px;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-header h3 {
-    margin: 0;
-
-    color: var(--brand-ink);
-
-    font-size: 21px;
-    font-weight: 600;
-
-    line-height: 1.35;
-    letter-spacing: -0.035em;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-header p {
-    margin: 0;
-
-    color: var(--brand-muted);
-
-    font-size: 12px;
-    font-weight: 400;
-
-    line-height: 1.7;
-}
-
-
 /* ==========================================================
    09. PRICE
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-plan-price {
-    display: flex;
-    align-items: baseline;
-
-    flex-wrap: wrap;
-
-    gap: 5px;
-
-    margin: 0 0 12px;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-price strong {
-    color: var(--brand-ink);
-
-    font-size: clamp(29px, 2.65vw, 42px);
-    font-weight: 700;
-
-    line-height: 1.2;
-    letter-spacing: -0.055em;
-
-    font-variant-numeric: tabular-nums;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-price > span {
-    color: var(--brand-muted);
-
-    font-size: 12px;
-    font-weight: 400;
-}
-
-
 /* ==========================================================
    10. BILLING BADGES
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-billing-label {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-
-    min-height: 26px;
-
-    margin: 0 0 17px;
-
-    padding: 6px 12px;
-
-    color: var(--brand-ink-soft);
-    background: #e9eef3;
-
-    border-radius: 30px;
-
-    font-size: 10px;
-    font-weight: 500;
-
-    line-height: 1.5;
-}
-
-.cmreseller .cmres-pricing .cmres-billing-label.is-yearly {
-    color: #14794d;
-    background: #daf4e7;
-}
-
-
 /* ==========================================================
    11. SOLID BLUE PLAN BUTTONS
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-plan-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 10px;
-
-    width: 100%;
-    min-height: 44px;
-
-    margin: 0;
-
-    padding: 12px 15px;
-
-    color: #ffffff;
-    background: var(--brand-blue);
-
-    border: 1px solid var(--brand-blue);
-    border-radius: 6px;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    text-align: center;
-
-    box-shadow: none;
-
-    transition:
-        background 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-button:hover {
-    color: #ffffff;
-    background: #0666b6;
-
-    border-color: #0666b6;
-
-    box-shadow:
-        0 5px 12px rgba(8, 120, 212, 0.15);
-}
-
-.cmreseller .cmres-pricing .cmres-plan-button i {
-    font-size: 12px;
-
-    transition: transform 0.2s ease;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-button:hover i {
-    transform: translateX(3px);
-}
-
-
 /* ==========================================================
    12. DIVIDER
    ========================================================== */
-
-.cmreseller .cmres-plan-divider {
-    width: 100%;
-    height: 1px;
-
-    flex-shrink: 0;
-
-    margin: 22px 0;
-
-    background: var(--brand-line);
-}
-
-
 /* ==========================================================
    13. TOP FEATURES HEADING
    ========================================================== */
-
-.cmreseller .cmres-plan-feature-heading {
-    margin: 0 0 17px;
-
-    color: var(--brand-ink);
-
-    font-size: 13px;
-    font-weight: 600;
-
-    line-height: 1.5;
-}
-
-
 /* ==========================================================
    14. PLAN FEATURES
    ========================================================== */
-
-.cmreseller .cmres-pricing .cmres-plan-features {
-    display: flex;
-    flex-direction: column;
-
-    gap: 15px;
-
-    margin: 0;
-    padding: 0;
-
-    list-style: none;
-}
-
-.cmreseller .cmres-pricing .cmres-plan-features li {
-    display: flex;
-    align-items: center;
-
-    gap: 9px;
-
-    margin: 0;
-    padding: 0;
-
-    color: var(--brand-ink-soft);
-
-    font-size: 12px;
-    font-weight: 400;
-
-    line-height: 1.5;
-}
-
-
 /* ==========================================================
    15. GREEN CIRCULAR CHECKMARKS
    ========================================================== */
-
-.cmreseller .cmres-plan-check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 14px;
-    height: 14px;
-
-    flex: 0 0 14px;
-
-    color: #ffffff;
-    background: #06c878;
-
-    border-radius: 50%;
-}
-
-.cmreseller .cmres-plan-check i {
-    display: block;
-
-    margin: 0;
-
-    color: #ffffff;
-
-    font-size: 8px;
-    line-height: 1;
-}
 
 
 /* ==========================================================
@@ -2686,73 +1942,6 @@
 
 
 /* ==========================================================
-   17. SMALLER DESKTOP
-   ========================================================== */
-
-@media (max-width: 1350px) {
-
-    .cmreseller .cmres-pricing .cmres-plan-grid {
-        gap: 15px;
-    }
-
-    .cmreseller .cmres-plan-body {
-        padding: 22px 20px 26px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-header h3 {
-        font-size: 19px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-header p {
-        font-size: 11px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-price strong {
-        font-size: 34px;
-    }
-
-    .cmreseller .cmres-plan-ribbon {
-        min-height: 36px;
-
-        font-size: 9px;
-    }
-
-}
-
-
-/* ==========================================================
-   18. TABLET
-   ========================================================== */
-
-@media (max-width: 1100px) {
-
-    .cmreseller .cmres-pricing .cmres-plan-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 22px;
-    }
-
-    .cmreseller .cmres-plan-body {
-        padding: 24px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-header h3 {
-        font-size: 21px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-price strong {
-        font-size: 38px;
-    }
-
-    .cmreseller .cmres-plan-ribbon {
-        font-size: 10px;
-    }
-
-}
-
-
-/* ==========================================================
    19. MOBILE
    ========================================================== */
 
@@ -2762,35 +1951,8 @@
         padding: 40px 0;
     }
 
-    .cmreseller .cmres-pricing .cmres-plan-grid {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-
-        max-width: 440px;
-        margin-inline: auto;
-    }
-
-    .cmreseller .cmres-plan-body {
-        padding: 24px;
-    }
-
-    .cmreseller .cmres-plan-ribbon.is-empty {
-        display: none;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-header {
-        min-height: auto;
-
-        margin-bottom: 24px;
-    }
-
     .cmreseller .cmres-pricing .cmres-heading h2 {
         font-size: 28px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-price strong {
-        font-size: 38px;
     }
 
     .cmreseller .cmres-pricing .cmres-billing-toggle {
@@ -2813,10 +1975,6 @@
         padding: 7px 10px;
 
         font-size: 9px;
-    }
-
-    .cmreseller .cmres-pricing .cmres-plan-features {
-        gap: 14px;
     }
 
     .cmreseller .cmres-pricing .cmres-pricing-note {

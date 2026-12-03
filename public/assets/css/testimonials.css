@@ -28,7 +28,7 @@
     #ffffff;
 
   color: var(--ts-navy);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
 }
 
 .testimonials *,

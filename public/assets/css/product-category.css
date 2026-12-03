@@ -6,7 +6,7 @@
     width: 100%;
     padding: 30px 0 30px;
     background: #ffffff;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
 }
 
 .assurance{

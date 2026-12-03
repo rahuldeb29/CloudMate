@@ -219,103 +219,33 @@
 
             </div>
 
-            <div class="cmcloud-plan-grid">
-
+            <div class="cm-plan-grid" style="--plan-cols: {{ min(count($cloudPlans), 4) }}">
                 @foreach ($cloudPlans as $plan)
-
-                    <article
-                        class="cmcloud-plan cmcloud-plan-{{ $plan['key'] }} cm-scene-card"
-                        data-plan-card="{{ $plan['key'] }}"
-                        data-monthly="{{ $plan['monthly'] }}"
-                        data-yearly="{{ round($plan['monthly'] * 0.8, 2) }}"
-                        data-monthly-url="{{ $checkoutUrl($plan, 'monthly') }}"
-                        data-yearly-url="{{ $checkoutUrl($plan, 'yearly') }}">
-                        @include('components.card-scene', ['scene' => 'cloud', 'place' => 'top'])
-
-                        <div class="cmcloud-plan-ribbon
-                            {{ empty($plan['ribbon']) ? 'is-empty' : '' }}">
-
-                            {{ $plan['ribbon'] }}
-
-                        </div>
-
-                        <div class="cmcloud-plan-body">
-
-                            <div class="cmcloud-plan-header">
-
-                                <div class="cmcloud-plan-title">
-
-                                    <span class="cmcloud-plan-icon">
-
-                                        <i class="{{ $plan['icon'] }}"
-                                           aria-hidden="true"></i>
-
-                                    </span>
-
-                                    <h3>{{ $plan['name'] }}</h3>
-
-                                </div>
-
-                                <p>{{ $plan['description'] }}</p>
-
-                            </div>
-
-                            <div class="cmcloud-plan-price">
-
-                                <strong data-plan-price>
-                                    ₹{{ number_format($plan['monthly'], fmod($plan['monthly'], 1) == 0 ? 0 : 2) }}
-                                </strong>
-
-                                <span>/month</span>
-
-                            </div>
-
-                            <span class="cmcloud-billing-label"
-                                  data-plan-billing>
-                                Billed Monthly
-                            </span>
-
-                            <a href="{{ $checkoutUrl($plan) }}"
-                               class="cmcloud-btn cmcloud-btn-primary cmcloud-plan-button"
-                               data-plan-checkout>
-
-                                Choose {{ str_replace('Cloud ', '', $plan['name']) }}
-
-                                <i class="fa-solid fa-arrow-right"></i>
-
-                            </a>
-
-                            <div class="cmcloud-divider"></div>
-
-                            <h4>Top Features</h4>
-
-                            <ul class="cmcloud-check-list">
-
-                                @foreach ([
-                                    $plan['cpu'] . ' vCPU',
-                                    $plan['ram'] . ' GB RAM',
-                                    $plan['storage'] . ' GB NVMe SSD Storage',
-                                    $plan['bandwidth'] . ' TB Monthly Traffic',
-                                ] as $feature)
-
-                                    <li>
-                                        <span class="cmcloud-check">
-                                            <i class="fa-solid fa-check"></i>
-                                        </span>
-
-                                        {{ $feature }}
-                                    </li>
-
-                                @endforeach
-
-                            </ul>
-
-                        </div>
-
-                    </article>
-
+                    @include('components.plan-card', [
+                        'key' => $plan['key'],
+                        'name' => $plan['name'],
+                        'description' => $plan['description'],
+                        'icon' => $plan['icon'],
+                        'ribbon' => $plan['ribbon'] ?? '',
+                        'popular' => $plan['popular'] ?? str_contains(strtolower($plan['ribbon'] ?? ''), 'popular'),
+                        'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
+                        'scene' => 'cloud',
+                        'price' => '₹' . number_format($plan['monthly'], fmod($plan['monthly'], 1) == 0 ? 0 : 2),
+                        'billing' => 'Billed Monthly',
+                        'monthly' => $plan['monthly'],
+                        'yearly' => round($plan['monthly'] * 0.8, 2),
+                        'monthlyUrl' => $checkoutUrl($plan, 'monthly'),
+                        'yearlyUrl' => $checkoutUrl($plan, 'yearly'),
+                        'url' => $checkoutUrl($plan),
+                        'cta' => 'Choose ' . str_replace('Cloud ', '', $plan['name']),
+                        'groups' => ['Top Features' => [
+                            $plan['cpu'] . ' vCPU',
+                            $plan['ram'] . ' GB RAM',
+                            $plan['storage'] . ' GB NVMe SSD Storage',
+                            $plan['bandwidth'] . ' TB Monthly Traffic',
+                        ]],
+                    ])
                 @endforeach
-
             </div>
 
             <p class="cmcloud-price-note">

@@ -103,7 +103,7 @@
                     <p>Every plan is a high-performance instance with the same fast network and protection. Pick the CPU, memory and storage you need.</p>
                 </header>
 
-                <div class="cmds-plan-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($servers['plans']), 4) }}">
                     @foreach ($servers['plans'] as $plan)
                         @include('components.plan-card', [
                             'name' => $plan['name'],

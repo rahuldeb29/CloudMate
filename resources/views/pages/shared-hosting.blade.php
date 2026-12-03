@@ -175,201 +175,52 @@
 
                 {{-- HOSTING PLANS --}}
 
-                <div class="cmsh-plan-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
+                    @php
+                        $includedFeatures = config('pages.shared.included_features');
+                        $securityFeatures = config('pages.shared.security_features');
+                        $ribbons = config('pages.shared.ribbons');
+                    @endphp
 
                     @foreach ($plans as $plan)
-
                         @php
-
-                            $monthlyRate = (float) (
-                                $plan['monthly_price'] ?? $plan['price']
-                            );
-
-                            $yearlyRate = (float) (
-                                $plan['yearly_price'] ?? $monthlyRate
-                            );
-
-                            $yearlyTotal = $yearlyRate * 12;
-
-                            $planFeatures = [
-                                [
-                                    'label' => $plan['websites'] . ' websites',
-                                    'info' => 'Number of websites you can host on this plan.',
-                                ],
-                                [
-                                    'label' => $plan['storage'] . ' SSD storage',
-                                    'info' => 'Storage available for your website files and databases.',
-                                ],
-                                [
-                                    'label' => $plan['resources'],
-                                    'info' => 'RAM and CPU resources available with this hosting plan.',
-                                ],
-                                [
-                                    'label' => $plan['mailboxes'] . ' mailboxes',
-                                    'info' => 'Number of professional email mailboxes available.',
-                                ],
-                            ];
-
-                            $includedFeatures = config('pages.shared.included_features');
-                            $securityFeatures = config('pages.shared.security_features');
-                            $ribbons = config('pages.shared.ribbons');
-
-                            $ribbon = $ribbons[$plan['key']] ?? '';
+                            $monthlyRate = (float) ($plan['monthly_price'] ?? $plan['price']);
+                            $yearlyRate = (float) ($plan['yearly_price'] ?? $monthlyRate);
 
                             $checkoutUrl = config(
                                 'cloudmate.shared_hosting_checkout_urls.' . $plan['key'],
                                 config('cloudmate.client_area_url')
                             );
-
-                            $monthlyUrl = $plan['monthly_url'] ?? $checkoutUrl;
-                            $yearlyUrl = $plan['yearly_url'] ?? $checkoutUrl;
-
                         @endphp
 
-
-                        <article class="cmsh-plan-card
-                                   cmsh-plan-{{ $plan['key'] }}
-                                   {{ $plan['popular'] ? 'is-popular' : '' }} cm-scene-card" data-plan-card="{{ $plan['key'] }}"
-                            data-monthly="{{ $monthlyRate }}" data-yearly="{{ $yearlyRate }}"
-                            data-yearly-total="{{ $yearlyTotal }}"
-                            data-monthly-url="{{ $monthlyUrl }}" data-yearly-url="{{ $yearlyUrl }}">
-                            @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name'] ?? ''), 'place' => 'top'])
-
-
-                            {{-- COLOURED PLAN RIBBON --}}
-
-                            <div class="cmsh-plan-ribbon
-                                        {{ empty($ribbon) ? 'cmsh-ribbon-empty' : '' }}">
-
-                                {{ $ribbon }}
-
-                            </div>
-
-
-                            <div class="cmsh-plan-body">
-
-                                {{-- PLAN HEADER --}}
-
-                                <div class="cmsh-plan-header">
-
-                                    <h3>{{ $plan['name'] }}</h3>
-
-                                    <p class="cmsh-plan-description">
-                                        {{ $plan['description'] }}
-                                    </p>
-
-                                </div>
-
-
-                                {{-- PRICE --}}
-
-                                <div class="cmsh-plan-price">
-
-                                    <strong class="cmsh-price-value" data-plan-price>
-                                        ₹{{ number_format($monthlyRate, 2) }}
-                                    </strong>
-
-                                    <span class="cmsh-price-period">
-                                        /month
-                                    </span>
-
-                                </div>
-
-
-                                {{-- BILLING BADGE --}}
-
-                                <div class="cmsh-plan-billing">
-
-                                    <span class="cmsh-billing-badge" data-plan-billing>
-                                        Billed Monthly
-                                    </span>
-
-                                </div>
-
-
-                                {{-- PRIMARY CTA --}}
-
-                                <a href="{{ $monthlyUrl }}" class="cmsh-plan-cta" data-plan-checkout
-                                    aria-label="Choose the {{ $plan['name'] }} plan">
-
-                                    Choose {{ $plan['name'] }}
-
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-
-                                        <path d="M5 12h14m-6-6 6 6-6 6" />
-
-                                    </svg>
-
-                                </a>
-
-
-                                <div class="cmsh-plan-divider"></div>
-
-
-                                {{-- FEATURE GROUPS --}}
-
-                                @foreach ([
-                                        'Top Features' => $planFeatures,
-                                        'Hosting Essentials' => $includedFeatures,
-                                        'Security & Support' => $securityFeatures
-                                    ] as $groupTitle => $features)
-
-                                    <div class="cmsh-plan-feature-group">
-
-                                        <h4>{{ $groupTitle }}</h4>
-
-                                        <ul class="cmsh-plan-features">
-
-                                            @foreach ($features as $feature)
-
-                                                <li>
-
-                                                    <span class="cmsh-feature-check" aria-hidden="true">
-
-                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                                                            stroke-linecap="round" stroke-linejoin="round">
-
-                                                            <path d="m5 12 4 4L19 6" />
-
-                                                        </svg>
-
-                                                    </span>
-
-
-                                                    <span class="cmsh-feature-label">
-                                                        {{ $feature['label'] }}
-                                                    </span>
-
-
-                                                    {{-- FEATURE TOOLTIP --}}
-
-                                                    <span class="cmsh-feature-info" tabindex="0" aria-label="{{ $feature['info'] }}">
-
-                                                        ?
-
-                                                        <span class="cmsh-feature-tooltip">
-                                                            {{ $feature['info'] }}
-                                                        </span>
-
-                                                    </span>
-
-                                                </li>
-
-                                            @endforeach
-
-                                        </ul>
-
-                                    </div>
-
-                                @endforeach
-
-                            </div>
-
-                        </article>
-
+                        @include('components.plan-card', [
+                            'key' => $plan['key'],
+                            'name' => $plan['name'],
+                            'description' => $plan['description'],
+                            'ribbon' => $ribbons[$plan['key']] ?? '',
+                            'popular' => $plan['popular'],
+                            'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
+                            'price' => '₹' . number_format($monthlyRate, 2),
+                            'billing' => 'Billed Monthly',
+                            'monthly' => $monthlyRate,
+                            'yearly' => $yearlyRate,
+                            'yearlyTotal' => $yearlyRate * 12,
+                            'monthlyUrl' => $plan['monthly_url'] ?? $checkoutUrl,
+                            'yearlyUrl' => $plan['yearly_url'] ?? $checkoutUrl,
+                            'cta' => 'Choose ' . $plan['name'],
+                            'ctaLabel' => 'Choose the ' . $plan['name'] . ' plan',
+                            'groups' => [
+                                'Top Features' => [
+                                    ['label' => $plan['websites'] . ' websites', 'info' => 'Number of websites you can host on this plan.'],
+                                    ['label' => $plan['storage'] . ' SSD storage', 'info' => 'Storage available for your website files and databases.'],
+                                    ['label' => $plan['resources'], 'info' => 'RAM and CPU resources available with this hosting plan.'],
+                                    ['label' => $plan['mailboxes'] . ' mailboxes', 'info' => 'Number of professional email mailboxes available.'],
+                                ],
+                                'Hosting Essentials' => $includedFeatures,
+                                'Security & Support' => $securityFeatures,
+                            ],
+                        ])
                     @endforeach
-
                 </div>
 
 

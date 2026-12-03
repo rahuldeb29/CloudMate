@@ -218,52 +218,26 @@
                         <a href="#cmds-all-certificates" class="cmds-text-link">{{ $byPath->count() }} certificates</a> below.</p>
                 </header>
 
-                <div class="cmds-plan-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($certificates), 4) }}">
                     @foreach ($certificates as $cert)
-                        <article @class(['cm-scene-card', 'cmds-plan-card', 'cmds-plan-' . $cert['key'], 'is-popular' => $cert['popular']])>
-                            @include('components.card-scene', ['scene' => 'lock', 'place' => 'top'])
-                            <div class="cmds-plan-ribbon {{ $cert['ribbon'] === '' ? 'is-empty' : '' }}">{{ $cert['ribbon'] }}</div>
-
-                            <div class="cmds-plan-body">
-                                <div class="cmds-plan-header">
-                                    <div class="cmds-plan-title">
-                                        <span class="cmds-plan-icon"><i class="{{ $cert['icon'] }}" aria-hidden="true"></i></span>
-                                        <h3>{{ $cert['name'] }}</h3>
-                                    </div>
-                                    <p>{{ $cert['description'] }}</p>
-                                </div>
-
-                                <div class="cmds-price">
-                                    <strong>{{ $inr($cert['price']) }}</strong>
-                                    <span>/year</span>
-                                </div>
-
-                                <span class="cmds-validation-tag">
-                                    {{ $cert['validation'] }} · {{ $validationNames[$cert['validation']] }}
-                                </span>
-
-                                <a href="{{ $cert['url'] }}" class="cmds-btn cmds-btn-primary cmds-plan-button">
-                                    Order Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                </a>
-
-                                <div class="cmds-plan-divider"></div>
-
-                                <ul class="cmds-plan-features">
-                                    <li><span class="cmds-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                                        Secures {{ strtolower($cert['covers']) }}</li>
-                                    <li><span class="cmds-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                                        Issued {{ strtolower($cert['issued']) }}</li>
-                                    @if ($cert['company'])
-                                        <li><span class="cmds-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                                            Company name in certificate</li>
-                                    @endif
-                                    @foreach ($copy['common_features'] as $feature)
-                                        <li><span class="cmds-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                                            {{ $feature }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </article>
+                        @include('components.plan-card', [
+                            'name' => $cert['name'],
+                            'description' => $cert['description'],
+                            'icon' => $cert['icon'],
+                            'ribbon' => $cert['ribbon'],
+                            'popular' => $cert['popular'],
+                            'accent' => $cert['key'],
+                            'scene' => 'lock',
+                            'price' => $inr($cert['price']),
+                            'period' => '/year',
+                            'tag' => $cert['validation'] . ' · ' . $validationNames[$cert['validation']],
+                            'url' => $cert['url'],
+                            'features' => array_merge(
+                                ['Secures ' . strtolower($cert['covers']), 'Issued ' . strtolower($cert['issued'])],
+                                $cert['company'] ? ['Company name in certificate'] : [],
+                                $copy['common_features'],
+                            ),
+                        ])
                     @endforeach
                 </div>
 

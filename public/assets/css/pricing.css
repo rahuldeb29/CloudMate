@@ -39,7 +39,7 @@
 
   padding: 65px 0 85px;
 
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
 
   color: var(--pricing-text);
 }
@@ -229,18 +229,6 @@
    5. PRICING GRID
    ---------------------------------------------------------- */
 
-.pricing-grid {
-  display: grid;
-
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  align-items: stretch;
-
-  gap: 16px;
-
-  width: 100%;
-}
-
 /* ----------------------------------------------------------
    6. PRICING CARDS
    ---------------------------------------------------------- */
@@ -277,167 +265,15 @@
 /* ----------------------------------------------------------
    7. MOST POPULAR CARD
    ---------------------------------------------------------- */
-
-.pricing-card-popular {
-  padding-top: 70px;
-
-  border: 2px solid var(--pricing-primary);
-
-  box-shadow: 0 8px 24px rgba(0, 112, 240, 0.07);
-}
-
-/* Popular label */
-
-.popular-label {
-  position: absolute;
-
-  top: -1px;
-  left: -1px;
-  right: -1px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  height: 39px;
-
-  border-radius: 7px 7px 0 0;
-
-  background: var(--pricing-primary);
-
-  color: #ffffff;
-
-  font-size: 13px;
-  font-weight: 800;
-
-  letter-spacing: 0.3px;
-}
-
-/*
-   Infinite shine animations removed.
-
-   Benefits:
-   - Less continuous painting
-   - Reduced GPU activity
-   - Better performance on mobile
-   - Cleaner visual appearance
-*/
-
 /* ----------------------------------------------------------
    8. CARD HEADER
    ---------------------------------------------------------- */
-
-.pricing-card-header {
-  min-height: 80px;
-}
-
-.pricing-card-header h3 {
-  margin: 0 0 7px;
-
-  font-size: 21px;
-  font-weight: 800;
-
-  line-height: 1.3;
-
-  letter-spacing: -0.5px;
-
-  color: var(--pricing-text);
-}
-
-.pricing-card-header p {
-  margin: 0;
-
-  font-size: 12px;
-
-  font-weight: 400;
-
-  line-height: 1.55;
-
-  color: var(--pricing-muted);
-}
-
 /* ----------------------------------------------------------
    9. PRICING AMOUNT
    ---------------------------------------------------------- */
-
-.pricing-price {
-  display: flex;
-
-  align-items: baseline;
-
-  flex-wrap: wrap;
-
-  gap: 2px;
-
-  min-height: 48px;
-
-  margin-top: 4px;
-
-  color: var(--pricing-text);
-
-  font-variant-numeric: tabular-nums;
-}
-
-/* Currency symbol */
-
-.pricing-price .currency {
-  font-size: 26px;
-
-  font-weight: 800;
-
-  line-height: 1.2;
-}
-
-/* Main price */
-
-.pricing-price .amount {
-  font-size: clamp(29px, 2.5vw, 36px);
-
-  font-weight: 800;
-
-  line-height: 1.2;
-
-  letter-spacing: -1.4px;
-}
-
-/* /month or /year */
-
-.pricing-price .price-period {
-  margin-left: 3px;
-
-  font-size: 14px;
-
-  font-weight: 500;
-
-  letter-spacing: 0;
-
-  white-space: nowrap;
-}
-
-/* Custom pricing */
-
-.pricing-price.custom-price .amount {
-  font-size: 33px;
-}
-
 /* ----------------------------------------------------------
    10. BILLING INFORMATION
    ---------------------------------------------------------- */
-
-.billing-details {
-  display: flex;
-
-  align-items: center;
-
-  flex-wrap: wrap;
-
-  gap: 6px;
-
-  min-height: 28px;
-
-  margin: 6px 0 14px;
-}
 
 /* Monthly / yearly badge */
 
@@ -461,31 +297,8 @@
   line-height: 1.2;
 }
 
-/* Savings badge */
-
-.saving-badge {
-  display: inline-flex;
-
-  align-items: center;
-
-  padding: 6px 11px;
-
-  border-radius: 999px;
-
-  background: var(--pricing-green-background);
-
-  color: #087a35;
-
-  font-size: 12px;
-
-  font-weight: 800;
-
-  line-height: 1.2;
-}
-
 /* Preserve HTML hidden behavior */
 
-.saving-badge[hidden],
 .renewal[hidden] {
   display: none;
 }
@@ -506,54 +319,8 @@
    11. PLAN BUTTONS
    ---------------------------------------------------------- */
 
-.pricing-button {
-  display: flex;
-  box-sizing: border-box;
-  text-decoration: none;
-
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-
-  min-height: 43px;
-
-  padding: 11px 14px;
-
-  border: none;
-  border-radius: 6px;
-
-  background: #118feb;
-
-  color: #ffffff;
-
-  font-family: inherit;
-
-  font-size: 13px;
-  font-weight: 800;
-
-  line-height: 1.4;
-
-  text-align: center;
-
-  cursor: pointer;
-
-  transition:
-    background-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-/* Hover state */
-
-.pricing-button:hover {
-  background: var(--pricing-primary-hover);
-
-  box-shadow: 0 5px 14px rgba(0, 112, 240, 0.16);
-}
-
 /* Keyboard accessibility */
 
-.pricing-button:focus-visible,
 .billing-option:focus-visible,
 .feature-info:focus-visible {
   outline: 3px solid #80baff;
@@ -564,132 +331,16 @@
 /* ----------------------------------------------------------
    12. DIVIDER
    ---------------------------------------------------------- */
-
-.pricing-divider {
-  width: 100%;
-
-  height: 1px;
-
-  margin: 22px 0 20px;
-
-  background: var(--pricing-divider);
-}
-
 /* ----------------------------------------------------------
    13. FEATURE GROUPS
    ---------------------------------------------------------- */
-
-.feature-group {
-  margin-bottom: 25px;
-}
-
-.feature-group:last-child {
-  margin-bottom: 0;
-}
-
-/* Group heading */
-
-.feature-group h4 {
-  margin: 0 0 12px;
-
-  font-size: 13px;
-
-  font-weight: 800;
-
-  line-height: 1.4;
-
-  color: #10182d;
-}
-
-/* Feature list */
-
-.feature-group ul {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 11px;
-
-  margin: 0;
-
-  padding: 0;
-
-  list-style: none;
-}
-
-/* Individual feature */
-
-.feature-group li {
-  position: relative;
-
-  display: flex;
-
-  align-items: flex-start;
-
-  gap: 9px;
-
-  min-height: 16px;
-
-  padding-right: 19px;
-
-  color: #24324c;
-
-  font-size: 12px;
-
-  line-height: 1.45;
-}
-
 /* ----------------------------------------------------------
    14. GREEN CHECKMARKS
    ---------------------------------------------------------- */
 
-
-
-.feature-group li::before {
-  content: "✓";
-
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 13px;
-
-  width: 13px;
-  height: 13px;
-
-  margin-top: 2px;
-
-  border-radius: 50%;
-
-  background: var(--pricing-green);
-
-  color: #ffffff;
-
-  font-family: Arial, sans-serif;
-
-  font-size: 9px;
-
-  font-weight: 800;
-
-  line-height: 1;
-}
-
-/*
-   Hide legacy icon elements if present.
-
-   Remove this rule if other feature icons
-   are intentionally used.
-*/
-
-.feature-group li > i {
-  display: none;
-}
-
 /* ----------------------------------------------------------
    15. FEATURE INFORMATION TOOLTIP
    ---------------------------------------------------------- */
-
 
 
 .feature-info {
@@ -782,8 +433,6 @@
 }
 
 
-
-
 /* CONTINUOUS BUTTON SHINE
    overflow: hidden keeps the moving shine inside the button. Without it the shine
    widens the page on every frame and phones keep zooming out. */
@@ -792,10 +441,6 @@
     position: relative;
     overflow: hidden;
     isolation: isolate;
-}
-
-.popular-label.cm-shine-btn {
-    position: absolute;
 }
 
 .cm-shine-btn::after {
@@ -842,22 +487,9 @@
    ---------------------------------------------------------- */
 
 @media (max-width: 1100px) {
-  .pricing-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 20px;
-  }
 
   .pricing-card {
     padding: 28px 24px;
-  }
-
-  .pricing-card-popular {
-    padding-top: 70px;
-  }
-
-  .pricing-price .amount {
-    font-size: 36px;
   }
 }
 
@@ -902,34 +534,10 @@
     font-size: 10px;
   }
 
-  .pricing-grid {
-    grid-template-columns: 1fr;
-
-    gap: 22px;
-  }
-
   .pricing-card {
     padding: 26px 22px;
 
     min-height: auto;
-  }
-
-  .pricing-card-popular {
-    padding-top: 66px;
-  }
-
-  .pricing-card-header {
-    min-height: auto;
-
-    margin-bottom: 22px;
-  }
-
-  .pricing-price .amount {
-    font-size: 34px;
-  }
-
-  .feature-group li {
-    font-size: 13px;
   }
 }
 

@@ -805,22 +805,6 @@
     color: var(--muted);
     font-size: 13px;
 }
-.cmco-plan-grid-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 760px;
-    margin-inline: auto;
-}
-.cmco-plan-grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 1080px;
-    margin-inline: auto;
-}
-@media (max-width: 850px) {
-    .cmco-plan-grid-3 {
-        grid-template-columns: 1fr;
-        max-width: 520px;
-    }
-}
 /* Tables with six plan columns */
 .cmds-table.cmco-table-wide {
     min-width: 1080px;
@@ -888,9 +872,8 @@
         padding: 20px 18px;
     }
     .cmco-link-grid,
-    .cmco-link-grid-4,
-    .cmco-type-grid,
-    .cmco-plan-grid-2 {
+.cmco-link-grid-4,
+.cmco-type-grid {
         grid-template-columns: 1fr;
     }
     .cmco-spec-grid {

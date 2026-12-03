@@ -18,7 +18,7 @@
   width: 100%;
 
   color: var(--ft-text);
-  font-family: "Poppins", "Inter", sans-serif;
+  font-family: var(--font-body);
 }
 
 /* White band holding the support card */

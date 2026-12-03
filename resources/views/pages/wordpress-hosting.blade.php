@@ -189,7 +189,7 @@
                     </div>
                 </div>
 
-                <div class="cmwp-pricing-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
                     @foreach ($plans as $plan)
                         @php
                             $style = $planStyle[$plan['name']] ?? $planStyle['Starter'];
@@ -198,56 +198,25 @@
                             $monthlyRate = $plan['monthly_price'] ?? (ceil($yearlyRate * 1.2 / 10) * 10 - 1);
                         @endphp
 
-                        <article
-                            class="cmwp-plan cmwp-plan-{{ $style['type'] }} {{ $plan['popular'] ? 'cmwp-plan-popular' : '' }} cm-scene-card"
-                            data-plan-card="{{ $loop->index }}" data-monthly="{{ $monthlyRate }}" data-yearly="{{ $yearlyRate }}"
-                            data-yearly-total="{{ $yearlyTotal }}">
-                            @include('components.card-scene', ['scene' => \App\Support\CardScene::plan(null, $plan['name']), 'place' => 'top'])
-
-                            <div class="cmwp-plan-ribbon {{ $style['ribbon'] === '' ? 'cmwp-ribbon-empty' : '' }}">
-                                {{ $style['ribbon'] }}</div>
-
-                            <div class="cmwp-plan-body">
-                                <div class="cmwp-plan-header">
-                                    <div class="cmwp-plan-title">
-                                        <span class="cmwp-plan-icon"><i class="fa-solid {{ $plan['icon'] }}"
-                                                aria-hidden="true"></i></span>
-                                        <h3>{{ $plan['name'] }}</h3>
-                                    </div>
-                                    <p>{{ $plan['description'] }}</p>
-                                </div>
-
-                                <div class="cmwp-plan-price">
-                                    <strong class="cmwp-price-value" data-plan-price>₹{{ number_format($yearlyRate) }}</strong>
-                                    <span>/month</span>
-                                </div>
-
-                                <div class="cmwp-plan-billing">
-                                    <span class="cmwp-billing-badge is-yearly" data-plan-billing>Billed ₹{{ number_format($yearlyTotal) }}
-                                        yearly</span>
-                                </div>
-
-                                {{-- No WordPress hosting products in the client area yet: add the order link here. --}}
-                                <a href="#" class="cmwp-plan-cta">
-                                    Choose {{ $plan['name'] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                </a>
-
-                                <div class="cmwp-plan-divider"></div>
-
-                                <div class="cmwp-plan-feature-content">
-                                    <h4>Top Features</h4>
-                                    <ul class="cmwp-plan-features">
-                                        @foreach ($plan['features'] as $feature)
-                                            <li>
-                                                <span class="cmwp-feature-check"><i class="fa-solid fa-check"
-                                                        aria-hidden="true"></i></span>
-                                                <span>{{ $feature }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            </div>
-                        </article>
+                        {{-- No WordPress hosting products in the client area yet: add the order links here. --}}
+                        @include('components.plan-card', [
+                            'key' => $loop->index,
+                            'name' => $plan['name'],
+                            'description' => $plan['description'],
+                            'icon' => 'fa-solid ' . $plan['icon'],
+                            'ribbon' => $style['ribbon'],
+                            'popular' => $plan['popular'],
+                            'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
+                            'price' => '₹' . number_format($yearlyRate),
+                            'billing' => 'Billed ₹' . number_format($yearlyTotal) . ' yearly',
+                            'billingYearly' => true,
+                            'monthly' => $monthlyRate,
+                            'yearly' => $yearlyRate,
+                            'yearlyTotal' => $yearlyTotal,
+                            'url' => '#',
+                            'cta' => 'Choose ' . $plan['name'],
+                            'groups' => ['Top Features' => $plan['features']],
+                        ])
                     @endforeach
                 </div>
             </div>

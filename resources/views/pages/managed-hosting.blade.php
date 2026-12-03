@@ -176,7 +176,7 @@
                     <p>Start with the server that fits your workload. Management is added on top and quoted for what you run.</p>
                 </header>
 
-                <div class="cmds-plan-grid cmmh-plan-grid">
+                <div class="cm-plan-grid" style="--plan-cols: {{ min(count($servers), 4) }}">
                     @foreach ($servers as $server)
                         @include('components.plan-card', [
                             'name' => $server['name'],

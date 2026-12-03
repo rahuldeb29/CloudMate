@@ -34,16 +34,6 @@
     }
 }
 
-/* Cards in the same row as a RECOMMENDED ribbon keep their contents level with it */
-@media (min-width: 1101px) {
-    .cmpp-plans:has(> :nth-child(-n + 4).is-popular)
-        > :nth-child(-n + 4):not(.is-popular),
-    .cmpp-plans:has(> :nth-child(n + 5).is-popular)
-        > :nth-child(n + 5):not(.is-popular) {
-        padding-top: 36px;
-    }
-}
-
 /* All plans table (dark band) */
 .cmds-table.cmpp-all-table {
     min-width: 900px;

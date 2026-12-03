@@ -15,7 +15,7 @@
 
     color: var(--navy);
     background: #ffffff;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
     overflow: hidden;
 }
 
@@ -545,314 +545,21 @@
     line-height: 1.5;
 }
 
-
 /* ==========================================================
    09. PRICING CARD GRID
    ========================================================== */
-
-.cmcloud-plan-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    align-items: stretch;
-
-    gap: 17px;
-}
-
-.cmcloud-plan {
-    --plan-accent: var(--brand-blue);
-    --plan-border: #d5e3f3;
-    --plan-icon-bg: #e7f2ff;
-
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-
-    background: #ffffff;
-
-    border: 1px solid var(--plan-border);
-    border-radius: 10px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 4px 14px rgba(16, 32, 61, 0.035);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.cmcloud-plan:hover {
-    border-color: var(--plan-accent);
-
-    box-shadow:
-        0 9px 24px rgba(16, 32, 61, 0.065);
-}
-
-.cmcloud-plan-business {
-    --plan-accent: var(--brand-blue);
-    --plan-border: #1688ef;
-    --plan-icon-bg: #e7f2ff;
-}
-
-.cmcloud-plan-pro {
-    --plan-accent: #8b50d7;
-    --plan-border: #dbc5f7;
-    --plan-icon-bg: #f0e8fc;
-}
-
-.cmcloud-plan-enterprise {
-    --plan-accent: #15966d;
-    --plan-border: #bde6d6;
-    --plan-icon-bg: #dff5ec;
-}
-
-
 /* ==========================================================
    10. COLOURED PRICING RIBBONS
    ========================================================== */
-
-.cmcloud-plan-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 36px;
-
-    padding: 8px 10px;
-
-    color: #ffffff;
-    background: var(--plan-accent);
-
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-    text-align: center;
-}
-
-.cmcloud-plan-ribbon.is-empty {
-    visibility: hidden;
-    background: transparent;
-}
-
-.cmcloud-plan-business .cmcloud-plan-ribbon {
-    background:
-        linear-gradient(110deg, var(--brand-blue), #1599ed);
-}
-
-.cmcloud-plan-pro .cmcloud-plan-ribbon {
-    background:
-        linear-gradient(110deg, #7340c1, #9960e1);
-}
-
-.cmcloud-plan-enterprise .cmcloud-plan-ribbon {
-    background:
-        linear-gradient(110deg, #117b59, #20a579);
-}
-
-
 /* ==========================================================
    11. CARD CONTENT
    ========================================================== */
-
-.cmcloud-plan-body {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-
-    min-width: 0;
-    padding: 24px;
-}
-
-.cmcloud-plan-header {
-    min-height: 90px;
-    margin-bottom: 15px;
-}
-
-.cmcloud-plan-title {
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-
-    margin-bottom: 10px;
-}
-
-.cmcloud-plan-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 36px;
-    height: 36px;
-
-    flex: 0 0 36px;
-
-    color: var(--plan-accent);
-    background: var(--plan-icon-bg);
-
-    border-radius: 8px;
-
-    font-size: 16px;
-}
-
-.cmcloud-plan-title h3 {
-    margin: 0;
-
-    color: var(--navy);
-
-    font-size: 20px;
-    font-weight: 600;
-
-    line-height: 1.4;
-    letter-spacing: -0.035em;
-}
-
-.cmcloud-plan-header p {
-    margin: 0;
-
-    color: var(--muted);
-
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-
 /* ==========================================================
    12. PRICE & BILLING BADGE
    ========================================================== */
-
-.cmcloud-plan-price {
-    display: flex;
-    align-items: baseline;
-
-    gap: 5px;
-
-    margin-bottom: 12px;
-
-    white-space: nowrap;
-}
-
-.cmcloud-plan-price strong {
-    color: var(--navy);
-
-    font-size: clamp(29px, 2.65vw, 42px);
-    font-weight: 700;
-
-    line-height: 1.2;
-    letter-spacing: -0.055em;
-
-    font-variant-numeric: tabular-nums;
-}
-
-.cmcloud-plan-price > span {
-    color: var(--muted);
-
-    font-size: 12px;
-}
-
-.cmcloud-billing-label {
-    align-self: flex-start;
-
-    margin-bottom: 17px;
-    padding: 6px 12px;
-
-    color: var(--brand-ink-soft);
-    background: #e9eef3;
-
-    border-radius: 40px;
-
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-.cmcloud-billing-label.is-yearly {
-    color: #14794d;
-    background: #daf4e7;
-}
-
-.cmcloud-plan-button {
-    width: 100%;
-    min-height: 44px;
-
-    border-radius: 6px;
-
-    font-size: 12px;
-}
-
-.cmcloud-divider {
-    width: 100%;
-    height: 1px;
-
-    flex-shrink: 0;
-
-    margin: 22px 0;
-
-    background: var(--line);
-}
-
-.cmcloud-plan-body h4 {
-    margin: 0 0 17px;
-
-    color: var(--navy);
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-
 /* ==========================================================
    13. FEATURE CHECKMARKS
    ========================================================== */
-
-.cmcloud-check-list {
-    display: flex;
-    flex-direction: column;
-
-    gap: 15px;
-
-    margin: 0;
-    padding: 0;
-
-    list-style: none;
-}
-
-.cmcloud-check-list li {
-    display: flex;
-    align-items: center;
-
-    gap: 10px;
-
-    color: var(--brand-ink-soft);
-
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.cmcloud-check {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 14px;
-    height: 14px;
-
-    flex: 0 0 14px;
-
-    color: #ffffff;
-    background: #06b975;
-
-    border-radius: 50%;
-
-    font-size: 8px;
-}
 
 .cmcloud-price-note {
     display: flex;
@@ -1770,18 +1477,6 @@
 
 @media (max-width: 1350px) {
 
-    .cmcloud-plan-body {
-        padding: 22px 20px;
-    }
-
-    .cmcloud-plan-title h3 {
-        font-size: 18px;
-    }
-
-    .cmcloud-plan-price strong {
-        font-size: 34px;
-    }
-
 
     .cmcloud-bento {
         padding: 28px;
@@ -1844,24 +1539,11 @@
         gap: 8px;
     }
 
-    .cmcloud-plan-grid,
     .cmcloud-usecase-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
 
         gap: 20px;
-    }
-
-    .cmcloud-plan-body {
-        padding: 26px;
-    }
-
-    .cmcloud-plan-title h3 {
-        font-size: 21px;
-    }
-
-    .cmcloud-plan-price strong {
-        font-size: 38px;
     }
 
 
@@ -2118,7 +1800,6 @@
 
     /* Pricing */
 
-    .cmcloud-plan-grid,
     .cmcloud-usecase-grid {
         grid-template-columns: 1fr;
 
@@ -2126,19 +1807,6 @@
 
         max-width: 440px;
         margin-inline: auto;
-    }
-
-    .cmcloud-plan-ribbon.is-empty {
-        display: none;
-    }
-
-    .cmcloud-plan-header {
-        min-height: 0;
-        margin-bottom: 25px;
-    }
-
-    .cmcloud-plan-price strong {
-        font-size: 38px;
     }
 
     .cmcloud-billing {
@@ -2309,10 +1977,9 @@
 @media (prefers-reduced-motion: reduce) {
 
     .cmcloud-btn,
-    .cmcloud-btn i,
-    .cmcloud-plan,
-    .cmcloud-usecase,
-    .cmcloud-bento-button {
+.cmcloud-btn i,
+.cmcloud-usecase,
+.cmcloud-bento-button {
         animation: none;
         transition: none;
     }

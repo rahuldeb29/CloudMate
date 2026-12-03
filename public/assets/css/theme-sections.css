@@ -15,7 +15,7 @@
     padding: 72px 0;
     background: #fff;
     color: var(--brand-ink);
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
 }
 .cm-sig-tint {
     background:
@@ -290,7 +290,7 @@
     border-radius: 12px;
     background: #fff;
     color: var(--brand-ink);
-    font: 600 14px/1.2 "Poppins", sans-serif;
+    font: 600 14px/1.2 var(--font-body);
     cursor: pointer;
     transition:
         background 0.2s,

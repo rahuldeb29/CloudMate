@@ -37,8 +37,8 @@
     --accent-line: #cfe2f7;
     --accent-glow: rgba(56, 166, 245, 0.22);
     --accent-glow-2: rgba(124, 77, 204, 0.1);
-    --display: "Bricolage Grotesque", "Poppins", sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --display: var(--font-display);
+    --mono: var(--font-mono);
 }
 [data-family="hosting"] {
     --accent: #0a7d6f;
@@ -321,31 +321,6 @@
     transform: translateY(-4px);
 }
 
-/* Plan cards lift on hover; the popular plan stands out */
-.cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card, .cmbiz-plan-card, .cmcloud-plan-card) {
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-.cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card, .cmbiz-plan-card, .cmcloud-plan-card):hover {
-    box-shadow: 0 26px 50px -26px rgba(16, 32, 61, 0.35);
-    transform: translateY(-5px);
-}
-.cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular {
-    box-shadow:
-        0 0 0 3px color-mix(in srgb, var(--accent-2) 30%, transparent),
-        0 30px 60px -28px color-mix(in srgb, var(--accent) 60%, transparent);
-}
-@media (min-width: 1101px) {
-    .cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular {
-        z-index: 1;
-        transform: translateY(-8px);
-    }
-    .cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular:hover {
-        transform: translateY(-12px);
-    }
-}
-
 /* 8. HERO LAYOUTS --------------------------------------------------------------- */
 
 /* CENTERED: heading in the middle, image below, cropped by the section edge */
@@ -483,7 +458,7 @@
 .cm-hero-price-per {
     margin-left: 6px;
     color: var(--brand-muted);
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0;
@@ -702,7 +677,6 @@
     .cm-themed main * {
         transition-duration: 0.01ms !important;
     }
-    .cm-themed main :is(.cmds-plan-card, .cmsh-plan-card, .cmvps-plan-card, .cmres-plan-card).is-popular,
     .cm-themed main :hover {
         transform: none !important;
     }

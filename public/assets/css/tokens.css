@@ -1,10 +1,15 @@
 /* =====================================================
    CLOUDMATE DESIGN TOKENS
    Loaded first on every page (layouts/app.blade.php).
-   Change a brand colour here and it updates site-wide.
+   Change a value here and it updates site-wide.
+
+   New or edited CSS should use these instead of raw
+   values. Older page CSS still has literal values; move
+   them over page by page as each page is touched.
 ===================================================== */
 
 :root {
+    /* ---- Brand colour ---- */
     --brand-blue: #0878d4;
     --brand-blue-dark: #0565b5;
     --brand-ink: #10203d;
@@ -12,4 +17,110 @@
     --brand-muted: #60738c;
     --brand-line: #dce6f2;
     --brand-soft: #edf5ff;
+
+    /* ---- Neutrals (text, borders, surfaces) ---- */
+    --gray-0: #ffffff;
+    --gray-25: #f8fbff;
+    --gray-50: #f3f6fa;
+    --gray-100: #e8eef5;
+    --gray-200: #dce6f2;
+    --gray-300: #c3d0df;
+    --gray-500: #72839a;
+    --gray-600: #60738c;
+    --gray-700: #344967;
+    --gray-900: #10203d;
+
+    /* ---- Status ---- */
+    --success: #0f9d63;
+    --warning: #c77700;
+    --danger: #d93a3a;
+
+    /* ---- Fonts ----
+       One body face, one display face for headings, one mono face. */
+    --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Bricolage Grotesque", var(--font-body);
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+    /* ---- Type scale (about 1.2 ratio; headings shrink on small screens) ---- */
+    --text-xs: 0.75rem;   /* 12px  labels, captions */
+    --text-sm: 0.875rem;  /* 14px  secondary text */
+    --text-base: 1rem;    /* 16px  body */
+    --text-md: 1.125rem;  /* 18px  lead paragraphs */
+    --text-lg: 1.375rem;  /* 22px  card titles */
+    --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);      /* section sub-headings */
+    --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);  /* section headings */
+    --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);   /* hero headings */
+
+    --leading-tight: 1.15;
+    --leading-snug: 1.35;
+    --leading-normal: 1.6;
+
+    /* ---- Spacing (4px base) ---- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --section-y: clamp(56px, 8vw, 110px); /* vertical padding of a page section */
+
+    /* ---- Radius ---- */
+    --radius-sm: 8px;    /* inputs, small chips */
+    --radius-md: 12px;   /* buttons, icon tiles */
+    --radius-lg: 18px;   /* cards */
+    --radius-xl: 28px;   /* large panels, hero media */
+    --radius-pill: 999px;
+
+    /* ---- Elevation ---- */
+    --shadow-sm: 0 1px 2px rgba(16, 32, 61, 0.06), 0 2px 8px rgba(16, 32, 61, 0.05);
+    --shadow-md: 0 8px 24px -6px rgba(16, 32, 61, 0.12);
+    --shadow-lg: 0 24px 48px -16px rgba(16, 32, 61, 0.22);
+
+    /* ---- Motion ---- */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 0.15s;
+    --duration: 0.25s;
+
+    /* ---- Focus ring (keyboard users) ---- */
+    --focus-ring: 0 0 0 3px #fff, 0 0 0 5px var(--brand-blue);
+
+    /* ---- Breakpoints (for reference: CSS variables can't be used in @media)
+       phone  <= 600px
+       tablet <= 850px
+       laptop <= 1100px   (navbar switches to the mobile menu here)
+       wide   <= 1350px
+       New @media rules should use only these four widths. */
+}
+
+/* ---- Site-wide defaults built on the tokens ---- */
+
+body {
+    font-family: var(--font-body);
+    color: var(--brand-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* One visible focus style for every keyboard-focusable thing.
+   Mouse clicks don't show it (that's what :focus-visible is for). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--brand-blue) 22%, transparent);
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }

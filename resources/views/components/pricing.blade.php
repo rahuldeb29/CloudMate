@@ -51,72 +51,31 @@
         </div>
 
         <!-- PRICING CARDS -->
-        <div class="pricing-grid">
-
+        <div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
             @foreach ($plans as $plan)
-                <article class="pricing-card {{ $plan['popular'] ? 'pricing-card-popular' : '' }} cm-scene-card"
-                    data-plan-card="{{ $plan['key'] }}"
-                    @if ($plan['price'])
-                        data-monthly="{{ str_replace(',', '', $plan['price']) }}"
-                        data-yearly="{{ $plan['yearly_price'] }}" data-yearly-total="{{ $plan['yearly_price'] }}"
-                    @endif>
-                    @include('components.card-scene', ['scene' => 'server', 'place' => 'top'])
-
-                    @if ($plan['popular'])
-                        <div class="popular-label cm-shine-btn">MOST POPULAR</div>
-                    @endif
-
-                    <div class="pricing-card-header">
-                        <h3>{{ $plan['name'] }}</h3>
-                        <p>{{ $plan['tagline'] }}</p>
-                    </div>
-
-                    @if ($plan['price'])
-                        <div class="pricing-price" aria-live="polite" aria-atomic="true">
-                            <span class="currency">₹</span>
-                            <span class="amount" data-plan-price>{{ $plan['price'] }}</span>
-                            <span class="price-period" data-plan-period data-text-monthly="/month"
-                                data-text-yearly="/year">/month</span>
-                        </div>
-
-                        <div class="billing-details">
-                            <span class="billing" data-plan-billing="label">Billed Monthly</span>
-                            <span class="saving-badge" data-plan-saving hidden></span>
-                        </div>
-
-                        <div class="renewal" data-plan-renewal hidden></div>
-                    @else
-                        <div class="pricing-price custom-price">
-                            <span class="amount">Custom</span>
-                        </div>
-
-                        <div class="billing-details">
-                            <span class="billing" data-plan-billing="label">Billed Monthly</span>
-                        </div>
-                    @endif
-
-                    <a href="{{ config('cloudmate.home_checkout_urls.' . $plan['key']) ?? route('contact') }}" class="pricing-button {{ $plan['popular'] ? 'cm-shine-btn' : '' }}"
-                        data-select-plan="{{ $plan['key'] }}">
-                        {{ $plan['button'] }}
-                    </a>
-
-                    <div class="pricing-divider"></div>
-
-                    @foreach ($plan['groups'] as $heading => $features)
-                        <div class="feature-group">
-                            <h4>{{ $heading }}</h4>
-
-                            <ul>
-                                @foreach ($features as [$label, $tooltip])
-                                    <li data-tooltip="{{ $tooltip }}">{{ $label }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endforeach
-
-                </article>
+                @include('components.plan-card', [
+                    'key' => $plan['key'],
+                    'name' => $plan['name'],
+                    'description' => $plan['tagline'],
+                    'ribbon' => $plan['popular'] ? 'Most Popular' : '',
+                    'popular' => $plan['popular'],
+                    'scene' => 'server',
+                    'currency' => '₹',
+                    'price' => $plan['price'],
+                    'periodTexts' => ['/month', '/year'],
+                    'billing' => 'Billed Monthly',
+                    'billingMode' => 'label',
+                    'saving' => (bool) $plan['price'],
+                    'monthly' => $plan['price'] ? str_replace(',', '', $plan['price']) : null,
+                    'yearly' => $plan['yearly_price'] ?? null,
+                    'yearlyTotal' => $plan['yearly_price'] ?? null,
+                    'url' => config('cloudmate.home_checkout_urls.' . $plan['key']) ?? route('contact'),
+                    'checkout' => false,
+                    'selectPlan' => true,
+                    'cta' => $plan['button'],
+                    'groups' => $plan['groups'],
+                ])
             @endforeach
-
         </div>
         <!-- END PRICING GRID -->
 

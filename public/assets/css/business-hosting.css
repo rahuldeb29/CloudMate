@@ -15,7 +15,7 @@
 
     color: var(--navy);
     background: #ffffff;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-body);
     overflow: hidden;
 }
 
@@ -271,10 +271,6 @@
 /* ==========================================================
    04. BREADCRUMB
    ========================================================== */
-
-
-
-
 
 
 /* ==========================================================
@@ -707,378 +703,27 @@
     white-space: nowrap;
 }
 
-
 /* ==========================================================
    12. PRICING CARD GRID
    ========================================================== */
-
-.cmbiz-plan-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    align-items: stretch;
-
-    gap: 17px;
-}
-
-.cmbiz-plan-card {
-    --plan-accent: #0878d4;
-    --plan-border: #d5e3f3;
-    --plan-icon-bg: #e7f2ff;
-
-    display: flex;
-    flex-direction: column;
-
-    min-width: 0;
-
-    background: #ffffff;
-
-    border: 1px solid var(--plan-border);
-    border-radius: 10px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 4px 14px rgba(16, 32, 61, 0.035);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.cmbiz-plan-card:hover {
-    border-color: var(--plan-accent);
-
-    box-shadow:
-        0 8px 24px rgba(16, 32, 61, 0.07);
-}
-
-
 /* ==========================================================
    13. PLAN COLOURS
    ========================================================== */
-
-/* Starter */
-
-.cmbiz-plan-starter {
-    --plan-accent: #0878d4;
-    --plan-border: #d5e3f3;
-    --plan-icon-bg: #e7f2ff;
-}
-
-/* Business */
-
-.cmbiz-plan-business {
-    --plan-accent: #0878d4;
-    --plan-border: #1688ef;
-    --plan-icon-bg: #e7f2ff;
-}
-
-/* Growth */
-
-.cmbiz-plan-growth {
-    --plan-accent: #8b50d7;
-    --plan-border: #dbc5f7;
-    --plan-icon-bg: #f0e8fc;
-}
-
-/* Enterprise */
-
-.cmbiz-plan-enterprise {
-    --plan-accent: #15966d;
-    --plan-border: #bde6d6;
-    --plan-icon-bg: #dff5ec;
-}
-
-
 /* ==========================================================
    14. FULL-WIDTH PRICING RIBBONS
    ========================================================== */
-
-.cmbiz-plan-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 37px;
-
-    padding: 8px 10px;
-
-    color: #ffffff;
-    background: var(--plan-accent);
-
-    font-size: 10px;
-    font-weight: 700;
-
-    line-height: 1.5;
-    letter-spacing: 0.025em;
-
-    text-align: center;
-}
-
-.cmbiz-plan-ribbon.is-empty {
-    visibility: hidden;
-    background: transparent;
-}
-
-.cmbiz-plan-business .cmbiz-plan-ribbon {
-    background:
-        linear-gradient(
-            110deg,
-            #0878d4,
-            #1599ed
-        );
-}
-
-.cmbiz-plan-growth .cmbiz-plan-ribbon {
-    background:
-        linear-gradient(
-            110deg,
-            #7340c1,
-            #9960e1
-        );
-}
-
-.cmbiz-plan-enterprise .cmbiz-plan-ribbon {
-    background:
-        linear-gradient(
-            110deg,
-            #117b59,
-            #20a579
-        );
-}
-
-
 /* ==========================================================
    15. PRICING CARD CONTENT
    ========================================================== */
-
-.cmbiz-plan-body {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-
-    min-width: 0;
-
-    padding: 23px 24px 28px;
-}
-
-.cmbiz-plan-header {
-    min-height: 94px;
-
-    margin-bottom: 15px;
-}
-
-.cmbiz-plan-title {
-    display: flex;
-    align-items: center;
-
-    gap: 11px;
-    margin-bottom: 11px;
-}
-
-.cmbiz-plan-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 35px;
-    height: 35px;
-
-    flex: 0 0 35px;
-
-    color: var(--plan-accent);
-    background: var(--plan-icon-bg);
-
-    border-radius: 8px;
-
-    font-size: 17px;
-}
-
-.cmbiz-plan-title h3 {
-    color: var(--navy);
-
-    font-size: 21px;
-    font-weight: 600;
-
-    line-height: 1.35;
-    letter-spacing: -0.035em;
-}
-
-.cmbiz-plan-header p {
-    color: var(--muted);
-
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.7;
-}
-
-
 /* ==========================================================
    16. PRICING AMOUNT
    ========================================================== */
-
-.cmbiz-plan-price {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-
-    gap: 5px;
-
-    margin-bottom: 12px;
-}
-
-.cmbiz-plan-price strong {
-    color: var(--navy);
-
-    font-size: clamp(30px, 2.7vw, 42px);
-    font-weight: 700;
-
-    line-height: 1.2;
-    letter-spacing: -0.055em;
-
-    font-variant-numeric: tabular-nums;
-}
-
-.cmbiz-plan-price > span {
-    color: var(--muted);
-
-    font-size: 12px;
-    font-weight: 400;
-}
-
-.cmbiz-plan-billing-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 6px;
-
-    min-height: 26px;
-    margin-bottom: 17px;
-}
-
-.cmbiz-billing-label {
-    display: inline-flex;
-    align-items: center;
-
-    min-height: 25px;
-
-    padding: 6px 12px;
-
-    color: #344967;
-    background: #e9eef3;
-
-    border-radius: 30px;
-
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-/* Existing JavaScript toggles this class */
-
-.cmbiz-billing-label.is-yearly {
-    color: #14794d;
-    background: #daf4e7;
-}
-
-
 /* ==========================================================
    17. PRICING CTA
    ========================================================== */
-
-.cmbiz-plan-button {
-    width: 100%;
-    min-height: 44px;
-
-    padding: 11px 15px;
-
-    border-radius: 6px;
-
-    font-size: 12px;
-}
-
-.cmbiz-plan-button i {
-    font-size: 12px;
-}
-
-.cmbiz-plan-divider {
-    width: 100%;
-    height: 1px;
-
-    flex-shrink: 0;
-
-    margin: 22px 0;
-
-    background: #dce6f2;
-}
-
-
 /* ==========================================================
    18. TOP FEATURES & GREEN CHECKMARKS
    ========================================================== */
-
-.cmbiz-plan-feature-heading {
-    margin: 0 0 17px;
-
-    color: var(--navy);
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.cmbiz-plan-features {
-    display: flex;
-    flex-direction: column;
-
-    gap: 14px;
-
-    margin: 0;
-    padding: 0;
-
-    list-style: none;
-}
-
-.cmbiz-plan-features li {
-    display: flex;
-    align-items: flex-start;
-
-    gap: 9px;
-
-    color: #344967;
-
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.6;
-}
-
-.cmbiz-plan-check {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 14px;
-    height: 14px;
-
-    flex: 0 0 14px;
-
-    margin-top: 2px;
-
-    color: #ffffff;
-    background: #06c878;
-
-    border-radius: 50%;
-}
-
-.cmbiz-plan-check > i {
-    font-size: 8px;
-    line-height: 1;
-}
 
 .cmbiz-pricing-note {
     display: flex;
@@ -2040,22 +1685,6 @@
         font-size: 10px;
     }
 
-    .cmbiz-plan-body {
-        padding: 22px 20px 25px;
-    }
-
-    .cmbiz-plan-title h3 {
-        font-size: 19px;
-    }
-
-    .cmbiz-plan-price strong {
-        font-size: 34px;
-    }
-
-    .cmbiz-plan-header p {
-        font-size: 11px;
-    }
-
     .cmbiz-benefits-panel {
         grid-template-columns:
             minmax(0, 1.2fr)
@@ -2181,25 +1810,6 @@
 
     .cmbiz-floating-card > i {
         font-size: 18px;
-    }
-
-    .cmbiz-plan-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap: 22px;
-    }
-
-    .cmbiz-plan-body {
-        padding: 25px;
-    }
-
-    .cmbiz-plan-title h3 {
-        font-size: 21px;
-    }
-
-    .cmbiz-plan-price strong {
-        font-size: 39px;
     }
 
     .cmbiz-benefits-panel {
@@ -2488,45 +2098,6 @@
     .cmbiz-saving-badge {
         font-size: 9px;
         padding: 7px 10px;
-    }
-
-
-    /* Pricing cards */
-
-    .cmbiz-plan-grid {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-
-        max-width: 440px;
-
-        margin-inline: auto;
-    }
-
-    .cmbiz-plan-body {
-        padding: 24px;
-    }
-
-    .cmbiz-plan-ribbon.is-empty {
-        display: none;
-    }
-
-    .cmbiz-plan-header {
-        min-height: 0;
-
-        margin-bottom: 23px;
-    }
-
-    .cmbiz-plan-price strong {
-        font-size: 39px;
-    }
-
-    .cmbiz-plan-title h3 {
-        font-size: 21px;
-    }
-
-    .cmbiz-plan-features {
-        gap: 13px;
     }
 
     .cmbiz-pricing-note {
