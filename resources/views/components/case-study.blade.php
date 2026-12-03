@@ -62,7 +62,7 @@
                     so you can focus on growing your business.
                 </p>
 
-                <a href="https://cloudmate.in/blog/managed-wordpress-hosting/" target="_blank" rel="noopener" class="case-btn">
+                <a href="https://www.cloudmate.in/blog/managed-wordpress-hosting/" target="_blank" rel="noopener" class="case-btn">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -179,7 +179,7 @@
                     for your website.
                 </p>
 
-                <a href="https://cloudmate.in/blog/cloudmate-guide-shared-hosting-vs-vps-hosting/" target="_blank" rel="noopener" class="case-link">
+                <a href="https://www.cloudmate.in/blog/cloudmate-guide-shared-hosting-vs-vps-hosting/" target="_blank" rel="noopener" class="case-link">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -225,7 +225,7 @@
                     grows.
                 </p>
 
-                <a href="https://cloudmate.in/blog/optimize-cloud-architecture/" target="_blank" rel="noopener" class="case-link">
+                <a href="https://www.cloudmate.in/blog/optimize-cloud-architecture/" target="_blank" rel="noopener" class="case-link">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -265,7 +265,7 @@
                     infrastructure safe.
                 </p>
 
-                <a href="https://cloudmate.in/blog/cloud-security-challenges-and-solutions/" target="_blank" rel="noopener" class="case-link">
+                <a href="https://www.cloudmate.in/blog/cloud-security-challenges-and-solutions/" target="_blank" rel="noopener" class="case-link">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -291,7 +291,7 @@
 
         <!-- VIEW ALL -->
         <div class="case-all">
-            <a href="https://cloudmate.in/blog/" target="_blank" rel="noopener" class="case-all-btn">
+            <a href="https://www.cloudmate.in/blog/" target="_blank" rel="noopener" class="case-all-btn">
                 EXPLORE ALL INSIGHTS
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>

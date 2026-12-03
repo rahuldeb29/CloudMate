@@ -1,0 +1,55 @@
+# =============================================================================
+# CLOUDMATE: repository-root .htaccess
+#
+# The live server serves this repository's root folder (public_html). Laravel's
+# real web root is public/, so this file sends every request there. Nothing
+# else in the repository (.env, config/, storage/, vendor/ ...) can be
+# reached from the web.
+#
+# Kept outside Laravel, at their original addresses:
+#   /blog/...                       WordPress blog (on the server only, not in git)
+#   /products/unblock-spam.php      IP unblock tool (from the original site)
+#   /payments/...                   WHMCS "add funds" page (from the original site)
+#   /threat-feed.txt, /bharatdc-block.txt   written by the threat-updates cron
+#   /bpju6dsvnafd475sgcnlbgt7jvcwfj.html     site-ownership verification file
+#
+# If the hosting account ever points the domain straight at public/, this file
+# is simply not used: public/.htaccess carries the same headers.
+# See MERGE.md for how the repositories fit together.
+# =============================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Canonical address: https://www.cloudmate.in (only on the live domain, so
+    # localhost and staging are unaffected).
+    RewriteCond %{HTTP_HOST} ^(www\.)?cloudmate\.in$ [NC]
+    RewriteCond %{HTTP_HOST}#%{HTTPS} !^www\.cloudmate\.in#on$ [NC]
+    RewriteRule ^ https://www.cloudmate.in%{REQUEST_URI} [R=301,L]
+
+    # Old member area address
+    RewriteRule ^member/?$ https://host.cloudmate.in [R=301,L]
+
+    # Paths served as they are, outside Laravel (see the list above)
+    RewriteRule ^(blog|products|payments)(/|$) - [L]
+    RewriteRule ^(threat-feed\.txt|bharatdc-block\.txt|bpju6dsvnafd475sgcnlbgt7jvcwfj\.html)$ - [L]
+
+    # Everything else goes to Laravel's public/ folder
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>
+
+# Security headers (same set as the original cloudmate.in site)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" "expr=%{HTTPS} == 'on'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+ServerSignature Off

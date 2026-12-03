@@ -34,7 +34,7 @@ return [
 
     // Public address of the live site. Canonical links, the sitemap and social
     // share tags always use it, whichever host serves the request.
-    'site_url' => env('SITE_URL', 'https://cloudmate.in'),
+    'site_url' => env('SITE_URL', 'https://www.cloudmate.in'),
 
     // Support phone number (shown on pages and in search-engine structured data).
     'support_phone' => '+91 94610 43473',

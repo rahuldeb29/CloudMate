@@ -84,7 +84,7 @@
 
                 </div>
 
-                <a href="https://cloudmate.in/blog/database-management-and-cloud-integration/" target="_blank" rel="noopener" class="cm-read-featured">
+                <a href="https://www.cloudmate.in/blog/database-management-and-cloud-integration/" target="_blank" rel="noopener" class="cm-read-featured">
                     READ ARTICLE
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -99,7 +99,7 @@
 
             <h3>Latest Articles</h3>
 
-            <a href="https://cloudmate.in/blog/" target="_blank" rel="noopener">
+            <a href="https://www.cloudmate.in/blog/" target="_blank" rel="noopener">
                 VIEW ALL ARTICLES
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -143,7 +143,7 @@
                     6 min read
                 </span>
 
-                <a href="https://cloudmate.in/blog/best-elements-of-cloud-hosting-for-effective-database-management-cloudmate/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about cloud hosting database management">
+                <a href="https://www.cloudmate.in/blog/best-elements-of-cloud-hosting-for-effective-database-management-cloudmate/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about cloud hosting database management">
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
@@ -183,7 +183,7 @@
                     7 min read
                 </span>
 
-                <a href="https://cloudmate.in/blog/cloud-servers-and-artificial-intelligence/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about cloud servers and AI">
+                <a href="https://www.cloudmate.in/blog/cloud-servers-and-artificial-intelligence/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about cloud servers and AI">
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
@@ -223,7 +223,7 @@
                     6 min read
                 </span>
 
-                <a href="https://cloudmate.in/blog/benefits-of-integrating-ai-with-cloud-server/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about AI cloud server benefits">
+                <a href="https://www.cloudmate.in/blog/benefits-of-integrating-ai-with-cloud-server/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about AI cloud server benefits">
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
@@ -263,7 +263,7 @@
                     6 min read
                 </span>
 
-                <a href="https://cloudmate.in/blog/cloud-hosting-in-transportation/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about cloud hosting in transportation">
+                <a href="https://www.cloudmate.in/blog/cloud-hosting-in-transportation/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about cloud hosting in transportation">
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
@@ -303,7 +303,7 @@
                     7 min read
                 </span>
 
-                <a href="https://cloudmate.in/blog/future-of-ai-and-cloud-servers-cloudmate/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about the future of AI and cloud servers">
+                <a href="https://www.cloudmate.in/blog/future-of-ai-and-cloud-servers-cloudmate/" target="_blank" rel="noopener" class="cm-article-arrow" aria-label="Read article about the future of AI and cloud servers">
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
 

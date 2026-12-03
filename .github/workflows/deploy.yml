@@ -1,0 +1,77 @@
+# =============================================================================
+# Deploy cloudmate.in on every push to master (same trigger, FTP action and
+# secrets as the original site: FTP_SERVER, FTP_USER, FTP_PASS).
+#
+# What changed from the original workflow:
+#   1. The tests run first; a failing test stops the deploy.
+#   2. Composer installs the PHP libraries (vendor/ is no longer in git).
+#   3. The repository root is still uploaded to the FTP account's web folder;
+#      the root .htaccess then sends visitors to Laravel's public/ folder.
+#
+# Never uploaded: .env (created once on the server by hand), the blog, the
+# threat feeds written by cron, tests and editor files. See MERGE.md.
+# =============================================================================
+
+on:
+  push:
+    branches:
+      - master
+
+name: 🚀 Deploy website on push or PR merge
+
+jobs:
+  web-deploy:
+    name: 🎉 Deploy website
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v4
+
+      - name: 🐘 Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      # Full install (with dev tools) so the tests can run.
+      - name: 📦 Install PHP libraries
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: ✅ Run tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+          rm .env
+
+      # Reinstall without dev tools for the server, and make sure Laravel's
+      # writable folders exist (FTP skips empty folders and .gitignore files).
+      - name: 📦 Production libraries
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+          for dir in storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache; do
+            mkdir -p "$dir" && touch "$dir/.keep"
+          done
+
+      - name: 📂 Sync files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASS }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .github/**
+            .claude/**
+            tests/**
+            .env
+            .env.*
+            blog/**
+            threat-feed.txt
+            bharatdc-block.txt
+            storage/logs/*.log
+            storage/framework/cache/data/**/*
+            storage/framework/sessions/*
+            storage/framework/views/*.php

@@ -39,7 +39,7 @@
             ['About CloudMate', route('about')],
             ['Data Center', route('data-center')],
             ['Investor Relations', route('investor')],
-            ['Blog', 'https://cloudmate.in/blog/', true],
+            ['Blog', 'https://www.cloudmate.in/blog/', true],
             ['Careers', $company['careers_url'], true],
             ['Community', $company['community_url'], true],
         ]],

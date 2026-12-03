@@ -40,13 +40,15 @@
 </IfModule>
 
 # Browser cache lifetimes for static files.
-# CSS and JS: 1 day, because their URLs don't change when the files do.
-# Images, icons and fonts: 30 days. To replace an image sooner, give it a new file name.
+# CSS and JS: 1 year. Every page links them through \App\Support\Asset::url(), which adds
+# ?v=<file time>, so a changed file gets a new address and browsers fetch it at once.
+# Images, icons and fonts: 30 days (their URLs are not versioned). To replace an image
+# sooner, give it a new file name.
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresByType text/css "access plus 1 day"
-    ExpiresByType application/javascript "access plus 1 day"
-    ExpiresByType text/javascript "access plus 1 day"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
     ExpiresByType image/webp "access plus 30 days"
     ExpiresByType image/avif "access plus 30 days"
     ExpiresByType image/png "access plus 30 days"
@@ -58,7 +60,7 @@
 </IfModule>
 <IfModule mod_headers.c>
     <FilesMatch "\.(css|js)$">
-        Header set Cache-Control "public, max-age=86400"
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
     <FilesMatch "\.(webp|avif|png|jpe?g|svg|ico|woff2)$">
         Header set Cache-Control "public, max-age=2592000"
@@ -67,4 +69,19 @@
     <FilesMatch "^robots\.txt$">
         Header set Cache-Control "public, max-age=3600"
     </FilesMatch>
+</IfModule>
+
+
+# ---------------------------------------------------------------------------
+# Security headers (same set as the original cloudmate.in site; the root
+# .htaccess sends them too, for the blog and the legacy tools).
+# HSTS is only sent over HTTPS, so http://localhost is unaffected.
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" "expr=%{HTTPS} == 'on'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
 </IfModule>

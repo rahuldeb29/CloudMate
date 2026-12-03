@@ -51,7 +51,7 @@ class PagesTest extends TestCase
 
         foreach (config('cloudmate.plans.home') as $plan) {
             $url = config('cloudmate.home_checkout_urls.' . $plan['key']) ?? route('contact');
-            $this->assertStringContainsString('<a href="' . e($url) . '" class="pricing-button', $html, $plan['name']);
+            $this->assertStringContainsString('<a href="' . e($url) . '" class="cm-plan-cta"', $html, $plan['name']);
         }
     }
 
@@ -61,7 +61,7 @@ class PagesTest extends TestCase
             $html = $this->get('/' . $slug)->assertOk()->getContent();
 
             foreach ($page['plans'] as $plan) {
-                $this->assertStringContainsString('<h3>' . $plan['name'] . '</h3>', $html);
+                $this->assertStringContainsString('<h3 class="cm-plan-name">' . e($plan['name']) . '</h3>', $html);
                 $this->assertStringContainsString('href="' . e($plan['url'] ?? route('contact')) . '"', $html, $plan['name']);
 
                 if ($plan['url']) {
