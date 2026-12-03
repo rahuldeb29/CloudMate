@@ -1,5 +1,21 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: About Us
+| URL:  /about-us   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Company details ...... config/cloudmate.php "company"
+|   Section text ......... config/pages.php "about"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'About CloudMate | Web Hosting, Servers & Cloud Since 2020')
 @section('meta_description', 'CloudMate, part of LHY Technologies, has provided reliable, scalable and secure web hosting, dedicated servers, KVM VPS, cloud and domains to businesses since 2020.')
 

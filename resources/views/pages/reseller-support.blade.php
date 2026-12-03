@@ -1,5 +1,21 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Reseller Support
+| URL:  /reseller-support   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Section text ......... config/pages.php "reseller_support"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Reseller Support | WHM Guides, Tickets & Migration | CloudMate')
 @section('meta_description', 'Support for CloudMate resellers: WHM and cPanel guides, 24x7 support tickets, free client migration and help choosing the right reseller tier.')
 

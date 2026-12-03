@@ -1,5 +1,25 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Cloud Hosting
+| URL:  /cloud-hosting   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... config/cloudmate.php "plans.cloud"
+|   Section text ......... config/pages.php "cloud" (features, use cases, comparison, bento cards)
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/cloud-hosting.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/pricing.js (Monthly / Yearly toggle)
+--}}
+
 @section('title', 'Cloud Hosting India | Scalable Cloud Infrastructure | CloudMate')
 
 @section('meta_description', 'Flexible cloud hosting for businesses, websites and applications. Explore CloudMate cloud hosting plans built for performance and scalability.')

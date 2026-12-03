@@ -1,4 +1,7 @@
-{{-- CLOUDMATE BLOG SECTION --}}
+{{--
+| BLOG SECTION (home page). Styles: assets/css/blog.css.
+| Posts (title, image, link) are written below in this file; images in public/assets/images/blog/.
+--}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/blog.css') }}">

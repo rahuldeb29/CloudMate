@@ -1,5 +1,24 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Dedicated Servers
+| URL:  /dedicated-server   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Server list, prices .. config/cloudmate.php "plans.dedicated"
+|   Section text ......... config/pages.php "dedicated"
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/dedicated-server.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/dedicated-server.js (filter, search and sort the server table)
+--}}
+
 @section('title', 'Dedicated Server India | Bare Metal Hosting | CloudMate')
 @section('meta_description', 'Explore dedicated bare metal servers in India with Intel and AMD processors, exclusive hardware resources and expert technical support from CloudMate.')
 

@@ -1,3 +1,6 @@
+/* FAQ SECTION (components/faq.blade.php, used on most pages). Questions: config/faq.php.
+   Open/close behaviour: public/assets/js/faq-accordion.js. */
+
 .cm-faq-section {
     width: 100%;
     padding: 110px 0 120px;

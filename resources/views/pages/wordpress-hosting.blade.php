@@ -1,5 +1,26 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: WordPress & WooCommerce Hosting
+| URL:  /wordpress-hosting   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... config/cloudmate.php "plans.wordpress"
+|   Section text ......... config/pages.php "wordpress" (plan_style = ribbons, bento cards, comparison, images)
+|   Hero animation ....... public/assets/lottie/ (played by assets/js/lottie-hero.js)
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/wordpress-hosting.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/pricing.js (Monthly / Yearly toggle)
+--}}
+
 @section('title', 'WordPress & WooCommerce Hosting in India | CloudMate')
 @section('meta_description', 'WordPress and WooCommerce hosting in India with NVMe SSD storage, LiteSpeed caching, free SSL, daily backups, free migration and expert support.')
 

@@ -1,3 +1,9 @@
+/*
+| UPTIME CHART (components/why-choose.blade.php, home page)
+| Draws the "uptime" line chart on <canvas id="uptimeChart">. The data points are
+| defined below in this file (illustrative, not live monitoring data).
+| Styles: public/assets/css/why-choose.css.
+*/
 document.addEventListener("DOMContentLoaded", function () {
 
     const canvas = document.getElementById("uptimeChart");

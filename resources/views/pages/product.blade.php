@@ -1,6 +1,28 @@
 @extends('layouts.app')
 
 {{--
+| PAGE: Product pages (one view, many URLs)
+| URL:  /vps-india, /managed-vps, /colocation, /windows-hosting, city pages ...   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Which URLs ........... routes/web.php loops over the keys of config/products.php
+|   All page content ..... config/products.php [page key]
+|   Hero image, bento .... config/page_design.php [page key]
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css, product-pages.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/lottie-hero.js (animated hero, where set)
+--}}
+
+{{--
 | VPS India, Managed VPS, Windows Hosting, Colocation and the city pages share this page. Everything shown comes from
 | config/products.php, by $product (set on the route). Same design as Cloud Servers.
 --}}

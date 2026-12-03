@@ -1,3 +1,12 @@
+{{--
+| HOME PAGE HERO (included by pages/home.blade.php). Styles: public/assets/css/hero.css
+| - Images: the paths set at the top of the PHP block below (public/assets/images/).
+| - Domain search box and its extension prices: config/cloudmate.php "domain_prices";
+|   the form posts to the client area (config/cloudmate.php "client_area_url").
+| - Trustpilot rating and featured review: config/cloudmate.php "trustpilot".
+| Inner pages do not use this file: each page writes its own hero.
+--}}
+
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/hero.css') }}">
 @endPushOnce

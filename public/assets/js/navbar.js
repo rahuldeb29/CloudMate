@@ -1,3 +1,11 @@
+/*
+| NAVBAR (components/navbar.blade.php; loaded on every page by layouts/app.blade.php)
+| - Mobile (<= 1100px): the burger opens and closes the menu, locks page scrolling
+|   (class "cm-menu-open" on <body>) and shows the blurred overlay #cmNavOverlay.
+| - Dropdowns: clicking a trigger opens it as an accordion; one open at a time.
+| - Esc, a click on the overlay, or widening the window past 1100px closes everything.
+| Styles: public/assets/css/styles.css ("NAVBAR" sections). Menu items: top of navbar.blade.php.
+*/
 document.addEventListener("DOMContentLoaded", function () {
 
     const navbar  = document.getElementById("cmNavbar");

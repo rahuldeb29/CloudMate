@@ -1,3 +1,9 @@
+/* ==========================================================
+   SHARED HOSTING PAGE (resources/views/pages/shared-hosting.blade.php)
+   Everything is scoped under .cmsh-page. Plan cards are styled in
+   plan-card.css; the page accent colour comes from theme.css.
+   ========================================================== */
+
 .cmsh-page {
     --blue: #0e75d9;
     --blue-dark: #0a5fb4;

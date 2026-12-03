@@ -1,5 +1,24 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Reseller Plans (Master and Alpha)
+| URL:  /reseller-plans   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... config/cloudmate.php "reseller_tiers"
+|   Section text ......... config/pages.php "reseller_plans"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Reseller Plans | Master & Alpha Reseller Hosting | CloudMate')
 @section('meta_description', 'Start your own hosting business with CloudMate. Reseller, Master Reseller and Alpha Reseller plans with cPanel and WHM accounts, from ₹1,062/month, plus a free domain reseller programme.')
 

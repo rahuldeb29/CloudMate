@@ -1,5 +1,21 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Help Center
+| URL:  /help-center   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Section text ......... config/pages.php "help"; guides from config/pages.php "kb"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Help Center | CloudMate Support, Guides & Tickets')
 @section('meta_description', 'Get help with your CloudMate hosting, servers and domains. Search our guides, open a 24x7 support ticket, call our team or check service status.')
 

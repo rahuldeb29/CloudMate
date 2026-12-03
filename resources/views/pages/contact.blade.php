@@ -1,5 +1,23 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Contact
+| URL:  /contact   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Address, map pin ..... config/cloudmate.php "company" -> address, map (Google Maps query + coordinates)
+|   Phone, email ......... config/cloudmate.php "support_phone", "support_email"
+|   Section text ......... config/pages.php "contact"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Contact CloudMate | Support, Sales & Office in Jaipur')
 @section('meta_description', 'Contact CloudMate: open a 24x7 support ticket, call +91 94610 43473, email support@cloudmate.in or visit our office in Jaipur, Rajasthan.')
 
@@ -16,7 +34,11 @@
     $phone = config('cloudmate.support_phone');
     $ticketUrl = rtrim(config('cloudmate.client_area_url'), '/') . '/submitticket.php';
     $address = implode(', ', $company['address']);
-    $mapUrl = 'https://www.google.com/maps?q=' . rawurlencode($address) . '&output=embed';
+    // Search for the listed business, centred on its coordinates, so the map shows the
+    // place card ("LHY Technologies") and not a bare pin. t=m: normal map, not satellite.
+    $map = $company['map'];
+    $mapUrl = 'https://www.google.com/maps?q=' . rawurlencode($map['query'])
+        . '&ll=' . $map['lat'] . ',' . $map['lng'] . '&z=17&t=m&output=embed';
 @endphp
 
 @section('content')
@@ -75,6 +97,7 @@
                                 <div>
                                     <strong>Address</strong>
                                     <span>{!! implode('<br>', array_map('e', $company['address'])) !!}</span>
+                                    <a href="{{ $company['map']['place_url'] }}" class="cmco-directions" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                                 </div>
                             </li>
                             <li class="cm-scene-card">

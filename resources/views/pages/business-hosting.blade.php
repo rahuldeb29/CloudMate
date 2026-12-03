@@ -1,5 +1,24 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Business Hosting
+| URL:  /business-hosting   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... the $plans array at the top of this file (not in config yet)
+|   Testimonial, numbers . config/cloudmate.php "business_testimonial", "business_trust_stats"
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|
+| Styles:  public/assets/css/business-hosting.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/pricing.js (Monthly / Yearly toggle)
+--}}
+
 @section('title', 'Business Hosting India | Fast & Secure Web Hosting | CloudMate')
 
 @section('meta_description', 'Reliable business hosting for growing websites. Explore flexible hosting plans, fast storage, business email and expert support from CloudMate.')

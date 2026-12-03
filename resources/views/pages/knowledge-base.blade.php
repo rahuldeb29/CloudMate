@@ -1,5 +1,21 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Knowledge Base
+| URL:  /knowledge-base   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Topics and articles .. config/pages.php "kb"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/knowledge-base.js (filter guides as you type)
+--}}
+
 @section('title', 'Knowledge Base | CloudMate Hosting Guides & Tutorials')
 @section('meta_description', 'Guides for CloudMate hosting: cPanel and WHM, DNS, email, PHP, domains and security. Find answers fast or open a 24x7 support ticket.')
 

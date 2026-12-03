@@ -1,5 +1,17 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Report Abuse
+| URL:  /abuse   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Form handling ........ app/Http/Controllers/AbuseReportController.php (sends app/Mail/AbuseReport.php)
+|   Statement, recipient . config/abuse.php
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css, product-pages.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Report Abuse | Spam, Phishing, DMCA & Malware | CloudMate')
 @section('meta_description', 'Report abuse of CloudMate services: DMCA and trademark complaints, spam, phishing, malware, botnets, intrusion attempts, threats and illegal content.')
 

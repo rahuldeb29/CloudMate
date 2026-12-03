@@ -1,66 +1,136 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CloudMate website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The marketing site for CloudMate (web hosting, VPS, servers, domains and SSL), built with
+Laravel 12 and plain Blade templates, CSS and JavaScript. There is no database content and no
+front-end build step: text and prices live in PHP config files, and pages read them directly.
 
-## About Laravel
+Orders, logins and the domain checker go to the WHMCS client area
+(`config/cloudmate.php` → `client_area_url`). This site only links there.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Run it locally
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```powershell
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan serve
+```
 
-## Learning Laravel
+Open http://localhost:8000. CSS and JS are served straight from `public/assets/`, so there is
+no `npm run` step. Save a file and refresh.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Where things live
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```
+routes/web.php                  Every URL and which view it shows (plus old-URL redirects, sitemap)
+config/
+  cloudmate.php                 Plans, prices, checkout links, phone, email, address, map, Trustpilot
+  pages.php                     Text for each page's sections (features, comparisons, ribbons…)
+  products.php                  Product pages that share one template (VPS India, Colocation, city pages…)
+  service_pages.php             Service pages that share one template (SEO, Web Development…)
+  page_design.php               Hero image, trust strip and bento grid for those two groups
+  faq.php                       FAQ questions and answers
+  theme.php                     Which pages get the new theme, their accent colour and hero layout
+  abuse.php                     Report-abuse form: recipient and statement
+resources/views/
+  layouts/app.blade.php         The page shell: <head>, SEO tags, fonts, navbar, footer
+  pages/                        One file per page. Each starts with a header saying where its content comes from
+  components/                   Reusable sections (navbar, footer, plan-card, faq, hero…)
+public/assets/
+  css/tokens.css                Design tokens: colours, fonts, sizes, spacing, radius, shadows
+  css/styles.css                Navbar and site-wide helpers
+  css/<page>.css                Styles for one page (e.g. vps-hosting.css)
+  css/plan-card.css             The pricing card used on every page
+  css/theme.css                 Accent colours and hero layouts for themed pages
+  css/mobile.css                Last-loaded phone/tablet fixes
+  js/                           One small script per feature, each with a header explaining it
+  images/                       Images (.webp); illustrations are generated from resources/illustrations/
+app/
+  Support/                      Small helpers: Asset (cache-busting URLs), ImageSize, CardScene
+  Http/Controllers/             AbuseReportController (the only form with server logic)
+  Livewire/                     Unused stubs (see the note in each file)
+```
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## "I want to change…"
 
-### Premium Partners
+| Change | Edit |
+| --- | --- |
+| A plan's price, features or checkout link | `config/cloudmate.php` → `plans.<type>` and `*_checkout_urls` |
+| Business Hosting plans | the `$plans` array at the top of `pages/business-hosting.blade.php` |
+| Text on a page (features, comparisons, ribbons) | `config/pages.php` → the page's key |
+| A product page like `/vps-india` or `/colocation` | `config/products.php` (+ `config/page_design.php` for its hero image) |
+| A service page like `/seo` | `config/service_pages.php` |
+| FAQ questions | `config/faq.php` |
+| Phone, email, office address, map pin | `config/cloudmate.php` → `support_phone`, `support_email`, `company` |
+| Menu items | the array at the top of `components/navbar.blade.php` |
+| Footer links | `components/footer.blade.php`; client-area links in `config/cloudmate.php` → `footer_links` |
+| Page title / meta description | the `@section('title')` and `@section('meta_description')` lines in the page |
+| Brand colours, fonts, spacing | `public/assets/css/tokens.css` |
+| A page's accent colour or hero layout | `config/theme.php` (colours defined in `theme.css`) |
+| How pricing cards look | `public/assets/css/plan-card.css` |
+| Live chat on/off | `config/cloudmate.php` → `tawk` |
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+If you're not sure, open the page's file in `resources/views/pages/`. Its header lists every
+place its content comes from.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## How a page is put together
 
-## Code of Conduct
+1. `routes/web.php` maps a URL to a view, e.g. `/vps-hosting` → `pages/vps-hosting.blade.php`.
+2. The page `@extends('layouts.app')`, which adds the `<head>`, navbar and footer.
+3. At the top of the page, an `@php` block reads its data from `config/…`.
+4. Sections are either written in the page or pulled in with `@include('components.…')`.
+5. A component adds its own CSS/JS with `@pushOnce('styles')` / `@pushOnce('scripts')`, so a
+   stylesheet is only loaded on pages that use it.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Pricing cards
 
-## Security Vulnerabilities
+Every pricing grid uses one component:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```blade
+<div class="cm-plan-grid" style="--plan-cols: 4">
+    @include('components.plan-card', [
+        'name' => 'VPS Starter', 'price' => '₹499', 'monthly' => 499, 'yearly' => 399,
+        'url' => '…', 'groups' => ['Top Features' => ['1 vCPU', '2 GB RAM']],
+    ])
+</div>
+```
 
-## License
+All options are listed at the top of `components/plan-card.blade.php`. The Monthly/Yearly
+toggle is `public/assets/js/pricing.js`. It works through `data-*` attributes only, listed at
+the top of that file.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Adding a new page
+
+1. Create `resources/views/pages/my-page.blade.php` (copy a similar page, header included).
+2. Add `Route::view('/my-page', 'pages.my-page')->name('my-page');` in `routes/web.php`.
+   The sitemap picks it up automatically.
+3. Optional: give it the theme by adding it to `config/theme.php`.
+
+---
+
+## Conventions
+
+- **Class prefixes** keep page styles from clashing. Each page uses its own prefix:
+  `cmsh-` shared hosting, `cmvps-` VPS, `cmwp-` WordPress, `cmcloud-` cloud hosting,
+  `cmbiz-` business, `cmres-` reseller, `cmdedi-` dedicated, `cmds-` SSL/domains and the
+  company pages, `cmco-` company pages, `cmpp-` product pages, `cm-` shared parts.
+- **Use the tokens** from `tokens.css` (`var(--brand-blue)`, `var(--space-4)`,
+  `var(--radius-lg)`, `var(--font-body)`…) in new CSS instead of raw values. Older page CSS
+  still has literal values; convert them when you touch a page.
+- **Breakpoints:** 600px (phone), 850px (tablet), 1100px (laptop; navbar switches to the
+  burger menu), 1350px (wide).
+- **Cache-busting:** link assets with `\App\Support\Asset::url('assets/…')`. It adds the file's
+  modified time, so visitors never get a stale copy.
+- **Don't write `@php` inside a Blade comment.** Blade picks up `@php … @endphp` before it
+  removes comments, so the word `@php` in a `{{-- --}}` comment swallows the code after it
+  and the page crashes. Write "the PHP block" instead.
+- **Images:** use `\App\Support\ImageSize::attr(public_path(…))` to add `width`/`height`, and
+  `loading="lazy"` on anything below the first screen.

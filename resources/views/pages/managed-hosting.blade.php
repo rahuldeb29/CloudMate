@@ -1,5 +1,23 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Managed Hosting
+| URL:  /managed-hosting   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Server cards ......... built from config/cloudmate.php "plans.vps", "plans.dedicated", "cloud_servers"
+|   Section text ......... config/pages.php "managed_hosting"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css, managed-hosting.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Managed Hosting India | Managed VPS & Servers | CloudMate')
 @section('meta_description', 'Fully managed VPS, cloud and dedicated servers from CloudMate. We handle setup, security, updates, monitoring, backups and free migration, with 24x7 expert support.')
 

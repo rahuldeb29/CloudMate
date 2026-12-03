@@ -1,3 +1,9 @@
+/*
+| CUSTOMER REVIEWS CAROUSEL (components/testimonials.blade.php, home page)
+| Slides the .testimonial-track left/right with the previous/next buttons and the
+| arrow keys, and recalculates card widths when the window is resized.
+| Styles: public/assets/css/testimonials.css. Review text: in testimonials.blade.php.
+*/
 document.addEventListener("DOMContentLoaded", () => {
   const section = document.querySelector(".testimonials");
   if (!section) return;

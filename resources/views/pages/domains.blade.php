@@ -1,5 +1,25 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Domains
+| URL:  /domains   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Extension prices ..... config/cloudmate.php "domains"
+|   Section text ......... config/pages.php "domains"
+|   Search box ........... posts to the client area (config/cloudmate.php "client_area_url")
+|   Price marquee ........ components/sig-tld-marquee.blade.php
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Domain Name Registration India | .com, .in, .net | CloudMate')
 @section('meta_description', 'Search and register your domain with CloudMate. .com, .in, .net, .org and more from ₹376.66/year, with free DNS management, domain lock and auto-renewal.')
 

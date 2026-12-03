@@ -1,5 +1,14 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Coming soon placeholder
+| URL:  menu pages not built yet (list in routes/web.php)   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Heading .............. passed in from routes/web.php
+|
+--}}
+
 {{-- Shared placeholder for menu pages that aren't built yet (see routes/web.php). --}}
 
 @section('title', $heading . ' | CloudMate')

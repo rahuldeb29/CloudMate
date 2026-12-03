@@ -1,4 +1,8 @@
-
+{{--
+| CUSTOMER REVIEWS CAROUSEL (home page). Styles: assets/css/testimonials.css; sliding: assets/js/carousel.js.
+| Review text and names are written below in this file. Star rating and review count come
+| from config/cloudmate.php "trustpilot" (a page can pass $rating / $reviewCount to override).
+--}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/testimonials.css') }}">

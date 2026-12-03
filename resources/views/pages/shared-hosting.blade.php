@@ -1,5 +1,27 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Shared Hosting
+| URL:  /shared-hosting   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... config/cloudmate.php "plans.shared"; checkout links "shared_hosting_checkout_urls"
+|   Section text ......... config/pages.php "shared" (ribbons, features, comparison rows, value strip)
+|   Plan finder .......... components/sig-site-fit.blade.php
+|   Hero price ........... components/hero-price.blade.php
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/shared-hosting.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/pricing.js (Monthly / Yearly toggle)
+--}}
+
 @section('title', 'Shared Hosting in India | LiteSpeed & cPanel | CloudMate')
 @section('meta_description', 'Fast, secure shared hosting in India with LiteSpeed, cPanel, free SSL, DDoS protection and 24/7 expert support. Compare plans for one website or many.')
 

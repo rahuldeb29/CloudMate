@@ -50,7 +50,14 @@ return [
         'parent' => 'LHY Technologies',
         'parent_url' => 'https://lhytechnologies.com/',
         'since' => 2020,
-        'address' => ['31-A Govindpuri-H, Swej Farm', 'Jaipur 302019', 'Rajasthan, India'],
+        'address' => ['Floor 3, 313, Okay Plus, Sunder Singh Bhandari Nagar', 'Ganesh Nagar, Big Benn, Jaipur', 'Jaipur Nagar Nigam Area, Rajasthan 302019'],
+        // Office pin on Google Maps (LHY Technologies): the contact page map and its directions link.
+        'map' => [
+            'query' => 'LHY Technologies, Okay Plus, Sunder Singh Bhandari Nagar, Jaipur 302019',
+            'lat' => 26.8912013,
+            'lng' => 75.7726238,
+            'place_url' => 'https://www.google.com/maps/place/LHY+Technologies/@26.8912013,75.7726238,17z/data=!4m6!3m5!1s0x396db54f132fdc6d:0xef82ef2948b114f9!8m2!3d26.8912013!4d75.7726238!16s%2Fg%2F11t2cnr_gj',
+        ],
         'office_hours' => 'Monday to Friday, 10:00 AM to 5:00 PM IST',
         'ticket_hours' => '24x7, 365 days',
         'linkedin' => 'https://www.linkedin.com/company/cloudmate-softwares/',

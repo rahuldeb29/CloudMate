@@ -1,5 +1,27 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: SSL Certificates
+| URL:  /ssl-certificates   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Featured certificates  config/cloudmate.php "ssl"
+|   Full catalogue ....... config/cloudmate.php "ssl_catalogue"
+|   Section text ......... config/pages.php "ssl"
+|   Certificate finder ... components/sig-ssl-finder.blade.php
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/ssl-catalogue.js (filter, search and sort the catalogue)
+--}}
+
 @section('title', 'SSL Certificates India | DV, OV, EV & Wildcard SSL | CloudMate')
 @section('meta_description', 'Buy SSL certificates in India from CloudMate. Comodo, Sectigo, DigiCert, GeoTrust and Thawte DV, Wildcard, OV and EV SSL from ₹723.94/year with expert support.')
 

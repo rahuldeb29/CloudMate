@@ -1,5 +1,26 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: VPS Hosting
+| URL:  /vps-hosting   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... config/cloudmate.php "plans.vps"; checkout links "vps_checkout_urls"
+|   Custom VPS builder ... config/cloudmate.php "configurators.vps" (rates, store plans)
+|   Section text ......... config/pages.php "vps" (features, comparison, configurator resources)
+|
+| Shared sections used here:
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/vps-hosting.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/pricing.js (price toggle and the custom VPS builder)
+--}}
+
 @section('title', 'VPS Hosting India | High Performance Virtual Servers | CloudMate')
 
 @section('meta_description', 'Powerful VPS hosting for Indian businesses, developers and growing applications. Explore scalable virtual servers with NVMe SSD storage and full root access.')

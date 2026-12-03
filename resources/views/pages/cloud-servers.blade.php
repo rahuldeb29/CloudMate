@@ -1,5 +1,26 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Cloud Servers
+| URL:  /cloud-servers   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   Plans and prices ..... config/cloudmate.php "cloud_servers"
+|   Section text ......... config/pages.php "cloud_servers"
+|   Server builder ....... components/sig-cloud-builder.blade.php
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
+|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+--}}
+
 @section('title', 'Cloud Servers India | NVMe, 1 Gbps, DDoS Protected | CloudMate')
 @section('meta_description', 'High-performance unmanaged cloud servers from ₹944/month: NVMe SSD, DDR4 RAM, a guaranteed 1 Gbps port, 20 TB traffic, free IPv6 and DDoS protection.')
 

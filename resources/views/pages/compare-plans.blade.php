@@ -1,5 +1,23 @@
 @extends('layouts.app')
 
+{{--
+| PAGE: Compare Plans
+| URL:  /compare-plans   (routes/web.php)
+|
+| Where the content comes from (edit these, not the markup, to change text or prices):
+|   All plans ............ config/cloudmate.php "plans"
+|   Section text ......... config/pages.php "compare"
+|
+| Shared sections used here:
+|   Bento card grid ...... components/bento-grid.blade.php
+|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+|
+| Styles:  public/assets/css/company.css, ssl-domains.css  (+ tokens.css and styles.css on every page)
+| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script:  public/assets/js/plan-finder.js ("What are you building?" finder)
+--}}
+
 @section('title', 'Compare Hosting Plans | Shared, Cloud, VPS, Dedicated | CloudMate')
 @section('meta_description', 'Compare CloudMate shared, WordPress, cloud, VPS, dedicated and reseller hosting side by side. See starting prices, resources and control, and find the right plan.')
 
