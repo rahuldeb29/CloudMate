@@ -7,6 +7,8 @@
 | Content
 |   name          Plan name.
 |   description   One or two lines under the name.
+|   locations     Server locations shown as flags under the description:
+|                 [['india', 'India'], ...] = [file in public/assets/images/flags, name].
 |   icon          Font Awesome class ("fa-solid fa-server"), or
 |   iconHtml      raw SVG markup instead (VPS page). Neither: no icon.
 |   ribbon        Text in the coloured band on top (optional). Cards without one keep an
@@ -30,6 +32,8 @@
 |
 | Button
 |   url, cta ("Order Now"), ctaLabel (aria-label), selectPlan (true: data-select-plan event)
+|   inStock       false: the card is shown greyed out with an "Out of stock" pill, and the
+|                 button is replaced by a disabled "Currently unavailable" (no link).
 |
 | Features
 |   groups        ['Top Features' => [...], 'Hosting Essentials' => [...]], or
@@ -77,7 +81,8 @@
     };
 @endphp
 
-<article @class(['cm-plan-card', 'cm-scene-card', 'is-popular' => $popular, $class ?? null])
+@php $inStock = $inStock ?? true; @endphp
+<article @class(['cm-plan-card', 'cm-scene-card', 'is-popular' => $popular && $inStock, 'is-sold-out' => ! $inStock, $class ?? null])
     @if ($tone) data-tone="{{ $tone }}" @endif
     @if (isset($key)) data-plan-card="{{ $key }}" @endif
     @if ($hasToggle)
@@ -107,6 +112,18 @@
             <p class="cm-plan-description">{{ $description }}</p>
         @endif
 
+        @if (! empty($locations))
+            <ul class="cm-plan-locations" aria-label="Server locations">
+                @foreach ($locations as [$flag, $place])
+                    <li>
+                        <img src="{{ asset('assets/images/flags/' . $flag . '.svg') }}" alt="" width="18" height="18"
+                            loading="lazy" decoding="async">
+                        <span>{{ $place }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
+
         <div class="cm-plan-price">
             @if ($price === null || $price === '')
                 <span class="cm-plan-amount is-text">{{ $priceText ?? 'Custom' }}</span>
@@ -121,8 +138,11 @@
             @endif
         </div>
 
-        @if ($billing || ! empty($tag) || ! empty($saving))
+        @if ($billing || ! empty($tag) || ! empty($saving) || ! $inStock)
             <div class="cm-plan-meta">
+                @unless ($inStock)
+                    <span class="cm-plan-pill is-sold-out">Out of stock</span>
+                @endunless
                 @if ($billing)
                     <span @class(['cm-plan-pill', 'is-yearly' => ! empty($billingYearly)])
                         data-plan-billing{{ $billingMode === 'label' ? '=label' : '' }}>{{ $billing }}</span>
@@ -136,6 +156,9 @@
             </div>
         @endif
 
+        @if (! $inStock)
+            <span class="cm-plan-cta is-disabled" aria-disabled="true">Currently unavailable</span>
+        @else
         <a href="{{ $url }}" class="cm-plan-cta"
             @if ($checkout) data-plan-checkout @endif
             @if (! empty($selectPlan) && isset($key)) data-select-plan="{{ $key }}" @endif
@@ -144,6 +167,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </a>
+        @endif
 
         @if (collect($groups)->flatten()->isNotEmpty())
             <div class="cm-plan-divider"></div>

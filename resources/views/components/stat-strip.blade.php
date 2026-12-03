@@ -62,8 +62,9 @@
             $p = config('cloudmate.plans.vps');
             $stats = [
                 [$inr($minOf($p, fn ($x) => (float) $x['price'])), 'Starting price', 'a month'],
-                [$maxOf($p, fn ($x) => $num($x['ram'])) . ' GB', 'RAM', 'on the largest plan'],
-                [$maxOf($p, fn ($x) => $num($x['storage'])) . ' GB', 'Storage', 'on the largest plan'],
+                // RAM is "512 MB" on the smallest plan, so count MB as a fraction of a GB
+                [$maxOf($p, fn ($x) => str_contains($x['ram'], 'MB') ? $num($x['ram']) / 1024 : $num($x['ram'])) . ' GB', 'RAM', 'on the largest plan'],
+                [$maxOf($p, fn ($x) => $num($x['storage'])) . ' GB', 'SSD storage', 'on the largest plan'],
                 ['Root', 'Full access', 'on every VPS'],
             ];
             break;
@@ -114,7 +115,8 @@
         case 'windows-hosting':
         case 'colocation':
             $page = config('products.' . $route);
-            $from = $minOf($page['plans'], fn ($x) => (float) $x['price']);
+            // "Starting price" counts only plans that can be ordered now
+            $from = $minOf(array_filter($page['plans'], fn ($x) => $x['in_stock'] ?? true), fn ($x) => (float) $x['price']);
             $stats = [
                 [$inr($from, $decimals($from)), 'Starting price', 'a ' . ltrim($page['plans'][0]['period'] ?? '/month', '/')],
                 [count($page['plans']), 'Plans', 'to choose from'],

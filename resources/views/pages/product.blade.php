@@ -55,7 +55,8 @@
 @endisset
 
 @push('seo')
-    @include('components.schema-offers', ['name' => $page['name'], 'prices' => array_column($page['plans'], 'price')])
+    {{-- Only plans that can be ordered count for the price range --}}
+    @include('components.schema-offers', ['name' => $page['name'], 'prices' => array_column(array_filter($page['plans'], fn ($p) => $p['in_stock'] ?? true), 'price')])
 @endpush
 
 @section('content')
@@ -125,10 +126,12 @@
                             'name' => $plan['name'],
                             'icon' => $plan['icon'],
                             'description' => $plan['text'],
+                            'locations' => $plan['locations'] ?? $page['locations'] ?? null,
                             'price' => $inr($plan['price']),
                             'period' => $plan['period'] ?? '/month',
                             'tag' => $plan['tag'],
                             'url' => $plan['url'] ?? route('contact'),
+                            'inStock' => $plan['in_stock'] ?? true,
                             'cta' => $plan['cta'] ?? 'Order Now',
                             'accent' => $accents[$loop->index % 4],
                             'features' => $plan['features'],
@@ -182,13 +185,27 @@
                             </thead>
                             <tbody>
                                 @foreach ($page['plans'] as $plan)
-                                    <tr @class(['is-popular' => $plan['name'] === $design['popular']])>
-                                        <th scope="row">{{ $plan['name'] }}</th>
+                                    <tr @class(['is-popular' => $plan['name'] === $design['popular'], 'is-sold-out' => ! ($plan['in_stock'] ?? true)])>
+                                        <th scope="row">
+                                            <span class="cmpp-plan-name">
+                                                @foreach ($plan['locations'] ?? $page['locations'] ?? [] as [$flag, $place])
+                                                    <img src="{{ asset('assets/images/flags/' . $flag . '.svg') }}" alt="{{ $place }}" title="{{ $place }}"
+                                                        width="18" height="18" loading="lazy" decoding="async">
+                                                @endforeach
+                                                {{ $plan['name'] }}
+                                            </span>
+                                        </th>
                                         @foreach ($page['rows'] as $row)
                                             <td>{{ preg_replace($row[3] ?? '/^$/', '', $plan['features'][$row[2]]) }}</td>
                                         @endforeach
                                         <td><strong>{{ $inr($plan['price']) }}</strong></td>
-                                        <td><a class="cmds-table-order" href="{{ $plan['url'] ?? route('contact') }}" aria-label="Order {{ $plan['name'] }}">Order <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></td>
+                                        <td>
+                                            @if ($plan['in_stock'] ?? true)
+                                                <a class="cmds-table-order" href="{{ $plan['url'] ?? route('contact') }}" aria-label="Order {{ $plan['name'] }}">Order <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                            @else
+                                                <span class="cmpp-sold-out">Out of stock</span>
+                                            @endif
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

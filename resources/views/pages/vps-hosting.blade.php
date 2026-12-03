@@ -5,7 +5,9 @@
 | URL:  /vps-hosting   (routes/web.php)
 |
 | Where the content comes from (edit these, not the markup, to change text or prices):
-|   Plans and prices ..... config/cloudmate.php "plans.vps"; checkout links "vps_checkout_urls"
+|   Plans and prices ..... config/cloudmate.php "plans.vps" (the RG-VPS plans from cloudmate.in/vps)
+|   Order links .......... config/cloudmate.php "vps_order_url" + each plan's pid
+|   Location flags ....... config/cloudmate.php "vps_locations" (images: public/assets/images/flags)
 |   Custom VPS builder ... config/cloudmate.php "configurators.vps" (rates, store plans)
 |   Section text ......... config/pages.php "vps" (features, comparison, configurator resources)
 |
@@ -23,7 +25,7 @@
 
 @section('title', 'VPS Hosting India | High Performance Virtual Servers | CloudMate')
 
-@section('meta_description', 'Powerful VPS hosting for Indian businesses, developers and growing applications. Explore scalable virtual servers with NVMe SSD storage and full root access.')
+@section('meta_description', 'Powerful VPS hosting for Indian businesses, developers and growing applications. Self-managed SSD virtual servers in the UK and France from ₹472/month incl. GST, with full root access, free IPv6 and DDoS protection.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/vps-hosting.css') }}">
@@ -38,20 +40,23 @@
     // ── Page data ────────────────────────────────────────────────────────────────
     // Everything you are likely to edit lives here; the markup below only loops over it.
 
-    // Illustrative plans: confirm pricing and specs before publishing.
-    // 'price' = monthly, 'yearly_price' = per-month rate when billed yearly.
-    $plans = config('cloudmate.plans.vps');
-
-    // Checkout link per plan and billing period. An empty link until
-    // cloudmate.vps_checkout_urls.{plan}.{monthly|yearly} is configured.
-    $checkoutUrl = fn(array $plan, string $billing): string => config('cloudmate.vps_checkout_urls.' . $plan['key'] . '.' . $billing)
-        ?: '#';
+    // The RG-VPS plans sold in the store (config/cloudmate.php "plans.vps").
+    // Prices are monthly incl. GST; the billing period is picked in the cart.
+    $locations = config('cloudmate.vps_locations');
+    $inr = fn(float $n): string => '₹' . number_format($n, fmod($n, 1.0) ? 2 : 0);
 
     $plans = array_map(fn(array $plan): array => $plan + [
-        'monthly_url' => $checkoutUrl($plan, 'monthly'),
-        'yearly_url' => $checkoutUrl($plan, 'yearly'),
-        'features' => [$plan['cpu'], $plan['ram'] . ' RAM', $plan['storage'] . ' NVMe SSD Storage', $plan['bandwidth'] . ' Bandwidth', 'Full Root Access'],
-    ], $plans);
+        'url' => config('cloudmate.vps_order_url') . $plan['pid'],
+        'features' => [
+            $plan['cpu'] . ' @ 3.0 GHz',
+            $plan['ram'] . ' DDR4 RAM',
+            $plan['storage'] . ' SSD storage',
+            $plan['uplink'] . ' uplink',
+            $plan['traffic'] . ($plan['traffic'] === 'Unmetered' ? ' traffic' : ' traffic a month'),
+            '1 IPv4 (up to 32) + free IPv6',
+            'Full root access',
+        ],
+    ], config('cloudmate.plans.vps'));
 
     // Renders an image only when the file exists; the layout simply collapses without it.
     $image = fn(string $file, string $alt, bool $priority = false): string => file_exists(public_path('assets/images/' . $file))
@@ -159,24 +164,13 @@
         {{-- At a glance (redesign, components/stat-strip.blade.php) --}}
         @include('components.stat-strip')
 
-        {{-- ── Pricing ──
-        pricing.js swaps prices and links using the data-* attributes on each card. --}}
+        {{-- ── Pricing: the 8 RG-VPS plans, each with its store order link and location flags ── --}}
         <section class="cmvps-section cmvps-pricing" id="cmvps-plans" aria-labelledby="cmvps-pricing-title">
             <div class="cmvps-container">
                 <header class="cmvps-heading cmvps-heading-center">
                     <h2 id="cmvps-pricing-title">Choose the perfect VPS for your needs.</h2>
-                    <p>High-performance virtual servers with dedicated resources and full control.</p>
+                    <p>Self-managed SSD servers with full root access, hosted in the United Kingdom and France.</p>
                 </header>
-
-                <div class="cmvps-billing-wrapper">
-                    <div class="cmvps-billing-toggle" role="group" aria-label="Billing period">
-                        <button type="button" class="cmvps-billing-option is-active" data-billing-option="monthly"
-                            aria-pressed="true">Monthly</button>
-                        <button type="button" class="cmvps-billing-option" data-billing-option="yearly"
-                            aria-pressed="false">Yearly</button>
-                        <span class="cmvps-saving-badge">Save 20%</span>
-                    </div>
-                </div>
 
                 <div class="cm-plan-grid" style="--plan-cols: {{ min(count($plans), 4) }}">
                     @foreach ($plans as $plan)
@@ -187,28 +181,22 @@
                             'iconHtml' => $icon($plan['icon']),
                             'ribbon' => $plan['ribbon'],
                             'popular' => $plan['popular'],
-                            'tone' => [null, null, 'purple', 'green'][$loop->index] ?? null,
                             'scene' => 'server',
-                            'price' => '₹' . number_format($plan['price']),
-                            'billing' => 'Billed Monthly',
-                            'monthly' => $plan['price'],
-                            'yearly' => $plan['yearly_price'],
-                            'monthlyUrl' => $plan['monthly_url'],
-                            'yearlyUrl' => $plan['yearly_url'],
-                            'cta' => 'Choose ' . str_replace('VPS ', '', $plan['name']),
-                            'groups' => ['Top Features' => $plan['features']],
+                            'locations' => $locations,
+                            'price' => $inr($plan['price']),
+                            'tag' => 'Incl. 18% GST',
+                            'url' => $plan['url'],
+                            'cta' => 'Order ' . $plan['name'],
+                            'groups' => ['What you get' => $plan['features']],
                         ])
                     @endforeach
                 </div>
 
                 <p class="cmvps-tax-note">
                     {!! $icon('info') !!}
-                    <span>Taxes and billing terms are confirmed at checkout.</span>
+                    <span>Prices are per month and include 18% GST for Indian customers. Choose monthly or longer billing in the cart.</span>
                 </p>
 
-                <span class="cmvps-sr-only" aria-live="polite" data-billing-announce
-                    data-text-monthly="Monthly billing selected. All VPS prices updated."
-                    data-text-yearly="Yearly billing selected. All VPS prices updated."></span>
             </div>
         </section>
 
@@ -448,10 +436,7 @@
                                         <th scope="col" class="{{ $plan['popular'] ? 'cmvps-recommended-column' : '' }}">
                                             @if ($plan['popular'])<span class="cmvps-table-badge">Recommended</span>@endif
                                             <strong>{{ $plan['name'] }}</strong>
-                                            <small
-                                                data-compare-price="{{ $plan['key'] }}" data-suffix="/mo"
-                                                data-title-monthly="Billed monthly"
-                                                data-title-yearly="Monthly equivalent, billed yearly">₹{{ number_format($plan['price']) }}/mo</small>
+                                            <small>{{ $inr($plan['price']) }}/mo</small>
                                         </th>
                                     @endforeach
                                 </tr>
@@ -464,9 +449,17 @@
                                             <div class="cmvps-table-feature">{!! $icon($name) !!}<span>{{ $label }}</span></div>
                                         </th>
                                         @foreach ($plans as $plan)
-                                            @php $value = is_string($source) ? $plan[$source] : $source; @endphp
+                                            {{-- A plan field name shows that field; any other text or true/false shows as given --}}
+                                            @php $value = is_string($source) && array_key_exists($source, $plan) ? $plan[$source] : $source; @endphp
                                             <td class="{{ $plan['popular'] ? 'cmvps-recommended-column' : '' }}">
-                                                @if ($value === true)
+                                                @if ($source === 'locations')
+                                                    <span class="cmvps-table-flags">
+                                                        @foreach ($locations as [$flag, $place])
+                                                            <img src="{{ asset('assets/images/flags/' . $flag . '.svg') }}" alt="{{ $place }}" title="{{ $place }}"
+                                                                width="20" height="20" loading="lazy" decoding="async">
+                                                        @endforeach
+                                                    </span>
+                                                @elseif ($value === true)
                                                     <span class="cmvps-table-check" role="img"
                                                         aria-label="Included">{!! $icon('check') !!}</span>
                                                 @elseif ($value === false)
@@ -486,10 +479,10 @@
                                     <th scope="row">Choose your plan</th>
                                     @foreach ($plans as $plan)
                                         <td class="{{ $plan['popular'] ? 'cmvps-recommended-column' : '' }}">
-                                            <a href="{{ $plan['monthly_url'] }}"
+                                            <a href="{{ $plan['url'] }}"
                                                 class="cmvps-table-button {{ $plan['popular'] ? 'is-primary' : '' }}"
-                                                data-compare-checkout="{{ $plan['key'] }}">
-                                                Get Started {!! $icon('arrow') !!}
+                                                aria-label="Order {{ $plan['name'] }}">
+                                                Order {!! $icon('arrow') !!}
                                             </a>
                                         </td>
                                     @endforeach

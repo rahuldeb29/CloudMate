@@ -14,7 +14,8 @@
 $store = 'https://host.cloudmate.in/index.php/store/';
 $cart = 'https://host.cloudmate.in/cart.php?a=add&pid=';
 
-// [name, vCore, RAM, storage, uplink, traffic, price incl. 18% GST, store slug, who it suits]
+// [name, vCore, RAM, storage, uplink, traffic, price incl. 18% GST, store slug, who it suits, in stock]
+// The last value is optional: false shows the plan as "Out of stock" with no Order button.
 $vpsIndia = array_map(
     fn (array $p): array => [
         'name' => $p[0],
@@ -24,8 +25,13 @@ $vpsIndia = array_map(
         'tag' => 'Self-managed',
         'features' => ["{$p[1]} vCore @ 3.0 GHz", "{$p[2]} DDR4 RAM", "{$p[3]} SSD storage", "{$p[4]} uplink", "{$p[5]} traffic a month", '1 IPv4 + free IPv6'],
         'url' => $store . 'd1-vpsbharat-datacenter/' . $p[7],
+        'in_stock' => $p[9] ?? true,
     ],
     [
+        // gpc.nano01: the store page says "Out of Stock" (checked 3 Dec 2026), so it is shown
+        // without an Order button. When it can be ordered again, delete the final false.
+        // (www.cloudmate.in links it to the store slug "gpcmicro".)
+        ['gpc.nano01', 1, '1 GB', '10 GB', '100 Mbps', '100 GB', 424.80, 'gpcmicro', 'For learning, testing and tiny sites.', false],
         ['gpc.nano02', 1, '2 GB', '20 GB', '100 Mbps', '500 GB', 566.40, 'gpcnano02', 'For testing, small sites and tools.'],
         ['gpc.micro01', 2, '2 GB', '40 GB', '100 Mbps', '1 TB', 755.20, 'gpcmicro01', 'For a small website or app.'],
         ['gpc.micro02', 2, '4 GB', '40 GB', '250 Mbps', '2 TB', 1416, 'gpcmicro02', 'For growing websites and stores.'],
@@ -254,9 +260,11 @@ return [
             'specs' => [['fa-solid fa-microchip', '4 vCore @ 3.0 GHz'], ['fa-solid fa-memory', '8 GB DDR4'], ['fa-solid fa-hard-drive', '80 GB SSD'], ['fa-solid fa-network-wired', '250 Mbps uplink'], ['fa-solid fa-right-left', '5 TB traffic'], ['fa-solid fa-globe', 'Free IPv6']],
             'foot' => [['fa-solid fa-circle', 'Running'], ['fa-solid fa-location-dot', 'India']],
         ],
+        // Server location, shown as a flag on each plan (public/assets/images/flags/india.svg)
+        'locations' => [['india', 'India']],
         'plans_eyebrow' => 'VPS India plans',
         'plans_heading' => 'Choose your VPS.',
-        'plans_text' => 'Eight general purpose plans. Choose your operating system, IP addresses and billing period at checkout.',
+        'plans_text' => 'General purpose plans from 1 to 16 vCores. Choose your operating system, IP addresses and billing period at checkout.',
         'plans' => $vpsIndia,
         'rows' => [['fa-solid fa-microchip', 'CPU', 0, '/ @ 3.0 GHz/'], ['fa-solid fa-memory', 'Memory', 1, '/ DDR4 RAM/'], ['fa-solid fa-hard-drive', 'SSD', 2, '/ SSD storage/'], ['fa-solid fa-network-wired', 'Uplink', 3, '/ uplink/'], ['fa-solid fa-right-left', 'Traffic', 4, '/ traffic( a month)?/']],
         'note' => 'Prices are per month, billed monthly, and include 18% GST for Indian customers.',

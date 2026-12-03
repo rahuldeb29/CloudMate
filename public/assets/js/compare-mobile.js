@@ -179,7 +179,7 @@
                     if (c.span > 1) return;
                     var label = labels[c.col];
                     // The first cell is the card's title; a button cell needs no label
-                    if (c.col === 0 || !label || c.cell.querySelector("a, button")) {
+                    if (c.col === 0 || !label || c.cell.querySelector("a, button, .cmpp-sold-out")) {
                         c.cell.classList.add(c.col === 0 ? "cm-list-title" : "cm-list-action");
                     } else {
                         c.cell.setAttribute("data-label", label);

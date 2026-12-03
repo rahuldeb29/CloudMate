@@ -277,12 +277,25 @@ return [
             ],
         ],
 
-        // VPS hosting page. Checkout links come from vps_checkout_urls below.
+        /*
+        | VPS hosting page: the self-managed "Regular" plans from www.cloudmate.in/vps,
+        | checked against the client-area store (host.cloudmate.in) on 3 Dec 2026.
+        | price = rupees a month, including 18% GST for Indian customers.
+        | pid = client-area product id; the Order button opens cart.php?a=add&pid=<pid>
+        |       (see vps_order_url below). The billing period is chosen in the cart.
+        | Where the live page and the store differ, the store's figure is used
+        | (RG-VPS5 traffic: the store says Unmetered).
+        | Server locations (flags on the cards and in the table): vps_locations below.
+        */
         'vps' => [
-            ['key' => 'starter', 'name' => 'VPS Starter', 'icon' => 'layers', 'popular' => false, 'ribbon' => '', 'description' => 'Ideal for small projects and testing.', 'price' => 499, 'yearly_price' => 399.20, 'cpu' => '1 vCPU', 'ram' => '2 GB', 'storage' => '50 GB', 'bandwidth' => '1 TB'],
-            ['key' => 'business', 'name' => 'VPS Business', 'icon' => 'layers', 'popular' => true, 'ribbon' => 'MOST POPULAR', 'description' => 'A perfect fit for growing businesses.', 'price' => 899, 'yearly_price' => 719.20, 'cpu' => '2 vCPU', 'ram' => '4 GB', 'storage' => '100 GB', 'bandwidth' => '2 TB'],
-            ['key' => 'pro', 'name' => 'VPS Pro', 'icon' => 'server', 'popular' => false, 'ribbon' => 'HIGH PERFORMANCE', 'description' => 'For high-traffic sites and applications.', 'price' => 1699, 'yearly_price' => 1359.20, 'cpu' => '4 vCPU', 'ram' => '8 GB', 'storage' => '200 GB', 'bandwidth' => '4 TB'],
-            ['key' => 'elite', 'name' => 'VPS Elite', 'icon' => 'server', 'popular' => false, 'ribbon' => 'BUILT FOR SCALE', 'description' => 'Maximum resources for demanding workloads.', 'price' => 3299, 'yearly_price' => 2639.20, 'cpu' => '8 vCPU', 'ram' => '16 GB', 'storage' => '400 GB', 'bandwidth' => '8 TB'],
+            ['key' => 'rg-vps1', 'name' => 'RG-VPS1', 'pid' => 302, 'icon' => 'layers', 'popular' => false, 'ribbon' => '', 'description' => 'Test instance for learning and trying ideas out.', 'price' => 472.00, 'cpu' => '1 vCore', 'ram' => '512 MB', 'storage' => '10 GB', 'uplink' => '50 Mbps', 'traffic' => '1 TB'],
+            ['key' => 'rg-vps2', 'name' => 'RG-VPS2', 'pid' => 303, 'icon' => 'layers', 'popular' => false, 'ribbon' => '', 'description' => 'For a small website, bot or tool.', 'price' => 566.40, 'cpu' => '1 vCore', 'ram' => '1 GB', 'storage' => '20 GB', 'uplink' => '100 Mbps', 'traffic' => '2 TB'],
+            ['key' => 'rg-vps3', 'name' => 'RG-VPS3', 'pid' => 304, 'icon' => 'layers', 'popular' => false, 'ribbon' => '', 'description' => 'More memory, less disk, same price.', 'price' => 566.40, 'cpu' => '1 vCore', 'ram' => '2 GB', 'storage' => '10 GB', 'uplink' => '100 Mbps', 'traffic' => '2 TB'],
+            ['key' => 'rg-vps4', 'name' => 'RG-VPS4', 'pid' => 305, 'icon' => 'layers', 'popular' => true, 'ribbon' => 'RECOMMENDED', 'description' => 'For growing websites and online stores.', 'price' => 944.00, 'cpu' => '2 vCore', 'ram' => '4 GB', 'storage' => '40 GB', 'uplink' => '250 Mbps', 'traffic' => '5 TB'],
+            ['key' => 'rg-vps5', 'name' => 'RG-VPS5', 'pid' => 306, 'icon' => 'server', 'popular' => false, 'ribbon' => '', 'description' => 'For busy stores, apps and databases.', 'price' => 1510.40, 'cpu' => '4 vCore', 'ram' => '8 GB', 'storage' => '80 GB', 'uplink' => '500 Mbps', 'traffic' => 'Unmetered'],
+            ['key' => 'rg-vps6', 'name' => 'RG-VPS6', 'pid' => 307, 'icon' => 'server', 'popular' => false, 'ribbon' => '', 'description' => 'For memory-hungry applications.', 'price' => 2265.60, 'cpu' => '4 vCore', 'ram' => '16 GB', 'storage' => '160 GB', 'uplink' => '1 Gbps', 'traffic' => 'Unmetered'],
+            ['key' => 'rg-vps7', 'name' => 'RG-VPS7', 'pid' => 308, 'icon' => 'server', 'popular' => false, 'ribbon' => '', 'description' => 'For CPU-heavy workloads and builds.', 'price' => 3020.80, 'cpu' => '8 vCore', 'ram' => '16 GB', 'storage' => '320 GB', 'uplink' => '1 Gbps', 'traffic' => 'Unmetered'],
+            ['key' => 'rg-vps8', 'name' => 'RG-VPS8', 'pid' => 309, 'icon' => 'server', 'popular' => false, 'ribbon' => '', 'description' => 'For the heaviest workloads.', 'price' => 6041.60, 'cpu' => '8 vCore', 'ram' => '32 GB', 'storage' => '640 GB', 'uplink' => '2 Gbps', 'traffic' => 'Unmetered'],
         ],
 
         // Reseller hosting page: R1-R4 from www.cloudmate.in/reseller-hosting.
@@ -477,12 +490,12 @@ return [
         'review_count' => 28,
     ],
 
-    /*
-    | VPS checkout links per plan key and billing period, for example:
-    |     'starter' => ['monthly' => 'https://...', 'yearly' => 'https://...'],
-    | Plans without a link fall back to an enquiry email.
-    */
-    'vps_checkout_urls' => [],
+    // VPS hosting page: order link for a plan's pid (plans.vps above), as on www.cloudmate.in/vps.
+    'vps_order_url' => 'https://host.cloudmate.in/cart.php?a=add&pid=',
+
+    // Where the VPS plans run, shown as flags: [flag file in public/assets/images/flags, name].
+    // cloudmate.in shows these two for every Regular VPS plan.
+    'vps_locations' => [['united-kingdom', 'United Kingdom'], ['france', 'France']],
 
     // Order links for the reseller and cloud hosting pages (client-area products from the live site).
     // The billing period is chosen in the client-area cart, so monthly and yearly use the same link.

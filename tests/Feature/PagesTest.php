@@ -62,6 +62,11 @@ class PagesTest extends TestCase
 
             foreach ($page['plans'] as $plan) {
                 $this->assertStringContainsString('<h3 class="cm-plan-name">' . e($plan['name']) . '</h3>', $html);
+                // An out-of-stock plan has no order link, only an "Out of stock" note
+                if (! ($plan['in_stock'] ?? true)) {
+                    $this->assertStringNotContainsString('href="' . e($plan['url']) . '"', $html, $plan['name']);
+                    continue;
+                }
                 $this->assertStringContainsString('href="' . e($plan['url'] ?? route('contact')) . '"', $html, $plan['name']);
 
                 if ($plan['url']) {

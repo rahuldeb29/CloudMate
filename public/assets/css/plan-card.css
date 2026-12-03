@@ -333,6 +333,64 @@
     transform: translateX(3px);
 }
 
+/* ---------- Out of stock (inStock => false) ---------- */
+
+.cm-plan-card.is-sold-out {
+    background: var(--gray-50, #f7f9fc);
+}
+
+.cm-plan-card.is-sold-out :is(.cm-plan-price, .cm-plan-features) {
+    opacity: 0.55;
+}
+
+.cm-plan-pill.is-sold-out {
+    border-color: #f3d6d6;
+    background: #fdf1f1;
+    color: #a12b2b;
+}
+
+.cm-plan-cta.is-disabled,
+.cm-plan-cta.is-disabled:hover {
+    border-color: var(--gray-100);
+    background: var(--gray-100);
+    color: var(--brand-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ---------- Server locations (flags) ---------- */
+
+.cm-plan-locations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cm-plan-locations li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 4px;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--gray-700, #3b4a60);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.cm-plan-locations img {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(16, 32, 61, 0.1);
+}
+
 /* ---------- Features ---------- */
 
 .cm-plan-divider {

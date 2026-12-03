@@ -250,7 +250,7 @@ return [
         'comparison_rows' => [
             ['icon' => 'fa-solid fa-microchip', 'label' => 'vCPU', 'key' => 'cpu', 'unit' => ' vCPU'],
             ['icon' => 'fa-solid fa-memory', 'label' => 'RAM', 'key' => 'ram', 'unit' => ' GB'],
-            ['icon' => 'fa-solid fa-database', 'label' => 'NVMe SSD Storage', 'key' => 'storage', 'unit' => ' GB'],
+            ['icon' => 'fa-solid fa-database', 'label' => 'SSD Storage', 'key' => 'storage', 'unit' => ' GB'],
             ['icon' => 'fa-solid fa-network-wired', 'label' => 'Bandwidth', 'key' => 'bandwidth', 'unit' => ' TB'],
         ],
     ],
@@ -258,18 +258,18 @@ return [
     // VPS hosting page
     'vps' => [
         'hero_highlights' => [
-            ['cpu', 'NVMe SSD', 'Blazing-fast storage'],
+            ['cpu', 'SSD Storage', '560 MB/s disk speed'],
             ['sliders', 'Full Root Access', 'Complete control'],
             ['layers', 'Scalable Resources', 'Upgrade as you grow'],
             ['headset', '24/7 Support', 'Expert assistance'],
         ],
         'trust_points' => [['bolt', 'High Performance'], ['shield', 'Secure & Reliable'], ['scale', 'Flexible & Scalable'], ['headset', 'India-based Support']],
         'features' => [
-            ['bolt', 'NVMe SSD Storage', 'Ultra-fast storage designed for responsive applications and better performance.'],
+            ['bolt', 'SSD Storage', 'Fast SSD storage (560 MB/s) and DDR4 memory on every plan, for responsive sites and apps.'],
             ['terminal', 'Full Root Access', 'Complete control to install, configure and run your own applications.'],
             ['shield', 'Built-in Security', 'Help protect your infrastructure with network-level security and firewall controls.'],
             ['layers', 'Scalable Resources', 'Upgrade CPU, RAM and storage as your business and workloads grow.'],
-            ['database', 'Snapshots & Backups', 'Protect your important data and simplify recovery when needed.'],
+            ['network', 'IPv4 and Free IPv6', 'One IPv4 address, upgradable up to 32, plus a free IPv6 subnet on every VPS.'],
             ['headset', 'Expert Support', 'Get assistance from our technical support team whenever you need it.'],
         ],
         'use_cases' => [
@@ -278,16 +278,20 @@ return [
             ['code', 'Developers & Agencies', 'A flexible environment for development, staging and application deployment.'],
             ['users', 'Hosting Agencies', 'Run and manage multiple client projects on isolated virtual servers.'],
         ],
-        // Comparison rows: [icon, label, plan field to show | true for "included"].
+        // Comparison rows: [icon, label, value]. Value: a plan field (cpu, ram, storage, uplink,
+        // traffic), 'locations' for the flags, true for "included", or text shown on every plan.
+        // Only list what every RG-VPS plan really includes (www.cloudmate.in/vps).
         'comparison' => [
-            ['cpu', 'vCPU', 'cpu'],
-            ['memory', 'RAM', 'ram'],
-            ['server', 'NVMe SSD Storage', 'storage'],
-            ['network', 'Bandwidth', 'bandwidth'],
-            ['terminal', 'Full Root Access', true],
-            ['database', 'Snapshots & Backups', true],
-            ['shield', 'DDoS Protection', true],
-            ['headset', '24/7 Support', true],
+            ['cpu', 'vCPU @ 3.0 GHz', 'cpu'],
+            ['memory', 'DDR4 RAM', 'ram'],
+            ['server', 'SSD storage', 'storage'],
+            ['network', 'Uplink', 'uplink'],
+            ['scale', 'Traffic a month', 'traffic'],
+            ['layers', 'Locations', 'locations'],
+            ['network', 'IP addresses', '1 IPv4 + IPv6'],
+            ['terminal', 'Full root access', true],
+            ['shield', 'DDoS protection', true],
+            ['headset', '24/7 ticket support', true],
         ],
         // Custom VPS configurator
         'configurator_resources' => [
@@ -844,10 +848,10 @@ return [
                 'label' => '02 / GROWING FAST',
                 'title' => 'Outgrowing shared hosting?',
                 'text' => 'Cloud and VPS hosting give you dedicated resources and room to scale as your traffic grows.',
-                'points' => ['NVMe SSD storage', 'Full root access on VPS', 'Upgrade as you grow'],
+                'points' => ['Dedicated CPU, RAM and SSD', 'Full root access on VPS', 'Upgrade as you grow'],
                 'cta' => 'See VPS Hosting',
                 'route' => 'vps-hosting',
-                'art' => ['details', 'fa-solid fa-layer-group', 'VPS Business', [['vCPU', '2'], ['RAM', '4 GB'], ['Storage', '100 GB NVMe']], 'fa-solid fa-circle-check', 'Running'],
+                'art' => ['details', 'fa-solid fa-layer-group', 'RG-VPS4', [['vCPU', '2'], ['RAM', '4 GB'], ['Storage', '40 GB SSD']], 'fa-solid fa-circle-check', 'Running'],
             ],
             [
                 'label' => '03 / MAXIMUM POWER',

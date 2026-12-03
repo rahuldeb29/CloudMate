@@ -1587,6 +1587,19 @@
     scrollbar-color: #b7cee5 #f1f5f9;
 }
 
+/* Location flags in the comparison table (config/cloudmate.php "vps_locations") */
+.cmvps-table-flags {
+    display: inline-flex;
+    gap: 6px;
+    vertical-align: middle;
+}
+.cmvps-table-flags img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(16, 32, 61, 0.1);
+}
+
 .cmvps-compare-table {
     width: 100%;
     min-width: 820px;

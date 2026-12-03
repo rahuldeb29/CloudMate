@@ -493,6 +493,36 @@
     }
 }
 
+/* A plan that can't be ordered right now (config/products.php: in stock = false) */
+.cmpp-all-table tr.is-sold-out :is(th, td):not(:last-child) {
+    color: #8a97a8;
+}
+.cmpp-sold-out {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #f3d6d6;
+    border-radius: 8px;
+    background: #fdf1f1;
+    color: #a12b2b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Plan name with its location flag in the all-plans table */
+.cmpp-plan-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.cmpp-plan-name img {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(16, 32, 61, 0.1);
+}
+
 /* =====================================================
    SELF-MANAGED VS MANAGED (Managed VPS)
    A plain comparison table on a light band: two plan
