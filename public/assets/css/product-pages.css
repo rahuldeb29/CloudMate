@@ -494,103 +494,101 @@
 }
 
 /* =====================================================
-   SELF-MANAGED VS MANAGED (Managed VPS, dark band)
-   Two plan headers, grouped rows, labelled values.
+   SELF-MANAGED VS MANAGED (Managed VPS)
+   A plain comparison table on a light band: two plan
+   headers, grouped rows, a tick, a dash or a short text
+   in each cell. The recommended (last) column has a blue
+   top edge and a very light blue tint.
 ===================================================== */
+.cmvc-section {
+    background: #f5f7fa;
+}
 .cmvc {
-    max-width: 980px;
+    max-width: 1000px;
     margin-inline: auto;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
+    border: 1px solid #e3e8ef;
+    border-radius: 16px;
     background: #fff;
     box-shadow:
-        0 0 0 6px rgba(255, 255, 255, 0.04),
-        0 40px 80px rgba(0, 0, 0, 0.4);
+        0 1px 2px rgba(16, 32, 61, 0.04),
+        0 18px 40px -26px rgba(16, 32, 61, 0.22);
     overflow: hidden;
 }
 .cmvc:focus-visible {
-    outline: 3px solid #7cc0ff;
+    outline: 3px solid rgba(8, 120, 212, 0.35);
     outline-offset: 4px;
 }
 .cmvc-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
     table-layout: fixed;
+    color: var(--brand-ink, #10203d);
     font-size: 14px;
 }
 .cmvc-col-feature {
-    width: 38%;
+    width: 40%;
 }
 .cmvc-table :is(th, td) {
-    padding: 16px 24px;
-    border-bottom: 1px solid #edf2f7;
+    padding: 15px 28px;
+    border-bottom: 1px solid #eef2f6;
     font-weight: 400;
     line-height: 1.5;
     text-align: center;
     vertical-align: middle;
 }
 .cmvc-table tbody th {
+    font-weight: 500;
     text-align: left;
 }
 
-/* Header: corner and the two plans */
+/* Header: description on the left, one column per option */
 .cmvc-table thead :is(th, td) {
-    padding: 34px 24px 28px;
-    border-bottom: 1px solid #e3ebf4;
-    vertical-align: bottom;
+    padding: 30px 28px 28px;
+    border-bottom: 1px solid #e3e8ef;
+    vertical-align: top;
 }
-.cmvc-table thead .cmvc-corner {
+.cmvc-table .cmvc-corner {
     text-align: left;
+    vertical-align: bottom;
 }
 .cmvc-corner strong {
     display: block;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
 }
 .cmvc-corner small {
     display: block;
-    margin-top: 4px;
-    color: var(--muted);
+    max-width: 260px;
+    margin-top: 6px;
+    color: var(--muted, #5b6b82);
     font-size: 13px;
-}
-.cmvc-plan {
-    position: relative;
-    background: #f8fbff;
+    line-height: 1.5;
 }
 .cmvc-plan > span {
     display: block;
 }
-.cmvc-plan > .cmvc-plan-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    margin-bottom: 14px;
-    border-radius: 13px;
-    background: #e7f2ff;
-    color: var(--blue);
-    font-size: 18px;
+.cmvc-plan-tag {
+    margin-bottom: 8px;
+    color: var(--muted, #5b6b82);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 .cmvc-plan-name {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.02em;
 }
 .cmvc-plan-who {
     margin-top: 2px;
-    color: var(--muted);
+    color: var(--muted, #5b6b82);
     font-size: 13px;
 }
 .cmvc-plan-price {
-    width: fit-content;
-    margin: 14px auto 18px;
-    padding: 6px 12px;
-    border-radius: 30px;
-    background: #eaf1f9;
-    color: var(--navy);
-    font-size: 12px;
+    margin: 14px 0 18px;
+    font-size: 13.5px;
     font-weight: 600;
 }
 .cmvc-plan-cta {
@@ -599,20 +597,22 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    max-width: 200px;
+    max-width: 210px;
     min-height: 42px;
     padding: 9px 16px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--brand-blue);
     border-radius: 10px;
-    color: var(--blue);
-    font-size: 13px;
+    background: #fff;
+    color: var(--brand-blue);
+    font-size: 13.5px;
     font-weight: 600;
+    text-decoration: none;
     transition:
         background 0.2s,
         color 0.2s;
 }
 .cmvc-plan-cta:hover {
-    background: var(--blue);
+    background: var(--brand-blue);
     color: #fff;
 }
 .cmvc-plan-cta i {
@@ -627,291 +627,81 @@
     outline-offset: 2px;
 }
 
-/* Recommended column: blue header, tinted column */
-.cmvc-table thead .cmvc-plan.is-pick {
-    border-bottom-color: transparent;
-    background:
-        radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
-        linear-gradient(160deg, #0a6fd0, #1599ed);
-    color: #fff;
+/* Recommended column */
+.cmvc-table .cmvc-plan.is-pick {
+    box-shadow: inset 0 3px var(--brand-blue);
 }
-.cmvc-plan.is-pick > .cmvc-plan-icon {
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
-}
-.cmvc-plan.is-pick .cmvc-plan-who {
-    color: rgba(255, 255, 255, 0.82);
-}
-.cmvc-plan.is-pick .cmvc-plan-price {
-    background: rgba(255, 255, 255, 0.16);
-    color: #fff;
+.cmvc-plan.is-pick .cmvc-plan-tag {
+    color: var(--brand-blue);
 }
 .cmvc-plan.is-pick .cmvc-plan-cta {
-    border-color: #fff;
-    background: #fff;
-    color: var(--blue);
+    background: var(--brand-blue);
+    color: #fff;
 }
 .cmvc-plan.is-pick .cmvc-plan-cta:hover {
-    background: #e3f0ff;
-    color: var(--blue-dark);
+    border-color: var(--brand-blue-dark);
+    background: var(--brand-blue-dark);
 }
-.cmvc-plan.is-pick .cmvc-plan-cta:focus-visible {
-    outline-color: rgba(255, 255, 255, 0.7);
-}
-.cmvc-plan > .cmvc-ribbon {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 14px;
-    border-radius: 0 0 10px 10px;
-    background: #ffc53d;
-    color: #3d2a00;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transform: translateX(-50%);
-}
-.cmvc-table td.is-pick {
-    background: #f4f9ff;
+.cmvc-table :is(th, td).is-pick {
+    background: #f7fafe;
 }
 
-/* Group label rows */
+/* Group rows */
 .cmvc-table .cmvc-group th {
-    padding: 22px 24px 10px;
-    border-bottom: 0;
-    background: #fff;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
+    padding: 12px 28px;
+    border-bottom: 1px solid #eef2f6;
+    background: #f8fafc;
+    color: var(--muted, #5b6b82);
+    font-size: 11.5px;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-align: left;
     text-transform: uppercase;
-}
-.cmvc-table tbody + tbody .cmvc-group th {
-    border-top: 1px solid #e3ebf4;
-}
-
-/* Feature names */
-.cmvc-feature {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-weight: 500;
-}
-.cmvc-feature i {
-    display: inline-grid;
-    flex: 0 0 32px;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    background: #eef5fd;
-    color: var(--blue);
-    font-size: 13px;
-}
-.cmvc-table tbody tr:not(.cmvc-group):hover :is(th, td) {
-    background: #f7faff;
-}
-.cmvc-table tbody tr:not(.cmvc-group):hover td.is-pick {
-    background: #eaf4ff;
 }
 .cmvc-table tbody:last-child tr:last-child :is(th, td) {
     border-bottom: 0;
 }
 
 /* Values */
-:is(.cmvc-yes, .cmvc-no, .cmvc-addon) {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 13px;
-    font-weight: 500;
-}
-:is(.cmvc-yes, .cmvc-no, .cmvc-addon) i {
-    display: inline-grid;
-    flex: none;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    font-size: 11px;
-}
-.cmvc-yes {
-    color: #0b7a3e;
-}
 .cmvc-yes i {
-    background: #dcf5e7;
-    color: #079e48;
-}
-.cmvc-yes.is-value {
-    color: var(--navy);
-    font-weight: 600;
+    color: var(--brand-blue);
+    font-size: 15px;
 }
 .cmvc-no {
-    color: #7d8ca1;
+    color: #a3b0c0;
 }
-.cmvc-no i {
-    background: #eef1f5;
-    color: #9aa7b8;
-}
-.cmvc-addon {
-    color: #8a5a00;
-}
-.cmvc-addon i {
-    background: #fff1d1;
-    color: #c07a00;
-}
-.cmvc-text {
-    color: var(--muted);
+.cmvc-muted {
+    color: var(--muted, #5b6b82);
     font-size: 13px;
 }
-
-/* Legend under the table */
-.cmvc-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 26px;
-    margin-top: 24px;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 13px;
-}
-.cmvc-legend > span {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Key in the empty corner cell (the legend below is for phones) */
-.cmvc-key {
-    display: grid;
-    gap: 8px;
-    margin: 18px 0 0;
-    padding: 14px 0 0;
-    border-top: 1px dashed #dbe5f0;
-    list-style: none;
-}
-.cmvc-key li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--muted);
-    font-size: 12px;
-}
-.cmvc-key :is(.cmvc-yes, .cmvc-no, .cmvc-addon) i {
-    width: 20px;
-    height: 20px;
-    font-size: 10px;
-}
-.cmvc-legend {
-    display: none;
-}
-
-/* Score and buttons along the bottom */
-.cmvc-table tfoot :is(th, td) {
-    padding: 26px 24px 30px;
-    border-top: 1px solid #e3ebf4;
-    border-bottom: 0;
-    background: #f8fbff;
-    vertical-align: top;
-}
-.cmvc-table tfoot td.is-pick {
-    background: #eef6ff;
-}
-.cmvc-table tfoot th {
-    text-align: left;
-}
-.cmvc-table tfoot th strong {
-    display: block;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-.cmvc-table tfoot th small {
-    display: block;
-    margin-top: 2px;
-    color: var(--muted);
-    font-size: 13px;
-}
-.cmvc-score {
-    display: block;
-    color: var(--muted);
-    font-size: 13px;
-}
-.cmvc-score strong {
-    color: var(--navy);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-}
-.cmvc-meter {
-    display: block;
-    max-width: 200px;
-    height: 8px;
-    margin: 8px auto 18px;
-    border-radius: 8px;
-    background: #e3ebf4;
-    overflow: hidden;
-}
-.cmvc-meter > span {
-    display: block;
-    min-width: 8px;
-    height: 100%;
-    border-radius: inherit;
-    background: #9fb3c8;
-}
-.cmvc-table td.is-pick .cmvc-meter > span {
-    background: linear-gradient(90deg, #0a6fd0, #1599ed);
-}
-.cmvc-table td.is-pick .cmvc-score strong {
-    color: var(--blue);
-}
-.cmvc-table tfoot td.is-pick .cmvc-plan-cta {
-    background: var(--blue);
-    color: #fff;
-    box-shadow: 0 10px 22px -10px rgba(8, 120, 212, 0.7);
-}
-.cmvc-table tfoot td.is-pick .cmvc-plan-cta:hover {
-    background: var(--blue-dark, #0663b0);
+.cmvc-value {
+    font-size: 13.5px;
+    font-weight: 600;
 }
 
 /* Help line under the table */
 .cmvc-help {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px 10px;
-    margin: 26px 0 0;
-    color: rgba(255, 255, 255, 0.78);
+    margin: 22px 0 0;
+    color: var(--muted, #5b6b82);
     font-size: 14px;
     text-align: center;
 }
-.cmvc-help i {
-    color: #7cc0ff;
-}
 .cmvc-help a {
-    color: #fff;
+    color: var(--brand-blue);
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: rgba(124, 192, 255, 0.6);
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 .cmvc-help a:hover {
-    text-decoration-color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 @media (max-width: 700px) {
     .cmvc {
-        border-radius: 18px;
+        border-radius: 12px;
     }
     .cmvc-table {
-        font-size: 12px;
+        font-size: 13px;
     }
     .cmvc-col-feature {
         width: 36%;
@@ -919,96 +709,37 @@
     .cmvc-table :is(th, td) {
         padding: 13px 8px;
     }
-    .cmvc-table tbody th {
-        padding-left: 14px;
-    }
     .cmvc-table thead :is(th, td) {
-        padding: 34px 8px 18px;
+        padding: 22px 8px 20px;
     }
-    .cmvc-table thead .cmvc-corner {
-        padding-left: 14px;
+    .cmvc-table :is(tbody th, .cmvc-corner, .cmvc-group th) {
+        padding-left: 16px;
     }
     .cmvc-corner strong {
-        font-size: 14px;
+        font-size: 15px;
     }
     .cmvc-corner small,
-    .cmvc-plan > .cmvc-plan-who,
-    .cmvc-feature i {
+    .cmvc-plan > .cmvc-plan-who {
         display: none;
     }
-    .cmvc-plan > .cmvc-plan-icon {
-        width: 36px;
-        height: 36px;
-        margin-bottom: 8px;
-        font-size: 14px;
+    .cmvc-plan-tag {
+        font-size: 9.5px;
+        letter-spacing: 0.05em;
     }
     .cmvc-plan-name {
-        font-size: 14px;
+        font-size: 16px;
     }
     .cmvc-plan-price {
-        margin: 8px auto 12px;
-        padding: 4px 8px;
-        border-radius: 8px;
-        font-size: 10px;
-        line-height: 1.35;
+        margin: 8px 0 12px;
+        font-size: 12px;
     }
     .cmvc-plan-cta {
-        min-height: 36px;
-        padding: 7px 8px;
-        font-size: 11px;
+        min-height: 38px;
+        padding: 7px 10px;
+        font-size: 12.5px;
     }
     .cmvc-plan-cta i {
         display: none;
-    }
-    .cmvc-plan > .cmvc-ribbon {
-        padding: 4px 8px;
-        font-size: 8px;
-    }
-    .cmvc-table .cmvc-group th {
-        padding: 18px 14px 8px;
-    }
-    .cmvc-feature {
-        gap: 0;
-    }
-    /* Icons only in the value cells; the words stay for screen readers */
-    :is(.cmvc-yes, .cmvc-no, .cmvc-addon):not(.is-value) > span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-    .cmvc-yes.is-value {
-        flex-direction: column;
-        gap: 4px;
-        font-size: 11px;
-    }
-    .cmvc-text {
-        font-size: 11px;
-    }
-    .cmvc-key {
-        display: none;
-    }
-    .cmvc-legend {
-        display: flex;
-    }
-    .cmvc-table tfoot :is(th, td) {
-        padding: 20px 8px 22px;
-    }
-    .cmvc-table tfoot th {
-        padding-left: 14px;
-    }
-    .cmvc-table tfoot th strong {
-        font-size: 13px;
-    }
-    .cmvc-table tfoot th small {
-        display: none;
-    }
-    .cmvc-score strong {
-        font-size: 20px;
-    }
-    .cmvc-meter {
-        margin-bottom: 12px;
     }
     .cmvc-help {
         font-size: 13px;

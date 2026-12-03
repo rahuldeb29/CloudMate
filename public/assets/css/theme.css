@@ -122,11 +122,27 @@
     --brand: var(--accent);
 }
 
-/* Buttons keep CloudMate blue on every page, so the call to action looks the same everywhere */
-.cm-themed :is(.cmds, .cmsh-page, .cmvps, .cmwp, .cmcloud, .cmdedi, .cmreseller, .cmbiz) :is([class*="-btn-primary"], [class*="-btn-outline"]) {
+/* Buttons keep CloudMate blue on every page, so every call to action (Order,
+   Contact Us, Talk to an Expert, Choose Plan...) and every selected toggle
+   looks the same everywhere. The family accent stays on icons, labels and
+   section backgrounds. To add a new kind of button, give its class "-btn",
+   "-button", "-cta" or "-order" and it is picked up here. */
+.cm-themed main :is(
+    a[class*="btn"], button[class*="btn"],
+    a[class*="button"], button[class*="button"],
+    a[class*="-cta"], a[class*="-order"],
+    button[aria-pressed], [data-billing-option], [class*="billing-option"]
+) {
     --blue: var(--brand-blue);
     --blue-dark: var(--brand-blue-dark);
+    --blue-soft: #e6f1fd;
     --brand: var(--brand-blue);
+    --accent: var(--brand-blue);
+    --accent-dark: var(--brand-blue-dark);
+    --accent-2: #38a6f5;
+    --accent-soft: #e6f1fd;
+    --accent-line: #cfe2f7;
+    --plan-accent: var(--brand-blue); /* "Order now" in the comparison tables */
 }
 
 /* 3. TYPE -------------------------------------------------------------------- */

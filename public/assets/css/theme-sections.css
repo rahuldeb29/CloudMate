@@ -12,6 +12,14 @@
 /* 1. SHARED PARTS ------------------------------------------------------- */
 
 .cm-sig {
+    /* Buttons and selected controls are CloudMate blue on every page;
+       the family accent stays on eyebrows and icons. */
+    --ctl: var(--brand-blue);
+    --ctl-dark: var(--brand-blue-dark);
+    --ctl-soft: #eaf3fd;
+    --ctl-line: #cfe2f7;
+    --sig-line: #e3e8ef;
+    --sig-panel: #f8fafc;
     padding: 72px 0;
     background: #fff;
     color: var(--brand-ink);
@@ -21,6 +29,11 @@
     background:
         radial-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1.2px) 0 0 / 26px 26px,
         var(--accent-tint);
+}
+/* Plain light grey band, used by the finders and builders */
+.cm-sig-soft {
+    border-block: 1px solid #edf1f6;
+    background: #f5f7fa;
 }
 .cm-sig *,
 .cm-sig *::before,
@@ -78,10 +91,12 @@
     line-height: 1.75;
 }
 .cm-sig-card {
-    border: 1px solid var(--accent-line);
-    border-radius: 24px;
+    border: 1px solid var(--sig-line);
+    border-radius: 20px;
     background: #fff;
-    box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--accent) 50%, rgba(16, 32, 61, 0.4));
+    box-shadow:
+        0 1px 2px rgba(16, 32, 61, 0.04),
+        0 18px 40px -24px rgba(16, 32, 61, 0.22);
 }
 .cm-sig-btn {
     display: inline-flex;
@@ -90,17 +105,17 @@
     gap: 10px;
     min-height: 48px;
     padding: 12px 22px;
-    border-radius: 12px;
-    background: var(--brand-blue);
+    border-radius: 10px;
+    background: var(--ctl);
     color: #fff;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 12px 24px -12px rgba(8, 120, 212, 0.7);
+    box-shadow: 0 8px 18px -10px rgba(8, 120, 212, 0.7);
     transition: background 0.2s;
 }
 .cm-sig-btn:hover {
-    background: var(--brand-blue-dark);
+    background: var(--ctl-dark);
     color: #fff;
 }
 /* Beat page-wide link colours (e.g. .cmsh-page a) */
@@ -116,7 +131,7 @@
     transform: translateX(3px);
 }
 .cm-sig :focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--accent-2) 60%, transparent);
+    outline: 3px solid rgba(8, 120, 212, 0.35);
     outline-offset: 3px;
 }
 
@@ -127,7 +142,7 @@
     height: 8px;
     margin: 14px 0 8px;
     border-radius: 8px;
-    background: linear-gradient(90deg, var(--accent) var(--fill), #e5ebf3 var(--fill));
+    background: linear-gradient(90deg, var(--ctl) var(--fill), #e5ebf3 var(--fill));
     -webkit-appearance: none;
     appearance: none;
     cursor: pointer;
@@ -137,8 +152,8 @@
     height: 24px;
     border: 4px solid #fff;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent-line), 0 4px 12px color-mix(in srgb, var(--accent) 50%, transparent);
+    background: var(--ctl);
+    box-shadow: 0 0 0 1px var(--ctl-line), 0 2px 8px rgba(8, 120, 212, 0.35);
     -webkit-appearance: none;
     appearance: none;
 }
@@ -147,8 +162,8 @@
     height: 18px;
     border: 4px solid #fff;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent-line), 0 4px 12px color-mix(in srgb, var(--accent) 50%, transparent);
+    background: var(--ctl);
+    box-shadow: 0 0 0 1px var(--ctl-line), 0 2px 8px rgba(8, 120, 212, 0.35);
 }
 
 /* 2. PLAN BUILDER (Cloud Servers) --------------------------------------- */
@@ -182,7 +197,7 @@
 }
 .cm-builder-row output {
     margin-left: auto;
-    color: var(--accent);
+    color: var(--ctl);
     font-family: var(--mono);
     font-size: 16px;
     font-weight: 600;
@@ -199,10 +214,8 @@
     flex-direction: column;
     gap: 6px;
     padding: 36px 36px 32px;
-    border-left: 1px solid var(--accent-line);
-    background:
-        radial-gradient(80% 60% at 100% 0%, var(--accent-glow), transparent 70%),
-        var(--accent-tint);
+    border-left: 1px solid var(--sig-line);
+    background: var(--sig-panel);
 }
 .cm-builder-result > small {
     color: var(--brand-muted);
@@ -286,8 +299,8 @@
 .cm-rack-options button {
     min-width: 58px;
     padding: 10px 16px;
-    border: 1px solid var(--accent-line);
-    border-radius: 12px;
+    border: 1px solid var(--sig-line);
+    border-radius: 10px;
     background: #fff;
     color: var(--brand-ink);
     font: 600 14px/1.2 var(--font-body);
@@ -298,13 +311,14 @@
         border-color 0.2s;
 }
 .cm-rack-options button:hover {
-    border-color: var(--accent);
+    border-color: var(--ctl-line);
+    color: var(--ctl);
 }
 .cm-rack-options button[aria-checked="true"] {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 10px 20px -10px var(--accent);
+    border-color: var(--ctl);
+    background: var(--ctl-soft);
+    color: var(--ctl);
+    box-shadow: inset 0 0 0 1px var(--ctl);
 }
 .cm-rack-result {
     margin-top: 30px;
@@ -513,12 +527,13 @@
 .cm-finder legend span {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
+    background: var(--ctl-soft);
+    color: var(--ctl);
     font-size: 12px;
+    font-weight: 700;
 }
 .cm-finder label {
     position: relative;
@@ -556,17 +571,18 @@
     transform: translateY(-50%);
 }
 .cm-finder label:hover > span {
-    border-color: var(--accent-line);
+    border-color: var(--ctl-line);
 }
 .cm-finder input:checked + span {
-    border-color: var(--accent);
-    background: var(--accent-tint);
+    border-color: var(--ctl);
+    background: #f5f9fe;
+    box-shadow: inset 0 0 0 1px var(--ctl);
 }
 .cm-finder input:checked + span::before {
-    border: 5px solid var(--accent);
+    border: 5px solid var(--ctl);
 }
 .cm-finder input:focus-visible + span {
-    outline: 3px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+    outline: 3px solid rgba(8, 120, 212, 0.35);
     outline-offset: 2px;
 }
 .cm-finder label strong {
@@ -582,10 +598,8 @@
     flex-direction: column;
     gap: 8px;
     padding: 36px 36px 32px;
-    border-left: 1px solid var(--accent-line);
-    background:
-        radial-gradient(80% 60% at 100% 0%, var(--accent-glow), transparent 70%),
-        var(--accent-tint);
+    border-left: 1px solid var(--sig-line);
+    background: var(--sig-panel);
 }
 .cm-finder-result > small {
     color: var(--brand-muted);
@@ -686,112 +700,136 @@
     line-height: 1.6;
 }
 
-/* 7. PLAN FINDER (Shared Hosting) ---------------------------------------- */
+/* 7. PLAN FINDER (Shared Hosting) ----------------------------------------
+   Questions on the left, the recommended plan on a light grey panel on the
+   right. Selected answers and buttons are CloudMate blue (--ctl). */
 
 .cm-pf {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
     overflow: hidden;
 }
 .cm-pf-questions {
     display: grid;
-    gap: 30px;
-    padding: 38px 40px 40px;
+    align-content: start;
+    padding: 8px 40px;
 }
 .cm-pf-q {
-    margin: 0;
-    padding: 0;
-    border: 0;
     min-width: 0;
+    margin: 0;
+    padding: 28px 0;
+    border: 0;
+}
+/* A line between questions (a shadow, because a fieldset's border would run through its legend) */
+.cm-pf-q + .cm-pf-q {
+    box-shadow: inset 0 1px #edf1f6;
+}
+/* Lay the legends out like ordinary headings */
+.cm-sig legend.cm-pf-label {
+    float: left;
+    width: 100%;
+}
+.cm-pf-chips {
+    clear: both;
 }
 .cm-sig .cm-pf-label {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 16px;
     padding: 0;
-    font-size: 15.5px;
+    color: var(--brand-ink);
+    font-size: 15px;
     font-weight: 600;
 }
 .cm-pf-label span {
     display: grid;
     flex: none;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
+    background: var(--ctl-soft);
+    color: var(--ctl);
     font-size: 12px;
+    font-weight: 700;
 }
 
-/* Websites: a stepper with a big number, a slider and the plan ladder */
+/* Websites: one joined control  [ - | 2 websites | + ], a slider and the plan tiers */
 .cm-pf-stepper {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--sig-line);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
 }
 .cm-pf-stepper button {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    border: 1px solid var(--accent-line);
-    border-radius: 14px;
+    width: 48px;
+    border: 0;
     background: #fff;
-    color: var(--accent);
-    font-size: 15px;
+    color: var(--brand-ink);
+    font-size: 13px;
     cursor: pointer;
     transition:
         background 0.2s,
-        color 0.2s,
-        transform 0.15s;
+        color 0.2s;
 }
 .cm-pf-stepper button:hover:not(:disabled) {
-    background: var(--accent);
-    color: #fff;
-}
-.cm-pf-stepper button:active:not(:disabled) {
-    transform: scale(0.94);
+    background: var(--ctl-soft);
+    color: var(--ctl);
 }
 .cm-pf-stepper button:disabled {
-    opacity: 0.4;
+    color: #b8c3d1;
     cursor: default;
 }
-.cm-pf-stepper output {
-    min-width: 2.2ch;
+.cm-pf-count {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    min-width: 136px;
+    padding: 10px 16px;
+    border-inline: 1px solid var(--sig-line);
+}
+.cm-pf-count output {
+    color: var(--brand-ink);
     font-family: var(--display);
-    font-size: 56px;
-    font-weight: 750;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    text-align: center;
-    background: linear-gradient(100deg, var(--accent-dark), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.cm-pf-count small {
+    color: var(--brand-muted);
+    font-size: 13px;
+}
+.cm-pf-q input[type="range"] {
+    margin-top: 22px;
 }
 .cm-sig .cm-pf-ladder {
     display: grid;
     grid-template-columns: repeat(var(--rungs, 4), minmax(0, 1fr));
     gap: 6px;
-    margin-top: 6px;
+    margin-top: 8px;
 }
 .cm-pf-ladder li {
-    position: relative;
-    padding: 10px 10px 8px;
-    border-top: 4px solid #e5ebf3;
-    border-radius: 4px;
+    padding: 8px 2px 0;
+    border-top: 3px solid #e5ebf3;
     transition: border-color 0.25s;
 }
 .cm-pf-ladder li.is-past {
-    border-top-color: var(--accent-line);
+    border-top-color: var(--ctl-line);
 }
 .cm-pf-ladder li.is-on {
-    border-top-color: var(--accent);
+    border-top-color: var(--ctl);
 }
 .cm-pf-ladder b {
     display: block;
+    color: var(--brand-ink);
     font-size: 12.5px;
     font-weight: 600;
 }
@@ -800,13 +838,13 @@
     font-size: 11.5px;
 }
 .cm-pf-ladder li.is-on b {
-    color: var(--accent);
+    color: var(--ctl);
 }
 
-/* Mailboxes and storage: chips */
+/* Mailboxes and storage: a row of equal options, the chosen one outlined in blue */
 .cm-pf-chips {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
     gap: 8px;
 }
 .cm-pf-chips label {
@@ -818,71 +856,67 @@
     opacity: 0;
 }
 .cm-pf-chips span {
-    display: inline-block;
-    padding: 10px 16px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    display: block;
+    padding: 11px 12px;
+    border: 1px solid var(--sig-line);
+    border-radius: 10px;
     background: #fff;
+    color: var(--brand-ink);
     font-size: 13.5px;
     font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
     transition:
         border-color 0.2s,
         background 0.2s,
         color 0.2s;
 }
 .cm-pf-chips label:hover span {
-    border-color: var(--accent-line);
+    border-color: var(--ctl-line);
 }
 .cm-pf-chips input:checked + span {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 10px 20px -12px var(--accent);
+    border-color: var(--ctl);
+    background: var(--ctl-soft);
+    color: var(--ctl);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--ctl);
 }
 .cm-pf-chips input:focus-visible + span {
-    outline: 3px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+    outline: 3px solid rgba(8, 120, 212, 0.35);
     outline-offset: 2px;
 }
 
 /* Result */
 .cm-pf-result {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 38px 36px 32px;
-    border-left: 1px solid var(--accent-line);
-    background:
-        radial-gradient(90% 60% at 100% 0%, var(--accent-glow), transparent 70%),
-        var(--accent-tint);
+    padding: 36px 36px 32px;
+    border-left: 1px solid var(--sig-line);
+    background: var(--sig-panel);
 }
 .cm-pf-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    align-self: flex-start;
-    margin-bottom: 6px;
-    padding: 5px 12px;
-    border-radius: 20px;
-    background: var(--accent);
-    color: #fff;
+    margin-bottom: 8px;
+    color: var(--brand-muted);
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 .cm-pf-name {
+    color: var(--brand-ink);
     font-family: var(--display);
-    font-size: 48px;
-    font-weight: 750;
-    letter-spacing: -0.045em;
-    line-height: 1.05;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
 }
 .cm-pf-result.is-change :is(.cm-pf-name, .cm-pf-price strong) {
-    animation: cm-pf-pop 0.5s ease;
+    animation: cm-pf-pop 0.4s ease;
 }
 @keyframes cm-pf-pop {
     0% {
-        opacity: 0.2;
-        transform: translateY(6px);
+        opacity: 0.3;
+        transform: translateY(4px);
     }
     100% {
         opacity: 1;
@@ -890,22 +924,28 @@
     }
 }
 .cm-sig .cm-pf-text {
+    margin-top: 6px;
     color: var(--brand-muted);
     font-size: 14px;
+    line-height: 1.6;
 }
 .cm-sig .cm-pf-price {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px 6px;
-    margin: 12px 0 4px;
+    margin: 20px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--sig-line);
 }
 .cm-pf-price strong {
     display: inline-block;
+    color: var(--brand-ink);
     font-family: var(--display);
-    font-size: 38px;
-    font-weight: 750;
-    letter-spacing: -0.04em;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
 }
 .cm-pf-price span {
     color: var(--brand-muted);
@@ -918,56 +958,59 @@
 }
 .cm-sig .cm-pf-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 14px;
-    margin: 14px 0 22px;
+    gap: 12px;
+    margin: 20px 0 24px;
 }
 .cm-pf-list li {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--accent-line);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.75);
-    font-size: 13px;
-    font-weight: 500;
+    gap: 12px;
+    color: var(--brand-ink);
+    font-size: 14px;
 }
 .cm-pf-list i {
-    color: var(--accent);
+    width: 16px;
+    color: var(--ctl);
+    font-size: 13px;
+    text-align: center;
 }
 .cm-pf-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 20px;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+}
+.cm-pf-actions .cm-sig-btn {
+    width: 100%;
 }
 .cm-sig .cm-pf-compare {
-    color: var(--accent);
+    color: var(--ctl);
     font-size: 14px;
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--accent-line);
-    text-underline-offset: 4px;
+    text-decoration: none;
 }
-.cm-pf-compare:hover {
-    text-decoration-color: var(--accent);
+.cm-sig .cm-pf-compare:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 .cm-sig .cm-pf-next {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px dashed var(--accent-line);
+    margin-top: 22px;
+    padding: 12px 14px;
+    border: 1px solid var(--sig-line);
+    border-radius: 10px;
+    background: #fff;
     color: var(--brand-muted);
     font-size: 13px;
+    line-height: 1.5;
 }
 .cm-sig .cm-pf-next[hidden] {
     display: none;
 }
 .cm-pf-next i {
-    color: var(--accent);
+    margin-top: 3px;
+    color: var(--ctl);
 }
 .cm-pf-next b {
     color: var(--brand-ink);
@@ -983,7 +1026,7 @@
     }
     .cm-builder-result,
     .cm-finder-result {
-        border-top: 1px solid var(--accent-line);
+        border-top: 1px solid var(--sig-line);
         border-left: 0;
     }
     .cm-sig .cm-day {
@@ -993,7 +1036,7 @@
         grid-template-columns: minmax(0, 1fr);
     }
     .cm-pf-result {
-        border-top: 1px solid var(--accent-line);
+        border-top: 1px solid var(--sig-line);
         border-left: 0;
     }
     .cm-rack-drawing {
@@ -1021,9 +1064,14 @@
     .cm-rack,
     .cm-finder-questions,
     .cm-finder-result,
-    .cm-pf-questions,
     .cm-pf-result {
         padding: 24px 20px;
+    }
+    .cm-pf-questions {
+        padding: 0 20px;
+    }
+    .cm-pf-q {
+        padding: 22px 0;
     }
     .cm-builder-name {
         font-size: 36px;
@@ -1041,17 +1089,21 @@
     .cm-tld strong {
         font-size: 32px;
     }
-    .cm-pf-stepper output {
-        font-size: 46px;
+    .cm-pf-stepper {
+        display: flex;
+    }
+    .cm-pf-count {
+        flex: 1;
+        min-width: 0;
     }
     .cm-pf-name {
-        font-size: 40px;
+        font-size: 30px;
+    }
+    .cm-pf-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .cm-sig .cm-pf-ladder {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .cm-sig .cm-pf-list {
-        grid-template-columns: minmax(0, 1fr);
     }
 }
 

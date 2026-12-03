@@ -46,6 +46,7 @@ public/assets/
   css/<page>.css                Styles for one page (e.g. vps-hosting.css)
   css/plan-card.css             The pricing card used on every page
   css/theme.css                 Accent colours and hero layouts for themed pages
+  css/compare-mobile.css        Comparison tables on phones (+ js/compare-mobile.js: plan picker, cards)
   css/mobile.css                Last-loaded phone/tablet fixes
   js/                           One small script per feature, each with a header explaining it
   images/                       Images (.webp); illustrations are generated from resources/illustrations/

@@ -42,7 +42,7 @@
     $next = $plans->get(1);
 @endphp
 
-<section class="cm-sig cm-sig-tint" aria-labelledby="cm-fit-title">
+<section class="cm-sig cm-sig-soft" aria-labelledby="cm-fit-title">
     <div class="cm-sig-container">
         @include('components.sig-heading', [
             'id' => 'cm-fit-title',
@@ -59,7 +59,7 @@
                     <p class="cm-pf-label" id="cm-pf-sites-label"><span>1</span> How many websites?</p>
                     <div class="cm-pf-stepper" role="group" aria-labelledby="cm-pf-sites-label">
                         <button type="button" data-pf-step="-1" aria-label="One website fewer"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
-                        <output data-pf-sites aria-live="polite">1</output>
+                        <span class="cm-pf-count"><output data-pf-sites aria-live="polite">1</output><small data-pf-unit>website</small></span>
                         <button type="button" data-pf-step="1" aria-label="One website more"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
                     </div>
                     <input type="range" min="1" max="{{ $siteMax }}" value="1" data-pf-range aria-labelledby="cm-pf-sites-label">
@@ -91,7 +91,7 @@
 
             {{-- RESULT --}}
             <div class="cm-pf-result" aria-live="polite">
-                <span class="cm-pf-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Your best fit</span>
+                <span class="cm-pf-badge">Recommended plan</span>
                 <strong class="cm-pf-name" data-pf-name>{{ $first['name'] }}</strong>
                 <p class="cm-pf-text" data-pf-text>{{ $first['text'] }}</p>
                 <p class="cm-pf-price"><strong data-pf-price>{{ $first['price'] }}</strong><span>/month</span><small>incl. 18% GST</small></p>

@@ -115,7 +115,7 @@
         <section class="cmwp-hero">
             <div class="cmwp-container cmwp-hero-grid">
                 <div class="cmwp-hero-copy">
-                    <span class="cmwp-eyebrow">Managed WordPress Hosting for Indian Businesses</span>
+                    
 
                     <h1>Your business deserves a <span>faster WordPress website.</span></h1>
 

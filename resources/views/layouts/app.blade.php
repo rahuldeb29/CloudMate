@@ -167,6 +167,9 @@
         <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/theme-sections.css') }}">
     @endif
 
+    <!-- COMPARISON TABLES ON PHONES (plan picker, list tables as cards): compare-mobile.js -->
+    <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/compare-mobile.css') }}">
+
     <!-- PHONE AND TABLET FIXES: must stay last so it can override the page CSS above -->
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/mobile.css') }}">
 
@@ -187,6 +190,9 @@
 
     <!-- NAVBAR JAVASCRIPT -->
     <script src="{{ \App\Support\Asset::url('assets/js/navbar.js') }}" defer></script>
+
+    <!-- COMPARISON TABLES ON PHONES: compare-mobile.css -->
+    <script src="{{ \App\Support\Asset::url('assets/js/compare-mobile.js') }}" defer></script>
 
     {{-- Livewire is not loaded: no page uses a Livewire component. Add @livewireStyles in
          <head> and @livewireScripts here again if one is ever added. --}}

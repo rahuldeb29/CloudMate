@@ -29,7 +29,7 @@
     $start = $options[1];
 @endphp
 
-<section class="cm-sig cm-sig-tint" aria-labelledby="cm-rack-title">
+<section class="cm-sig cm-sig-soft" aria-labelledby="cm-rack-title">
     <div class="cm-sig-container">
         @include('components.sig-heading', [
             'id' => 'cm-rack-title',

@@ -19,7 +19,7 @@
     $first = $plans->first();
 @endphp
 
-<section class="cm-sig cm-sig-tint" aria-labelledby="cm-builder-title">
+<section class="cm-sig cm-sig-soft" aria-labelledby="cm-builder-title">
     <div class="cm-sig-container">
         @include('components.sig-heading', [
             'id' => 'cm-builder-title',
@@ -50,7 +50,7 @@
             </div>
 
             <div class="cm-builder-result" aria-live="polite">
-                <small>Your best fit</small>
+                <small>Recommended plan</small>
                 <strong class="cm-builder-name" data-builder-name>{{ $first['name'] }}</strong>
                 <ul>
                     <li><i class="fa-solid fa-microchip" aria-hidden="true"></i><span data-builder-spec="cpuText">{{ $first['cpuText'] }}</span></li>

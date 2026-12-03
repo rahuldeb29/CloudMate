@@ -186,8 +186,10 @@ return [
             ['fa-solid fa-box', 'Packages', 'Installed and kept current'],
             ['fa-solid fa-infinity', 'Unlimited', 'Service requests'],
         ],
-        // Self-managed vs managed table. Cells: true = included, false = not included,
-        // 'Paid option' = paid add-on, any other text is shown as written.
+        // Self-managed vs managed table (pages/product.blade.php). Rows are
+        // [icon (kept for reference, not shown), label, self-managed, managed].
+        // Cells: true = included, false = not included, 'Paid option' = paid add-on,
+        // 'Optional' or any other text is shown as written. The last plan is "Recommended".
         'compare' => [
             'title' => 'Self-managed or managed?',
             'text' => 'Same server and the same hardware. The difference is who looks after it.',

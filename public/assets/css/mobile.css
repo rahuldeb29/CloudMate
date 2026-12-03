@@ -162,3 +162,26 @@ html {
         margin-bottom: 14px;
     }
 }
+
+/* =============================================================================
+   HERO IMAGES ON PHONES AND TABLETS (850px and narrower)
+   The hero picture or animation is hidden, so the heading, text and buttons
+   are all you see first. Images further down the page and the card
+   animations stay. The Lottie animation (Managed VPS and other product pages)
+   is not even downloaded at this width: see assets/js/lottie-hero.js, which
+   uses the same 850px.
+   To keep a hero image on phones, remove its class from this list.
+   ========================================================================== */
+@media (max-width: 850px) {
+    .cm-hero-visual,          /* Home */
+    .cmds-hero-visual,        /* Product, service, SSL and company pages */
+    .cmsh-hero-visual,        /* Shared Hosting */
+    .cmvps-hero-visual,       /* VPS Hosting */
+    .cmwp-hero-visual,        /* WordPress Hosting */
+    .cmcloud-hero-visual,     /* Cloud Hosting */
+    .cmbiz-hero-visual,       /* Business Hosting */
+    .cmdedi-hero-visual,      /* Dedicated Servers */
+    .cmres-dashboard-wrap {   /* Reseller Hosting */
+        display: none !important;
+    }
+}

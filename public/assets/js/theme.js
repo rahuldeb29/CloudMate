@@ -123,6 +123,7 @@ cmEach("[data-pf]", function (box) {
         var p = plans[pick];
 
         cmSetText(box, "[data-pf-sites]", sites >= max ? max - 1 + "+" : String(sites));
+        cmSetText(box, "[data-pf-unit]", sites === 1 ? "website" : "websites");
         range.style.setProperty("--fill", ((sites - 1) / (max - 1)) * 100 + "%");
         Array.prototype.forEach.call(rungs, function (r, i) {
             r.classList.toggle("is-on", i === pick);
