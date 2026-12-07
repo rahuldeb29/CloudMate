@@ -2,25 +2,25 @@
 
 {{--
 | PAGE: VPS Hosting
-| URL:  /vps-hosting   (routes/web.php)
+| URL: /vps-hosting (routes/web.php)
 |
 | Where the content comes from (edit these, not the markup, to change text or prices):
-|   Plans and prices ..... config/cloudmate.php "plans.vps" (the RG-VPS plans from cloudmate.in/vps)
-|   Order links .......... config/cloudmate.php "vps_order_url" + each plan's pid
-|   Location flags ....... config/cloudmate.php "vps_locations" (images: public/assets/images/flags)
-|   Custom VPS builder ... config/cloudmate.php "configurators.vps" (rates, store plans)
-|   Section text ......... config/pages.php "vps" (features, comparison, configurator resources)
+| Plans and prices ..... config/cloudmate.php "plans.vps" (the RG-VPS plans from cloudmate.in/vps)
+| Order links .......... config/cloudmate.php "vps_order_url" + each plan's pid
+| Location flags ....... config/cloudmate.php "vps_locations" (images: public/assets/images/flags)
+| Custom VPS builder ... config/cloudmate.php "configurators.vps" (rates, store plans)
+| Section text ......... config/pages.php "vps" (features, comparison, configurator resources)
 |
 | Shared sections used here:
-|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
-|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
-|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
-|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
-|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+| Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+| FAQ section .......... components/faq.blade.php, questions in config/faq.php
+| Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+| Google price data .... components/schema-offers.blade.php (structured data, not visible)
+| Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
 |
-| Styles:  public/assets/css/vps-hosting.css  (+ tokens.css and styles.css on every page)
-| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
-| Script:  public/assets/js/pricing.js (price toggle and the custom VPS builder)
+| Styles: public/assets/css/vps-hosting.css (+ tokens.css and styles.css on every page)
+| Theme: accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script: public/assets/js/pricing.js (price toggle and the custom VPS builder)
 --}}
 
 @section('title', 'VPS Hosting India | High Performance Virtual Servers | CloudMate')
@@ -150,7 +150,8 @@
                     </div>
 
                     <div class="cmvps-hero-visual">
-                        {!! $image('vps-dashboard-hero.webp', 'CloudMate VPS server management dashboard', true) !!}</div>
+                        {!! $image('vps-dashboard-hero.webp', 'CloudMate VPS server management dashboard', true) !!}
+                    </div>
                 </div>
 
                 <div class="cmvps-trust-strip">
@@ -194,7 +195,8 @@
 
                 <p class="cmvps-tax-note">
                     {!! $icon('info') !!}
-                    <span>Prices are per month and include 18% GST for Indian customers. Choose monthly or longer billing in the cart.</span>
+                    <span>Prices are per month and include 18% GST for Indian customers. Choose monthly or longer billing in
+                        the cart.</span>
                 </p>
 
             </div>
@@ -209,10 +211,10 @@
                 'url' => config('cloudmate.client_area_url') . 'cart.php?a=add&pid=' . $plan['pid'],
             ], $vpsConfigurator['store_plans']);
         @endphp
-        <section class="cmvps-config-section" id="cmvps-custom" aria-labelledby="cmvps-config-title"
-            data-configurator data-base-price="{{ $vpsConfigurator['base_price'] }}"
-            data-rate-cpu="{{ $vpsConfigurator['cpu'] }}" data-rate-ram="{{ $vpsConfigurator['ram'] }}"
-            data-rate-storage="{{ $vpsConfigurator['storage'] }}" data-rate-bandwidth="{{ $vpsConfigurator['bandwidth'] }}"
+        <section class="cmvps-config-section" id="cmvps-custom" aria-labelledby="cmvps-config-title" data-configurator
+            data-base-price="{{ $vpsConfigurator['base_price'] }}" data-rate-cpu="{{ $vpsConfigurator['cpu'] }}"
+            data-rate-ram="{{ $vpsConfigurator['ram'] }}" data-rate-storage="{{ $vpsConfigurator['storage'] }}"
+            data-rate-bandwidth="{{ $vpsConfigurator['bandwidth'] }}"
             data-yearly-discount="{{ $vpsConfigurator['yearly_discount'] }}"
             data-enquiry-email="{{ $vpsConfigurator['enquiry_email'] }}"
             data-enquiry-subject="{{ $vpsConfigurator['enquiry_subject'] }}"
@@ -230,7 +232,8 @@
                             operating system and billing period at checkout.
                         </p>
                         <div class="cmvps-config-art">
-                            {!! $image('server-stack.webp', 'CloudMate custom virtual server infrastructure') !!}</div>
+                            {!! $image('server-stack.webp', 'CloudMate custom virtual server infrastructure') !!}
+                        </div>
                     </div>
 
                     {{-- Resource sliders + operating system --}}
@@ -293,7 +296,8 @@
                         <h3>Your VPS Plan</h3>
                         <p class="cmvps-config-summary-description" data-config-match-text
                             data-text-match="Best match for your selection:"
-                            data-text-none="Larger than our standard plans. We'll build it for you.">Best match for your selection:</p>
+                            data-text-none="Larger than our standard plans. We'll build it for you.">Best match for your
+                            selection:</p>
 
                         <div class="cmvps-config-match" data-config-match-name>RG-VPS4</div>
 
@@ -311,14 +315,15 @@
                             <li>{!! $icon('cpu') !!}<span data-config-summary="{cpu} vCPU">2 vCPU</span></li>
                             <li>{!! $icon('memory') !!}<span data-config-summary="{ram} GB RAM">4 GB RAM</span></li>
                             <li>{!! $icon('database') !!}<span data-config-summary="{storage} GB SSD">40 GB SSD</span></li>
-                            <li>{!! $icon('network') !!}<span data-config-summary="{traffic} traffic">5 TB traffic</span></li>
+                            <li>{!! $icon('network') !!}<span data-config-summary="{traffic} traffic">5 TB traffic</span>
+                            </li>
                             <li>{!! $icon('terminal') !!}<span data-config-summary="{os}">Ubuntu</span></li>
                             <li>{!! $icon('check') !!}<span>Full Root Access</span></li>
                         </ul>
 
-                        <a href="{{ config('cloudmate.client_area_url') }}cart.php?a=add&amp;pid=305" class="cmvps-config-deploy"
-                            id="cmvps-config-deploy" data-config-order data-text-order="Order {name}"
-                            data-text-quote="Request a Custom Quote">
+                        <a href="{{ config('cloudmate.client_area_url') }}cart.php?a=add&amp;pid=305"
+                            class="cmvps-config-deploy" id="cmvps-config-deploy" data-config-order
+                            data-text-order="Order {name}" data-text-quote="Request a Custom Quote">
                             <span data-config-order-label>Order RG-VPS4</span> {!! $icon('arrow') !!}
                         </a>
 
@@ -360,7 +365,8 @@
         <section class="cmvps-section cmvps-features-section" aria-labelledby="cmvps-features-title">
             <div class="cmvps-container cmvps-features-grid">
                 <div class="cmvps-features-visual">
-                    {!! $image('server-stack.webp', 'High-performance CloudMate VPS infrastructure') !!}</div>
+                    {!! $image('server-stack.webp', 'High-performance CloudMate VPS infrastructure') !!}
+                </div>
 
                 <div class="cmvps-features-copy">
                     <header class="cmvps-heading">
@@ -449,14 +455,16 @@
                                             <div class="cmvps-table-feature">{!! $icon($name) !!}<span>{{ $label }}</span></div>
                                         </th>
                                         @foreach ($plans as $plan)
-                                            {{-- A plan field name shows that field; any other text or true/false shows as given --}}
+                                            {{-- A plan field name shows that field; any other text or true/false shows as given
+                                            --}}
                                             @php $value = is_string($source) && array_key_exists($source, $plan) ? $plan[$source] : $source; @endphp
                                             <td class="{{ $plan['popular'] ? 'cmvps-recommended-column' : '' }}">
                                                 @if ($source === 'locations')
                                                     <span class="cmvps-table-flags">
                                                         @foreach ($locations as [$flag, $place])
-                                                            <img src="{{ asset('assets/images/flags/' . $flag . '.svg') }}" alt="{{ $place }}" title="{{ $place }}"
-                                                                width="20" height="20" loading="lazy" decoding="async">
+                                                            <img src="{{ asset('assets/images/flags/' . $flag . '.svg') }}"
+                                                                alt="{{ $place }}" title="{{ $place }}" width="20" height="20"
+                                                                loading="lazy" decoding="async">
                                                         @endforeach
                                                     </span>
                                                 @elseif ($value === true)

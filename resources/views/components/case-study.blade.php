@@ -1,5 +1,5 @@
 {{-- resources/views/components/case-study.blade.php
-     Include with: @include('components.case-study') --}}
+Include with: @include('components.case-study') --}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/case-study.css') }}">
@@ -7,22 +7,22 @@
 
 @php
     $wpMenu = [
-        ['fa-solid fa-house',             'Dashboard'],
-        ['fa-solid fa-arrows-rotate',     'Updates'],
-        ['fa-solid fa-globe',             'Sites'],
-        ['fa-solid fa-users',             'Users'],
-        ['fa-solid fa-screwdriver-wrench','Tools'],
-        ['fa-solid fa-gear',              'Settings'],
+        ['fa-solid fa-house', 'Dashboard'],
+        ['fa-solid fa-arrows-rotate', 'Updates'],
+        ['fa-solid fa-globe', 'Sites'],
+        ['fa-solid fa-users', 'Users'],
+        ['fa-solid fa-screwdriver-wrench', 'Tools'],
+        ['fa-solid fa-gear', 'Settings'],
     ];
 
     $wpStats = [
-        ['Sites',   '24',              'Active'],
-        ['Uptime',  '99.9%',           'Excellent'],
-        ['Updates', 'All Up to date',  'Great'],
+        ['Sites', '24', 'Active'],
+        ['Uptime', '99.9%', 'Excellent'],
+        ['Updates', 'All Up to date', 'Great'],
     ];
 
     $chartLabels = ['100%', '75%', '50%', '25%', '0%'];
-    $chartDates  = ['May 12', 'May 13', 'May 14', 'May 15', 'May 16', 'May 17', 'May 18'];
+    $chartDates = ['May 12', 'May 13', 'May 14', 'May 15', 'May 16', 'May 17', 'May 18'];
 @endphp
 
 <!-- CASE STUDIES -->
@@ -62,7 +62,8 @@
                     so you can focus on growing your business.
                 </p>
 
-                <a href="https://www.cloudmate.in/blog/managed-wordpress-hosting/" target="_blank" rel="noopener" class="case-btn">
+                <a href="https://www.cloudmate.in/blog/managed-wordpress-hosting/" target="_blank" rel="noopener"
+                    class="case-btn">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -179,7 +180,8 @@
                     for your website.
                 </p>
 
-                <a href="https://www.cloudmate.in/blog/cloudmate-guide-shared-hosting-vs-vps-hosting/" target="_blank" rel="noopener" class="case-link">
+                <a href="https://www.cloudmate.in/blog/cloudmate-guide-shared-hosting-vs-vps-hosting/" target="_blank"
+                    rel="noopener" class="case-link">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -225,7 +227,8 @@
                     grows.
                 </p>
 
-                <a href="https://www.cloudmate.in/blog/optimize-cloud-architecture/" target="_blank" rel="noopener" class="case-link">
+                <a href="https://www.cloudmate.in/blog/optimize-cloud-architecture/" target="_blank" rel="noopener"
+                    class="case-link">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
@@ -265,7 +268,8 @@
                     infrastructure safe.
                 </p>
 
-                <a href="https://www.cloudmate.in/blog/cloud-security-challenges-and-solutions/" target="_blank" rel="noopener" class="case-link">
+                <a href="https://www.cloudmate.in/blog/cloud-security-challenges-and-solutions/" target="_blank"
+                    rel="noopener" class="case-link">
                     READ CASE STUDY
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>

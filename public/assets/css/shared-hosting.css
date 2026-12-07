@@ -61,7 +61,6 @@
     text-align: center;
 }
 
-
 .cmsh-eyebrow {
     display: block;
     margin-bottom: 12px;
@@ -126,7 +125,6 @@
 .cmsh-page .cmsh-btn-primary:hover {
     background: var(--blue-dark);
 }
-
 
 .cmsh-page .cmsh-btn-white {
     background: #fff;
@@ -204,7 +202,6 @@
     transform-origin: center right;
 }
 
-
 .cmsh-hero h1 {
     max-width: 580px;
     font-size: clamp(34px, 4vw, 50px);
@@ -265,7 +262,6 @@
     color: var(--muted);
     font-size: 13px;
 }
-
 
 /* 5. VALUE STRIP
    ---------------------------------------------------------- */
@@ -559,7 +555,6 @@
    ========================================================== */
 
 @media (max-width: 1100px) {
-
     .cmsh-page .cmsh-pricing-section {
         padding: 55px 0;
     }
@@ -1567,7 +1562,6 @@
    ---------------------------------------------------------- */
 
 @media (max-width: 1100px) {
-
     .cmsh-features-grid {
         gap: 40px;
     }
@@ -1587,7 +1581,6 @@
     .cmsh-hero {
         padding-bottom: 64px;
     }
-
 
     .cmsh-hero-visual {
         order: -1;

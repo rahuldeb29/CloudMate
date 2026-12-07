@@ -1,5 +1,5 @@
 {{-- resources/views/components/pricing.blade.php
-     Include with: @include('components.pricing') --}}
+Include with: @include('components.pricing') --}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/pricing.css') }}">
@@ -46,7 +46,8 @@
             </button>
 
             <span class="billing-saving" id="billingSaving" data-billing-text
-                data-text-monthly="Save with yearly billing" data-text-yearly="Annual billing selected">Save with yearly billing</span>
+                data-text-monthly="Save with yearly billing" data-text-yearly="Annual billing selected">Save with yearly
+                billing</span>
 
         </div>
 

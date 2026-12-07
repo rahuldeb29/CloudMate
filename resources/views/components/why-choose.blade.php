@@ -1,5 +1,5 @@
 {{-- resources/views/components/why-choose.blade.php
-     Include with: @include('components.why-choose') --}}
+Include with: @include('components.why-choose') --}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/why-choose.css') }}">
@@ -116,7 +116,8 @@
 
                 <div class="why-support-visual" aria-hidden="true">
                     <div class="why-support-circle"></div>
-                    <img src="{{ asset('assets/images/support-agent.webp') }}" alt="" loading="lazy" width="440" height="520">
+                    <img src="{{ asset('assets/images/support-agent.webp') }}" alt="" loading="lazy" width="440"
+                        height="520">
                 </div>
             </article>
 

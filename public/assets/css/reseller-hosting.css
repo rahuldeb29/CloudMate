@@ -70,7 +70,6 @@
     outline-offset: 4px;
 }
 
-
 /* ==========================================================
    01. COMMON HEADINGS
    ========================================================== */
@@ -127,7 +126,6 @@
     line-height: 1.8;
 }
 
-
 /* ==========================================================
    02. COMMON BUTTONS
    ========================================================== */
@@ -174,8 +172,7 @@
     background: var(--blue-dark);
     border-color: var(--blue-dark);
 
-    box-shadow:
-        0 5px 15px rgba(8, 120, 212, 0.14);
+    box-shadow: 0 5px 15px rgba(8, 120, 212, 0.14);
 }
 
 .cmres-btn-outline {
@@ -200,7 +197,6 @@
     background: var(--brand-soft);
 }
 
-
 /* ==========================================================
    03. HERO SECTION
    ========================================================== */
@@ -216,13 +212,8 @@
             rgba(173, 209, 250, 0.32),
             transparent 50%
         ),
-        linear-gradient(
-            180deg,
-            #f3f7fc 0%,
-            #ffffff 100%
-        );
+        linear-gradient(180deg, #f3f7fc 0%, #ffffff 100%);
 }
-
 
 .cmres-hero-grid {
     display: grid;
@@ -333,7 +324,6 @@
     font-size: 14px;
 }
 
-
 /* ==========================================================
    04. HERO DASHBOARD IMAGE
    ========================================================== */
@@ -368,13 +358,12 @@
 
     inset: -10% -5%;
 
-    background:
-        radial-gradient(
-            ellipse,
-            #cee4ff 0%,
-            #e1efff 48%,
-            transparent 75%
-        );
+    background: radial-gradient(
+        ellipse,
+        #cee4ff 0%,
+        #e1efff 48%,
+        transparent 75%
+    );
 
     border-radius: 45% 55% 65% 35%;
 }
@@ -393,12 +382,8 @@
 
     border-radius: 12px;
 
-    filter:
-        drop-shadow(
-            0 15px 22px rgba(35, 85, 140, 0.14)
-        );
+    filter: drop-shadow(0 15px 22px rgba(35, 85, 140, 0.14));
 }
-
 
 /* ==========================================================
    05. FLOATING DASHBOARD LABELS
@@ -421,8 +406,7 @@
     border: 1px solid #e2ebf6;
     border-radius: 11px;
 
-    box-shadow:
-        0 6px 18px rgba(25, 76, 135, 0.12);
+    box-shadow: 0 6px 18px rgba(25, 76, 135, 0.12);
 
     white-space: nowrap;
 }
@@ -475,7 +459,6 @@
     bottom: -20px;
 }
 
-
 /* ==========================================================
    06. TRUST STRIP
    ========================================================== */
@@ -489,20 +472,14 @@
 .cmres-trust-strip {
     display: grid;
 
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    background: linear-gradient(
-        180deg,
-        #fbfdff,
-        #f4f8fd
-    );
+    background: linear-gradient(180deg, #fbfdff, #f4f8fd);
 
     border: 1px solid var(--brand-line);
     border-radius: 13px;
 
-    box-shadow:
-        0 5px 15px rgba(16, 32, 61, 0.035);
+    box-shadow: 0 5px 15px rgba(16, 32, 61, 0.035);
 }
 
 .cmres-trust-item {
@@ -566,7 +543,6 @@
     line-height: 1.5;
 }
 
-
 /* ==========================================================
    07. PRICING SECTION
    ========================================================== */
@@ -580,7 +556,6 @@
 .cmres-pricing .cmres-heading {
     margin-bottom: 24px;
 }
-
 
 /* ==========================================================
    08. MONTHLY / YEARLY BILLING TOGGLE
@@ -640,8 +615,7 @@
     color: #ffffff;
     background: var(--blue);
 
-    box-shadow:
-        0 3px 9px rgba(8, 120, 212, 0.14);
+    box-shadow: 0 3px 9px rgba(8, 120, 212, 0.14);
 }
 
 .cmres-saving-badge {
@@ -699,7 +673,6 @@
     margin-top: 2px;
 }
 
-
 /* ==========================================================
    14. WHM / CPANEL PLATFORM SECTION
    ========================================================== */
@@ -738,7 +711,6 @@
     margin-bottom: 11px;
 }
 
-
 /* ==========================================================
    15. PLATFORM IMAGE
    ========================================================== */
@@ -771,13 +743,12 @@
 
     inset: -5% -9%;
 
-    background:
-        radial-gradient(
-            ellipse,
-            #d9eaff,
-            var(--brand-soft) 55%,
-            transparent 75%
-        );
+    background: radial-gradient(
+        ellipse,
+        #d9eaff,
+        var(--brand-soft) 55%,
+        transparent 75%
+    );
 
     border-radius: 50%;
 }
@@ -792,17 +763,13 @@
 
     object-fit: contain;
 
-    filter:
-        drop-shadow(
-            0 12px 17px rgba(23, 65, 110, 0.1)
-        );
+    filter: drop-shadow(0 12px 17px rgba(23, 65, 110, 0.1));
 }
 
 .cmres-brand-label {
     left: 0;
     bottom: 0;
 }
-
 
 /* ==========================================================
    16. PLATFORM FEATURE CARDS
@@ -811,8 +778,7 @@
 .cmres-feature-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     align-items: stretch;
 
@@ -830,8 +796,7 @@
     border: 1px solid var(--brand-line);
     border-radius: 10px;
 
-    box-shadow:
-        0 3px 10px rgba(16, 32, 61, 0.025);
+    box-shadow: 0 3px 10px rgba(16, 32, 61, 0.025);
 
     transition:
         background 0.2s ease,
@@ -873,7 +838,6 @@
     line-height: 1.7;
 }
 
-
 /* ==========================================================
    17. USE CASES
    ========================================================== */
@@ -889,8 +853,7 @@
 .cmres-usecase-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 
     align-items: stretch;
 
@@ -914,8 +877,7 @@
 
     text-align: center;
 
-    box-shadow:
-        0 3px 9px rgba(16, 32, 61, 0.025);
+    box-shadow: 0 3px 9px rgba(16, 32, 61, 0.025);
 
     transition:
         background 0.2s ease,
@@ -962,7 +924,6 @@
     line-height: 1.65;
 }
 
-
 /* ==========================================================
    18. COMPARISON SECTION
    ========================================================== */
@@ -986,8 +947,7 @@
     border: 1px solid var(--brand-line);
     border-radius: 12px;
 
-    box-shadow:
-        0 4px 15px rgba(16, 32, 61, 0.025);
+    box-shadow: 0 4px 15px rgba(16, 32, 61, 0.025);
 
     scrollbar-width: thin;
     scrollbar-color: #bfd4e9 #f2f6fb;
@@ -1021,7 +981,6 @@
     line-height: 1.5;
 }
 
-
 /* Table header */
 
 .cmres-table thead th {
@@ -1034,7 +993,6 @@
     font-size: 13px;
     font-weight: 700;
 }
-
 
 /* Feature column */
 
@@ -1089,7 +1047,6 @@
     border-bottom: 0;
 }
 
-
 /* ==========================================================
    19. HIGHLIGHTED BUSINESS COLUMN
    ========================================================== */
@@ -1097,12 +1054,7 @@
 .cmres-table thead .cmres-recommended {
     color: #ffffff;
 
-    background:
-        linear-gradient(
-            180deg,
-            #1389eb,
-            #0565bd
-        );
+    background: linear-gradient(180deg, #1389eb, #0565bd);
 
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
@@ -1118,8 +1070,7 @@
     font-weight: 600;
 }
 
-.cmres-table tbody tr:last-child
-.cmres-recommended {
+.cmres-table tbody tr:last-child .cmres-recommended {
     border-bottom: 1px solid #b1cff2;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
@@ -1135,7 +1086,6 @@
     font-size: 11px;
     text-align: center;
 }
-
 
 /* ==========================================================
    20. FINAL CTA BANNER
@@ -1153,8 +1103,7 @@
 
     display: grid;
 
-    grid-template-columns:
-        90px minmax(0, 1fr) auto;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
 
     align-items: center;
 
@@ -1177,12 +1126,7 @@
             rgba(255, 255, 255, 0.16) 15%,
             transparent 15%
         ),
-        linear-gradient(
-            110deg,
-            var(--brand-blue),
-            #075cc7 55%,
-            #198fe9
-        );
+        linear-gradient(110deg, var(--brand-blue), #075cc7 55%, #198fe9);
 
     border-radius: 18px;
 
@@ -1236,13 +1180,11 @@
     white-space: nowrap;
 }
 
-
 /* ==========================================================
    21. SMALLER DESKTOP
    ========================================================== */
 
 @media (max-width: 1350px) {
-
     .cmres-hero-grid {
         gap: 24px;
     }
@@ -1295,16 +1237,13 @@
     .cmres-usecase-card {
         padding: 19px 12px;
     }
-
 }
-
 
 /* ==========================================================
    22. TABLETS AND SMALL LAPTOPS
    ========================================================== */
 
 @media (max-width: 1100px) {
-
     .cmres-container {
         width: calc(100% - 48px);
     }
@@ -1348,8 +1287,7 @@
     }
 
     .cmres-feature-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cmres-feature-card {
@@ -1358,19 +1296,15 @@
     }
 
     .cmres-usecase-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
 }
-
 
 /* ==========================================================
    23. TABLET PORTRAIT
    ========================================================== */
 
 @media (max-width: 850px) {
-
     .cmres-section {
         padding: 40px 0;
     }
@@ -1415,15 +1349,14 @@
     }
 
     .cmres-trust-strip {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cmres-trust-item:nth-child(2)::after {
         display: none;
     }
 
-    .cmres-trust-item:nth-child(-n+2) {
+    .cmres-trust-item:nth-child(-n + 2) {
         border-bottom: 1px solid var(--brand-line);
     }
 
@@ -1452,8 +1385,7 @@
     }
 
     .cmres-feature-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .cmres-mobile-table-note {
@@ -1465,13 +1397,11 @@
         left: 0;
         z-index: 2;
 
-        box-shadow:
-            3px 0 7px rgba(16, 32, 61, 0.04);
+        box-shadow: 3px 0 7px rgba(16, 32, 61, 0.04);
     }
 
     .cmres-final-cta {
-        grid-template-columns:
-            65px minmax(0, 1fr);
+        grid-template-columns: 65px minmax(0, 1fr);
 
         gap: 20px;
     }
@@ -1487,16 +1417,13 @@
         grid-column: 2;
         justify-self: start;
     }
-
 }
-
 
 /* ==========================================================
    24. MOBILE
    ========================================================== */
 
 @media (max-width: 600px) {
-
     .cmres-container {
         width: calc(100% - 32px);
     }
@@ -1520,7 +1447,6 @@
     .cmres-hero {
         padding-top: 20px;
     }
-
 
     .cmres-hero-copy h1 {
         font-size: clamp(33px, 8.2vw, 43px);
@@ -1555,8 +1481,7 @@
     .cmres-hero-checks {
         display: grid;
 
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 12px;
 
@@ -1577,7 +1502,6 @@
     .cmres-floating-label {
         display: none;
     }
-
 
     /* Trust strip */
 
@@ -1602,7 +1526,6 @@
     .cmres-trust-item small {
         font-size: 9px;
     }
-
 
     /* Billing toggle */
 
@@ -1631,7 +1554,6 @@
         font-size: 9px;
     }
 
-
     /* Platform features */
 
     .cmres-platform-visual {
@@ -1639,8 +1561,7 @@
     }
 
     .cmres-feature-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 12px;
     }
@@ -1663,12 +1584,10 @@
         font-size: 11px;
     }
 
-
     /* Use cases */
 
     .cmres-usecase-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 12px;
     }
@@ -1686,7 +1605,6 @@
     .cmres-usecase-card p {
         font-size: 10px;
     }
-
 
     /* Comparison table */
 
@@ -1706,7 +1624,6 @@
     .cmres-table-feature {
         gap: 8px;
     }
-
 
     /* Final CTA */
 
@@ -1741,16 +1658,13 @@
 
         justify-self: center;
     }
-
 }
-
 
 /* ==========================================================
    25. VERY SMALL MOBILE SCREENS
    ========================================================== */
 
 @media (max-width: 360px) {
-
     .cmres-container {
         width: calc(100% - 24px);
     }
@@ -1775,16 +1689,13 @@
         gap: 7px;
         padding-inline: 8px;
     }
-
 }
-
 
 /* ==========================================================
    26. REDUCED MOTION
    ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     .cmreseller *,
     .cmreseller *::before,
     .cmreseller *::after {
@@ -1792,13 +1703,11 @@
         animation: none !important;
         scroll-behavior: auto !important;
     }
-
 }
 /* ==========================================================
    CLOUDMATE — UPDATED RESELLER PRICING
    Consistent with WordPress, Shared and VPS Hosting
    ========================================================== */
-
 
 /* ==========================================================
    01. PRICING SECTION BACKGROUND
@@ -1831,7 +1740,6 @@
     font-size: 13px;
     line-height: 1.7;
 }
-
 
 /* ==========================================================
    02. BILLING TOGGLE
@@ -1918,7 +1826,6 @@
    15. GREEN CIRCULAR CHECKMARKS
    ========================================================== */
 
-
 /* ==========================================================
    16. PRICING DISCLAIMER
    ========================================================== */
@@ -1940,13 +1847,11 @@
     text-align: center;
 }
 
-
 /* ==========================================================
    19. MOBILE
    ========================================================== */
 
 @media (max-width: 600px) {
-
     .cmreseller .cmres-pricing {
         padding: 40px 0;
     }
@@ -1982,7 +1887,6 @@
 
         font-size: 10px;
     }
-
 }
 /* Comparison table column widths */
 .cmres-table .cmres-col-feature {

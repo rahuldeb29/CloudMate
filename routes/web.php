@@ -104,7 +104,7 @@ Route::withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, Va
 
             Route::get('/' . $old . '.php', $redirect);
 
-            if (! in_array($old, $sameAddress, true)) {
+            if (!in_array($old, $sameAddress, true)) {
                 Route::get('/' . $old, $redirect);
             }
         }
@@ -127,10 +127,10 @@ Route::withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, Va
             $siteUrl = rtrim(config('cloudmate.site_url'), '/');
 
             $pages = collect(Route::getRoutes()->getRoutes())
-                ->filter(fn ($route) => in_array('GET', $route->methods())
+                ->filter(fn($route) => in_array('GET', $route->methods())
                     && isset($route->defaults['view'])
                     && $route->defaults['view'] !== 'pages.coming-soon'
-                    && ! config('products.' . ($route->defaults['data']['product'] ?? '-') . '.canonical'))
+                    && !config('products.' . ($route->defaults['data']['product'] ?? '-') . '.canonical'))
                 ->map(function ($route) use ($siteUrl) {
                     $view = resource_path('views/' . str_replace('.', '/', $route->defaults['view']) . '.blade.php');
 

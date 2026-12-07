@@ -2,21 +2,21 @@
 
 {{--
 | PAGE: Home
-| URL:  /   (routes/web.php)
+| URL: / (routes/web.php)
 |
 | Where the content comes from (edit these, not the markup, to change text or prices):
-|   Hero, domain search .. components/hero.blade.php (domain prices + Trustpilot: config/cloudmate.php)
-|   Products ............. components/product-category.blade.php
-|   Pricing .............. components/pricing.blade.php -> plans: config/cloudmate.php "plans.home"
-|   Why CloudMate ........ components/why-choose.blade.php
-|   Reviews .............. components/testimonials.blade.php (rating: config/cloudmate.php "trustpilot")
-|   Case studies, blog ... components/case-study.blade.php, components/blog.blade.php (text is in the file)
-|   Final call to action . components/cta-section.blade.php
+| Hero, domain search .. components/hero.blade.php (domain prices + Trustpilot: config/cloudmate.php)
+| Products ............. components/product-category.blade.php
+| Pricing .............. components/pricing.blade.php -> plans: config/cloudmate.php "plans.home"
+| Why CloudMate ........ components/why-choose.blade.php
+| Reviews .............. components/testimonials.blade.php (rating: config/cloudmate.php "trustpilot")
+| Case studies, blog ... components/case-study.blade.php, components/blog.blade.php (text is in the file)
+| Final call to action . components/cta-section.blade.php
 |
 | Shared sections used here:
-|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
+| FAQ section .......... components/faq.blade.php, questions in config/faq.php
 |
-| Theme:   Home is not themed (no entry in config/theme.php); each section brings its own CSS.
+| Theme: Home is not themed (no entry in config/theme.php); each section brings its own CSS.
 --}}
 
 {{-- PRIMARY SEO --}}

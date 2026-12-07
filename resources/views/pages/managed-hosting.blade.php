@@ -2,20 +2,21 @@
 
 {{--
 | PAGE: Managed Hosting
-| URL:  /managed-hosting   (routes/web.php)
+| URL: /managed-hosting (routes/web.php)
 |
 | Where the content comes from (edit these, not the markup, to change text or prices):
-|   Server cards ......... built from config/cloudmate.php "plans.vps", "plans.dedicated", "cloud_servers"
-|   Section text ......... config/pages.php "managed_hosting"
+| Server cards ......... built from config/cloudmate.php "plans.vps", "plans.dedicated", "cloud_servers"
+| Section text ......... config/pages.php "managed_hosting"
 |
 | Shared sections used here:
-|   Bento card grid ...... components/bento-grid.blade.php
-|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
-|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
-|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+| Bento card grid ...... components/bento-grid.blade.php
+| Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+| FAQ section .......... components/faq.blade.php, questions in config/faq.php
+| Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
 |
-| Styles:  public/assets/css/company.css, ssl-domains.css, managed-hosting.css  (+ tokens.css and styles.css on every page)
-| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Styles: public/assets/css/company.css, ssl-domains.css, managed-hosting.css (+ tokens.css and styles.css on every
+page)
+| Theme: accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
 --}}
 
 @section('title', 'Managed Hosting India | Managed VPS & Servers | CloudMate')
@@ -34,7 +35,7 @@
     $company = config('cloudmate.company');
     $trustpilot = config('cloudmate.trustpilot');
     $uptime = config('cloudmate.cloud_servers.uptime');
-    $inr = static fn (float $amount): string => '₹' . number_format($amount, fmod($amount, 1) == 0 ? 0 : 2);
+    $inr = static fn(float $amount): string => '₹' . number_format($amount, fmod($amount, 1) == 0 ? 0 : 2);
 
     // Starting server prices, read from the same config as the server pages.
     $servers = [
@@ -109,10 +110,10 @@
                         </div>
                     </div>
 
-                    <div class="cmds-hero-visual" @if (! file_exists(public_path($heroImage))) aria-hidden="true" @endif>
+                    <div class="cmds-hero-visual" @if (!file_exists(public_path($heroImage))) aria-hidden="true" @endif>
                         @if (file_exists(public_path($heroImage)))
                             <img src="{{ asset($heroImage) }}" {!! \App\Support\ImageSize::attr(public_path($heroImage)) !!}
-                                 alt="CloudMate team managing a customer server" fetchpriority="high" decoding="async">
+                                alt="CloudMate team managing a customer server" fetchpriority="high" decoding="async">
                         @else
                             {{-- Illustration: a managed server's completed tasks (HTML/CSS, same card as Cloud Servers) --}}
                             <div class="cmco-profile">
@@ -133,17 +134,23 @@
                                     <span><i class="fa-solid fa-eye"></i>Monitored 24x7</span>
                                 </div>
                             </div>
-                            <div class="cmds-float cmds-float-top"><i class="fa-solid fa-circle-check"></i> {{ $uptime }} uptime guarantee</div>
+                            <div class="cmds-float cmds-float-top"><i class="fa-solid fa-circle-check"></i> {{ $uptime }} uptime
+                                guarantee</div>
                             <div class="cmds-float cmds-float-bottom"><i class="fa-solid fa-headset"></i> Experts on call</div>
                         @endif
                     </div>
                 </div>
 
                 <div class="cmds-trust-strip">
-                    <div class="cmds-trust-item"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Hosting businesses since {{ $company['since'] }}</span></div>
-                    <div class="cmds-trust-item"><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>Ticket support {{ $company['ticket_hours'] }}</span></div>
-                    <div class="cmds-trust-item"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Free website migration</span></div>
-                    <a class="cmds-trust-item" href="{{ $trustpilot['url'] }}" target="_blank" rel="noopener"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Rated {{ $trustpilot['rating'] }} on Trustpilot</span></a>
+                    <div class="cmds-trust-item"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Hosting
+                            businesses since {{ $company['since'] }}</span></div>
+                    <div class="cmds-trust-item"><i class="fa-solid fa-ticket" aria-hidden="true"></i><span>Ticket support
+                            {{ $company['ticket_hours'] }}</span></div>
+                    <div class="cmds-trust-item"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Free website
+                            migration</span></div>
+                    <a class="cmds-trust-item" href="{{ $trustpilot['url'] }}" target="_blank" rel="noopener"><i
+                            class="fa-solid fa-star" aria-hidden="true"></i><span>Rated {{ $trustpilot['rating'] }} on
+                            Trustpilot</span></a>
                 </div>
             </div>
         </section>
@@ -154,7 +161,8 @@
                 <header class="cmds-heading cmds-heading-center">
                     <span class="cmds-eyebrow">Who it's for</span>
                     <h2 id="cmmh-for-title">A server team, without hiring one.</h2>
-                    <p>If your website or app has outgrown shared hosting but you don't want to run a server yourself, managed hosting is for you.</p>
+                    <p>If your website or app has outgrown shared hosting but you don't want to run a server yourself,
+                        managed hosting is for you.</p>
                 </header>
 
                 <div class="cmds-feature-grid cmds-feature-grid-4">
@@ -176,9 +184,11 @@
         <section class="cmds-section cmds-bento-section" aria-labelledby="cmmh-manage-title">
             <div class="cmds-container">
                 <header class="cmds-heading cmds-heading-center">
-                    <span class="cmds-bento-eyebrow"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> What we take care of</span>
+                    <span class="cmds-bento-eyebrow"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> What we take
+                        care of</span>
                     <h2 id="cmmh-manage-title">Everything a server admin would do. Done for you.</h2>
-                    <p>Setup, security, monitoring and backups, handled by the CloudMate team so you can focus on your business.</p>
+                    <p>Setup, security, monitoring and backups, handled by the CloudMate team so you can focus on your
+                        business.</p>
                 </header>
 
                 @include('components.bento-grid', ['cards' => $copy['bento']])
@@ -191,7 +201,8 @@
                 <header class="cmds-heading cmds-heading-center">
                     <span class="cmds-eyebrow">Choose your server</span>
                     <h2 id="cmmh-servers-title">Pick a server. We'll manage it.</h2>
-                    <p>Start with the server that fits your workload. Management is added on top and quoted for what you run.</p>
+                    <p>Start with the server that fits your workload. Management is added on top and quoted for what you
+                        run.</p>
                 </header>
 
                 <div class="cm-plan-grid" style="--plan-cols: {{ min(count($servers), 4) }}">
@@ -228,10 +239,12 @@
                 <header class="cmds-heading cmds-heading-center">
                     <span class="cmds-eyebrow">Managed vs unmanaged</span>
                     <h2 id="cmmh-compare-title">See what changes when we manage it.</h2>
-                    <p>With an unmanaged server you get the hardware and network. With managed hosting, our team looks after everything on it too.</p>
+                    <p>With an unmanaged server you get the hardware and network. With managed hosting, our team looks after
+                        everything on it too.</p>
                 </header>
 
-                <div class="cmds-table-scroll cmmh-table" role="region" aria-label="Managed and unmanaged hosting compared" tabindex="0">
+                <div class="cmds-table-scroll cmmh-table" role="region" aria-label="Managed and unmanaged hosting compared"
+                    tabindex="0">
                     <table class="cmds-table">
                         <thead>
                             <tr>
@@ -240,12 +253,14 @@
                                     <small>Same server, two ways to run it</small>
                                 </th>
                                 <th scope="col" class="cmds-table-plan">
-                                    <span class="cmds-table-plan-icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></span>
+                                    <span class="cmds-table-plan-icon"><i class="fa-solid fa-terminal"
+                                            aria-hidden="true"></i></span>
                                     <span class="cmds-table-plan-name">Unmanaged</span>
                                     <small>You run the server</small>
                                 </th>
                                 <th scope="col" class="cmds-table-plan cmds-recommended">
-                                    <span class="cmds-table-plan-icon"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span>
+                                    <span class="cmds-table-plan-icon"><i class="fa-solid fa-user-gear"
+                                            aria-hidden="true"></i></span>
                                     <span class="cmds-table-plan-name">Managed</span>
                                     <small>We run it for you</small>
                                 </th>
@@ -254,11 +269,13 @@
                         <tbody>
                             @foreach ($copy['compare'] as [$icon, $task, $unmanaged, $managed])
                                 <tr>
-                                    <th scope="row"><span class="cmds-table-feature"><i class="{{ $icon }}" aria-hidden="true"></i>{{ $task }}</span></th>
+                                    <th scope="row"><span class="cmds-table-feature"><i class="{{ $icon }}"
+                                                aria-hidden="true"></i>{{ $task }}</span></th>
                                     @foreach ([$unmanaged, $managed] as $value)
                                         <td @class(['cmds-recommended' => $loop->last])>
                                             @if ($value === true)
-                                                <i class="fa-solid fa-circle-check cmds-table-check" role="img" aria-label="Included"></i>
+                                                <i class="fa-solid fa-circle-check cmds-table-check" role="img"
+                                                    aria-label="Included"></i>
                                             @elseif ($value === false)
                                                 <i class="fa-solid fa-minus cmds-table-minus" role="img" aria-label="Not included"></i>
                                             @else
@@ -303,11 +320,13 @@
                     <span class="cmds-callout-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
                     <div>
                         <h2 id="cmmh-talk-title">Not sure what you need?</h2>
-                        <p>Tell us about your websites and traffic. We'll recommend the right server and send a clear quote, with no obligation.</p>
+                        <p>Tell us about your websites and traffic. We'll recommend the right server and send a clear quote,
+                            with no obligation.</p>
                     </div>
                     <div class="cmds-callout-links">
                         <a href="{{ route('contact') }}" class="cmds-btn cmds-btn-primary">Talk to an Expert</a>
-                        <a href="tel:+919461043473" class="cmds-btn cmds-btn-outline"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 94610 43473</a>
+                        <a href="tel:+919461043473" class="cmds-btn cmds-btn-outline"><i class="fa-solid fa-phone"
+                                aria-hidden="true"></i> +91 94610 43473</a>
                     </div>
                 </div>
             </div>
@@ -325,7 +344,8 @@
                         <h2>Hand over the server work.</h2>
                         <p>Get a managed VPS, cloud or dedicated server, set up and looked after by the CloudMate team.</p>
                     </div>
-                    <a href="{{ route('contact') }}" class="cmds-btn cmds-btn-white">Get a Free Quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="{{ route('contact') }}" class="cmds-btn cmds-btn-white">Get a Free Quote <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>

@@ -369,7 +369,6 @@
         max-width: 680px;
         margin: 0 auto;
     }
-  
 }
 
 @media (max-width: 600px) {
@@ -810,6 +809,13 @@
     .cmwp-saving-badge {
         margin: 3px 0;
     }
+}
+
+/* The popular plan uses the CloudMate logo blue instead of the page accent (this page only). */
+.cmwp-pricing-section .cm-plan-card.is-popular {
+    --plan-tone: #1492ea;
+    --plan-tone-2: #0b6fd0;
+    --plan-tone-soft: #e9f4fe;
 }
 
 /* 6. WOOCOMMERCE SHOWCASE -------------------------------------------------- */
@@ -2057,4 +2063,578 @@
     max-width: 760px;
     height: auto;
     margin-inline: auto;
+}
+
+/* 3b. HERO — blue band, split heading, browser mockup ---------------------- */
+/* Own class names (cmwpx-) so the shared theme hero rules in theme.css don't apply.
+   The hero is one canvas, 1019 × 600 units, laid out from the reference design.
+   1 unit (--u) = 1/1019 of the hero's width, capped by the screen height and at 1920px. */
+
+.cmwpx-hero {
+    --hx-blue: #1492ea; /* CloudMate logo blue */
+    --hx-deep: #1d5f9a; /* darker logo blue */
+    --hx-lime: #d8ef3c;
+    --hx-ink: #1d1b45;
+    --hx-purple: #4b1a8f;
+    --hx-select: #4a5ce0;
+    --hx-font: "Outfit", var(--font-body);
+    position: relative;
+    z-index: 2;
+    container-type: inline-size;
+    background:
+        radial-gradient(48% 60% at 50% 88%, rgba(255, 255, 255, 0.28), transparent 70%),
+        radial-gradient(40% 50% at 0% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
+        linear-gradient(180deg, #1492ea 0%, #0d82dc 100%);
+    color: #fff;
+    font-family: var(--hx-font);
+}
+.cmwpx-canvas {
+    /* Scale to the width, but never taller than the screen below the navbar
+       (600 units of hero + a little room for the badge), so it fits in one view. */
+    --u: min(calc(100cqw / 1019), calc((100svh - 96px) / 625), 1.884px);
+    /* --ux: horizontal unit, so the layout spans 90% of the screen width
+       (the reference spans 883 units, from the heading to the intro's right edge). */
+    --ux: max(var(--u), calc(90cqw / 883));
+    --win-l: calc(50% - 300 * var(--ux)); /* browser window: left edge */
+    --win-r: calc(50% + 300 * var(--ux)); /* and right edge */
+    position: relative;
+    width: 100%;
+    height: calc(600 * var(--u));
+    margin-inline: auto;
+}
+.cmwpx-canvas > * {
+    position: absolute;
+}
+
+/* Heading and intro --------------------------------------------------------- */
+.cmwpx-hero .cmwpx-title {
+    top: calc(40 * var(--u));
+    left: 5cqw;
+    margin: 0;
+    color: #fff;
+    font-family: var(--hx-font);
+    font-size: calc(48 * var(--u));
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+.cmwpx-title em {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.01em;
+}
+.cmwpx-intro {
+    top: calc(46 * var(--u));
+    right: 5cqw;
+    width: calc(330 * var(--u));
+}
+.cmwpx-hero .cmwpx-intro p {
+    margin: 0 0 calc(18 * var(--u));
+    color: #fff;
+    font-size: calc(16 * var(--u));
+    font-weight: 300;
+    line-height: 1.5;
+}
+.cmwpx-buttons {
+    display: flex;
+    gap: calc(6 * var(--u));
+}
+.cmwpx-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    height: calc(35 * var(--u));
+    padding: 0 calc(17 * var(--u));
+    border-radius: 99px;
+    font-size: calc(12 * var(--u));
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.cmwpx-btn-lime {
+    background: var(--hx-lime);
+    color: var(--hx-ink);
+}
+.cmwpx-btn-lime:hover {
+    background: #e6f86a;
+    color: var(--hx-ink);
+}
+.cmwpx-btn-line {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+}
+.cmwpx-btn-line:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+}
+
+/* Browser window ------------------------------------------------------------ */
+.cmwpx-window {
+    top: calc(212 * var(--u));
+    left: var(--win-l);
+    width: calc(600 * var(--ux));
+    height: calc(388 * var(--u));
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-bottom: 0;
+    border-radius: calc(14 * var(--u)) calc(14 * var(--u)) 0 0;
+    background:
+        radial-gradient(60% 45% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%),
+        linear-gradient(180deg, #f8efff 0%, #efdcff 50%, #e2c6fb 100%);
+    box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) rgba(3, 45, 110, 0.4);
+    color: var(--hx-purple);
+}
+.cmwpx-window > * {
+    position: absolute;
+}
+.cmwpx-site-nav {
+    top: calc(16 * var(--u));
+    left: calc(16 * var(--u));
+    right: calc(16 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    font-size: calc(6.5 * var(--u));
+    color: #2b1b5c;
+}
+.cmwpx-site-nav strong {
+    font-size: calc(12 * var(--u));
+    font-weight: 600;
+    color: #2b1b5c;
+}
+.cmwpx-site-links {
+    display: flex;
+    gap: calc(15 * var(--u));
+    margin: 0 auto;
+    padding-left: calc(40 * var(--u));
+}
+.cmwpx-site-links i,
+.cmwpx-tld i,
+.cmwpx-field i {
+    font-size: 0.7em;
+}
+.cmwpx-site-cta {
+    padding: calc(4 * var(--u)) calc(5 * var(--u));
+    border: 1px solid #2b1b5c;
+    border-radius: calc(3 * var(--u));
+}
+.cmwpx-select {
+    top: calc(64 * var(--u));
+    left: calc(50% - 182 * var(--u));
+    width: calc(364 * var(--u));
+    height: calc(78 * var(--u));
+    display: grid;
+    place-items: center;
+    border: calc(1.2 * var(--u)) solid var(--hx-select);
+}
+.cmwpx-select b,
+.cmwpx-aa-big b {
+    position: absolute;
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border: calc(1.2 * var(--u)) solid var(--hx-select);
+    background: #fff;
+}
+.cmwpx-select .tl, .cmwpx-aa-big .tl { top: calc(-3.5 * var(--u)); left: calc(-3.5 * var(--u)); }
+.cmwpx-select .tr, .cmwpx-aa-big .tr { top: calc(-3.5 * var(--u)); right: calc(-3.5 * var(--u)); }
+.cmwpx-select .bl, .cmwpx-aa-big .bl { bottom: calc(-3.5 * var(--u)); left: calc(-3.5 * var(--u)); }
+.cmwpx-select .br, .cmwpx-aa-big .br { bottom: calc(-3.5 * var(--u)); right: calc(-3.5 * var(--u)); }
+.cmwpx-hero .cmwpx-select p {
+    margin: 0;
+    color: var(--hx-purple);
+    font-size: calc(30 * var(--u));
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+}
+.cmwpx-cursor {
+    top: calc(127 * var(--u));
+    left: calc(50% - 3.5 * var(--u));
+    width: calc(22 * var(--u));
+    height: calc(22 * var(--u));
+    fill: #fff;
+    stroke: #111;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+}
+.cmwpx-hero .cmwpx-site-sub {
+    top: calc(148 * var(--u));
+    left: calc(50% - 107.5 * var(--u));
+    width: calc(215 * var(--u));
+    margin: 0;
+    color: var(--hx-purple);
+    font-size: calc(7.5 * var(--u));
+    line-height: 1.4;
+    text-align: center;
+}
+.cmwpx-site-btn {
+    top: calc(177 * var(--u));
+    left: calc(50% - 31.5 * var(--u));
+    width: calc(63 * var(--u));
+    height: calc(23 * var(--u));
+    display: grid;
+    place-items: center;
+    border-radius: 99px;
+    background: #7b3fe4;
+    box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(123, 63, 228, 0.35);
+    color: #fff;
+    font-size: calc(6.3 * var(--u));
+}
+/* Lower half of the mock site: a dim media block with a faded headline */
+/* Lower half of the mock site: a row of preview cards */
+.cmwpx-site-cards {
+    top: calc(292 * var(--u));
+    left: 6%;
+    right: 6%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(12 * var(--u));
+}
+.cmwpx-card {
+    display: flex;
+    flex-direction: column;
+    gap: calc(5 * var(--u));
+    padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(10 * var(--u));
+    border-radius: calc(9 * var(--u));
+    background: #fff;
+    box-shadow: 0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(90, 50, 170, 0.14);
+}
+.cmwpx-card-img {
+    height: calc(58 * var(--u));
+    margin-bottom: calc(3 * var(--u));
+    border-radius: calc(6 * var(--u));
+    background: linear-gradient(135deg, #8f7cff, #c59bff);
+}
+.cmwpx-card-img.b { background: linear-gradient(135deg, #ffb48a, #ff7fa8); }
+.cmwpx-card-img.c { background: linear-gradient(135deg, #6fe0c0, #2fb3a0); }
+.cmwpx-card-img.d { background: linear-gradient(135deg, #7cc8ff, #3a8dff); }
+.cmwpx-card b,
+.cmwpx-card span {
+    height: calc(4 * var(--u));
+    border-radius: 9px;
+    background: #e6e2f3;
+}
+.cmwpx-card b {
+    width: 70%;
+    height: calc(6 * var(--u));
+    background: #3b2a6e;
+    opacity: 0.8;
+}
+.cmwpx-card span.short {
+    width: 55%;
+}
+.cmwpx-window::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(70 * var(--u));
+    background: linear-gradient(180deg, transparent, rgba(226, 198, 251, 0.95));
+    pointer-events: none;
+}
+
+/* Things floating over the window ------------------------------------------ */
+.cmwpx-domain {
+    z-index: 2;
+    top: calc(430 * var(--u));
+    left: calc(50% - 280 * var(--u));
+    width: calc(560 * var(--u));
+    height: calc(46 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    padding: 0 calc(4 * var(--u)) 0 calc(15 * var(--u));
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(60, 30, 150, 0.28);
+}
+.cmwpx-domain input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--hx-ink);
+    font: inherit;
+    font-size: calc(11.5 * var(--u));
+}
+.cmwpx-domain input::placeholder {
+    color: #555a70;
+}
+.cmwpx-tld {
+    color: var(--hx-ink);
+    font-size: calc(11.5 * var(--u));
+    white-space: nowrap;
+}
+.cmwpx-domain button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(6 * var(--u));
+    width: calc(104 * var(--u));
+    height: calc(38 * var(--u));
+    margin-left: calc(8 * var(--u));
+    border: 0;
+    border-radius: 99px;
+    background: var(--hx-deep);
+    color: #fff;
+    font: inherit;
+    font-size: calc(11.5 * var(--u));
+    font-weight: 500;
+    cursor: pointer;
+}
+.cmwpx-domain button:hover {
+    background: #164c7d;
+}
+.cmwpx-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.cmwpx-url {
+    z-index: 3;
+    top: calc(182 * var(--u));
+    left: calc(var(--win-l) + 120 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(11 * var(--u));
+    height: calc(32 * var(--u));
+    padding: 0 calc(14 * var(--u));
+    border-radius: calc(8 * var(--u));
+    background: #fff;
+    box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(15, 10, 70, 0.28);
+    color: #111;
+    font-size: calc(10.5 * var(--u));
+    font-weight: 500;
+    transform: rotate(-4deg);
+}
+.cmwpx-url i {
+    font-size: calc(12 * var(--u));
+}
+
+/* Editor panels ------------------------------------------------------------- */
+.cmwpx-panel {
+    z-index: 3;
+    border-radius: calc(10 * var(--u));
+    background: #fff;
+    box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(15, 10, 70, 0.28);
+    color: var(--hx-ink);
+}
+.cmwpx-hero .cmwpx-panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 calc(-12 * var(--u)) calc(8 * var(--u));
+    padding: 0 calc(12 * var(--u)) calc(8 * var(--u));
+    border-bottom: 1px solid #ececf2;
+    font-size: calc(7.5 * var(--u));
+    font-weight: 600;
+}
+.cmwpx-hero .cmwpx-label {
+    margin: calc(6 * var(--u)) 0 calc(4 * var(--u));
+    font-size: calc(7 * var(--u));
+    font-weight: 600;
+}
+.cmwpx-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(18 * var(--u));
+    padding: 0 calc(6 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: #f1f1f5;
+    color: #555a70;
+    font-size: calc(6.3 * var(--u));
+}
+.cmwpx-field.is-focus {
+    height: calc(20 * var(--u));
+    border: calc(1.2 * var(--u)) solid #3d3a9e;
+}
+.cmwpx-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(8 * var(--u));
+}
+.cmwpx-typo {
+    top: calc(258 * var(--u));
+    left: calc(var(--win-l) - 146 * var(--u));
+    width: calc(150 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+    transform: rotate(-5deg);
+}
+.cmwpx-fill {
+    top: calc(446 * var(--u));
+    left: calc(var(--win-l) - 110 * var(--u));
+    width: calc(128 * var(--u));
+    padding: calc(2 * var(--u)) calc(10 * var(--u)) calc(9 * var(--u));
+}
+.cmwpx-fill .cmwpx-field {
+    justify-content: flex-start;
+}
+.cmwpx-fill .cmwpx-field span {
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+}
+.cmwpx-swatch {
+    width: calc(9 * var(--u));
+    height: calc(9 * var(--u));
+    border-radius: calc(2 * var(--u));
+    background: var(--hx-lime);
+}
+
+.cmwpx-aa {
+    z-index: 3;
+    top: calc(230 * var(--u));
+    left: calc(var(--win-r) + 24 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    width: calc(106 * var(--u));
+    height: calc(54 * var(--u));
+    padding-left: calc(17 * var(--u));
+    border-radius: calc(9 * var(--u));
+    background: var(--hx-lime);
+    box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) rgba(15, 10, 70, 0.3);
+    color: var(--hx-ink);
+    font-size: calc(12 * var(--u));
+    transform: rotate(-5deg);
+}
+.cmwpx-aa-big {
+    position: relative;
+    padding: 0 calc(4 * var(--u));
+    border: calc(1.2 * var(--u)) solid var(--hx-select);
+    font-size: calc(24 * var(--u));
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.cmwpx-size {
+    top: calc(322 * var(--u));
+    left: calc(var(--win-r) - 37 * var(--u));
+    width: calc(148 * var(--u));
+    padding: calc(10 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+    transform: rotate(5deg);
+}
+.cmwpx-size .cmwpx-panel-title i {
+    font-size: calc(9 * var(--u));
+}
+.cmwpx-kv {
+    display: grid;
+    grid-template-columns: calc(40 * var(--u)) 1fr 1fr;
+    align-items: center;
+    gap: calc(5 * var(--u));
+    margin-top: calc(6 * var(--u));
+    font-size: calc(6.3 * var(--u));
+}
+.cmwpx-kv > span {
+    color: #3c3f55;
+}
+.cmwpx-kv .cmwpx-field {
+    height: calc(17 * var(--u));
+    padding-inline: calc(5 * var(--u));
+}
+.cmwpx-seg {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(4 * var(--u));
+}
+.cmwpx-seg i {
+    display: grid;
+    place-items: center;
+    height: calc(15 * var(--u));
+    border-radius: calc(3 * var(--u));
+    color: #b4b7c6;
+    font-size: calc(6 * var(--u));
+}
+.cmwpx-seg i.on {
+    background: var(--hx-deep);
+    color: #fff;
+}
+.cmwpx-add {
+    grid-column: span 2;
+    justify-content: flex-start;
+    border: 1px dashed #dcdde6;
+    background: #f7f7fa;
+}
+.cmwpx-add span {
+    display: flex;
+    align-items: center;
+    gap: calc(5 * var(--u));
+    color: #9a9db0;
+}
+
+/* Sticker across the band's bottom edge */
+.cmwpx-badge {
+    z-index: 5;
+    top: calc(536 * var(--u));
+    right: 3cqw;
+    display: grid;
+    place-items: center;
+    width: calc(78 * var(--u));
+    height: calc(78 * var(--u));
+    background: var(--hx-lime);
+    clip-path: polygon(50% 0%, 59.5% 7.8%, 71.6% 5.5%, 76.5% 16.8%, 88.5% 19.2%, 87.3% 31.5%, 96.3% 39.6%, 90.3% 50%, 96.3% 60.4%, 87.3% 68.5%, 88.5% 80.8%, 76.5% 83.2%, 71.6% 94.5%, 59.5% 92.2%, 50% 100%, 40.5% 92.2%, 28.4% 94.5%, 23.5% 83.2%, 11.5% 80.8%, 12.7% 68.5%, 3.7% 60.4%, 9.7% 50%, 3.7% 39.6%, 12.7% 31.5%, 11.5% 19.2%, 23.5% 16.8%, 28.4% 5.5%, 40.5% 7.8%);
+}
+.cmwpx-badge span {
+    display: grid;
+    place-items: center;
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+    border: calc(1.3 * var(--u)) solid var(--hx-deep);
+    border-radius: 50%;
+    color: var(--hx-deep);
+    font-size: calc(8.5 * var(--u));
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    transform: rotate(-10deg);
+}
+
+/* Phones and small tablets: heading, text and buttons only ----------------- */
+@media (max-width: 850px) {
+    .cmwpx-hero {
+        padding: 44px 24px 52px;
+    }
+    .cmwpx-canvas {
+        --u: 1px;
+        width: auto;
+        height: auto;
+    }
+    .cmwpx-canvas > * {
+        position: static;
+    }
+    .cmwpx-hero .cmwpx-title {
+        font-size: clamp(34px, 8vw, 48px);
+    }
+    .cmwpx-title br {
+        display: none;
+    }
+    .cmwpx-intro {
+        width: auto;
+        margin-top: 22px;
+    }
+    .cmwpx-btn {
+        height: 44px;
+        padding: 0 20px;
+        font-size: 14px;
+    }
+    .cmwpx-hero .cmwpx-intro p {
+        font-size: 15px;
+    }
+    /* Same rule as mobile.css: no hero visuals on phones */
+    .cmwpx-canvas > :not(.cmwpx-title, .cmwpx-intro) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmwpx-btn { transition: none; }
 }

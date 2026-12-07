@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "laravel",
-      "runtimeExecutable": "php",
+      "runtimeExecutable": "C:/Users/91883/.config/herd-lite/bin/php.exe",
       "runtimeArgs": ["artisan", "serve", "--port=8000"],
       "port": 8000
     }

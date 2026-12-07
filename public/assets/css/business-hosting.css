@@ -72,7 +72,6 @@
     outline-offset: 4px;
 }
 
-
 /* ==========================================================
    01. COMMON HEADINGS
    ========================================================== */
@@ -126,7 +125,6 @@
     line-height: 1.5;
 }
 
-
 /* ==========================================================
    02. COMMON BUTTONS
    ========================================================== */
@@ -178,8 +176,7 @@
     background: var(--blue-dark);
     border-color: var(--blue-dark);
 
-    box-shadow:
-        0 5px 15px rgba(8, 120, 212, 0.13);
+    box-shadow: 0 5px 15px rgba(8, 120, 212, 0.13);
 }
 
 .cmbiz-btn-outline {
@@ -204,7 +201,6 @@
     background: #edf5ff;
 }
 
-
 /* ==========================================================
    03. HERO BACKGROUND
    ========================================================== */
@@ -221,11 +217,7 @@
             rgba(137, 189, 248, 0.37),
             transparent 55%
         ),
-        linear-gradient(
-            115deg,
-            #f1f6fc 0%,
-            #e9f3ff 100%
-        );
+        linear-gradient(115deg, #f1f6fc 0%, #e9f3ff 100%);
 }
 
 .cmbiz-hero::before {
@@ -240,7 +232,7 @@
     width: 850px;
     height: 750px;
 
-    background: rgba(107, 173, 243, 0.10);
+    background: rgba(107, 173, 243, 0.1);
 
     border-radius: 45% 55% 48% 52%;
 
@@ -260,18 +252,16 @@
     width: 550px;
     height: 400px;
 
-    background: rgba(147, 194, 250, 0.10);
+    background: rgba(147, 194, 250, 0.1);
 
     border-radius: 50%;
 
     pointer-events: none;
 }
 
-
 /* ==========================================================
    04. BREADCRUMB
    ========================================================== */
-
 
 /* ==========================================================
    05. HERO LAYOUT
@@ -343,7 +333,6 @@
     padding-inline: 25px;
 }
 
-
 /* ==========================================================
    06. HERO HIGHLIGHTS
    ========================================================== */
@@ -351,8 +340,7 @@
 .cmbiz-hero-highlights {
     display: grid;
 
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 12px;
 
@@ -399,7 +387,6 @@
     line-height: 1.5;
 }
 
-
 /* ==========================================================
    07. HERO DASHBOARD IMAGE
    ========================================================== */
@@ -433,12 +420,11 @@
 
     inset: -7% -5%;
 
-    background:
-        radial-gradient(
-            ellipse,
-            rgba(164, 204, 252, 0.55),
-            transparent 72%
-        );
+    background: radial-gradient(
+        ellipse,
+        rgba(164, 204, 252, 0.55),
+        transparent 72%
+    );
 
     border-radius: 45%;
 }
@@ -451,12 +437,8 @@
 
     object-fit: contain;
 
-    filter:
-        drop-shadow(
-            0 18px 20px rgba(22, 67, 121, 0.13)
-        );
+    filter: drop-shadow(0 18px 20px rgba(22, 67, 121, 0.13));
 }
-
 
 /* ==========================================================
    08. FLOATING DASHBOARD CARDS
@@ -477,8 +459,7 @@
     border: 1px solid #e3edf9;
     border-radius: 11px;
 
-    box-shadow:
-        0 7px 19px rgba(20, 69, 125, 0.12);
+    box-shadow: 0 7px 19px rgba(20, 69, 125, 0.12);
 
     white-space: nowrap;
 }
@@ -526,7 +507,6 @@
     bottom: 0;
 }
 
-
 /* ==========================================================
    09. TRUST STRIP
    ========================================================== */
@@ -537,8 +517,7 @@
 
     display: grid;
 
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     margin-top: 22px;
 
@@ -547,8 +526,7 @@
     border: 1px solid #dce7f4;
     border-radius: 13px;
 
-    box-shadow:
-        0 5px 18px rgba(16, 32, 61, 0.035);
+    box-shadow: 0 5px 18px rgba(16, 32, 61, 0.035);
 }
 
 .cmbiz-trust-item {
@@ -606,7 +584,6 @@
     line-height: 1.5;
 }
 
-
 /* ==========================================================
    10. PRICING SECTION
    ========================================================== */
@@ -620,7 +597,6 @@
 .cmbiz-pricing .cmbiz-heading {
     margin-bottom: 26px;
 }
-
 
 /* ==========================================================
    11. SHARED PRICING TOGGLE
@@ -681,8 +657,7 @@
     color: #ffffff;
     background: var(--blue);
 
-    box-shadow:
-        0 3px 8px rgba(8, 120, 212, 0.15);
+    box-shadow: 0 3px 8px rgba(8, 120, 212, 0.15);
 }
 
 .cmbiz-saving-badge {
@@ -748,7 +723,6 @@
     color: var(--blue);
 }
 
-
 /* ==========================================================
    19. BUSINESS BENEFITS SECTION
    ========================================================== */
@@ -775,20 +749,13 @@
 
     padding: 26px;
 
-    background:
-        linear-gradient(
-            115deg,
-            #eaf3ff,
-            #f1f6fc 55%,
-            #e4effd
-        );
+    background: linear-gradient(115deg, #eaf3ff, #f1f6fc 55%, #e4effd);
 
     border: 1px solid #dfeafa;
     border-radius: 22px;
 
     overflow: hidden;
 }
-
 
 /* ==========================================================
    20. BENEFITS INTRODUCTION
@@ -880,7 +847,6 @@
     margin-top: 3px;
 }
 
-
 /* ==========================================================
    21. BENEFITS DASHBOARD ARTWORK
    ========================================================== */
@@ -902,12 +868,8 @@
 
     object-fit: contain;
 
-    filter:
-        drop-shadow(
-            0 12px 16px rgba(28, 71, 122, 0.10)
-        );
+    filter: drop-shadow(0 12px 16px rgba(28, 71, 122, 0.1));
 }
-
 
 /* ==========================================================
    22. SIX HORIZONTAL FEATURE CARDS
@@ -916,8 +878,7 @@
 .cmbiz-feature-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     align-content: center;
     align-items: stretch;
@@ -941,8 +902,7 @@
     border: 1px solid #dce6f4;
     border-radius: 12px;
 
-    box-shadow:
-        0 3px 10px rgba(20, 55, 100, 0.025);
+    box-shadow: 0 3px 10px rgba(20, 55, 100, 0.025);
 
     transition:
         background 0.2s ease,
@@ -986,7 +946,6 @@
     line-height: 1.65;
 }
 
-
 /* ==========================================================
    23. THREE-STEP LAUNCH SECTION
    ========================================================== */
@@ -1006,8 +965,7 @@
 .cmbiz-launch-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 40px;
 
@@ -1036,7 +994,6 @@
     border-radius: 13px;
 }
 
-
 /* Step number */
 
 .cmbiz-step-number {
@@ -1053,19 +1010,13 @@
 
     color: #ffffff;
 
-    background:
-        linear-gradient(
-            145deg,
-            #3297ee,
-            #0878d4
-        );
+    background: linear-gradient(145deg, #3297ee, #0878d4);
 
     border-radius: 50%;
 
     font-size: 12px;
     font-weight: 600;
 }
-
 
 /* Step icon */
 
@@ -1081,12 +1032,7 @@
 
     color: var(--blue);
 
-    background:
-        linear-gradient(
-            145deg,
-            #eff7ff,
-            #dcecff
-        );
+    background: linear-gradient(145deg, #eff7ff, #dcecff);
 
     border: 1px solid #d6e7fa;
     border-radius: 12px;
@@ -1111,7 +1057,6 @@
     line-height: 1.65;
 }
 
-
 /* Arrow between steps */
 
 .cmbiz-step-arrow {
@@ -1134,7 +1079,6 @@
     font-size: 16px;
 }
 
-
 /* ==========================================================
    24. BUSINESS USE CASES
    ========================================================== */
@@ -1150,8 +1094,7 @@
 .cmbiz-usecase-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 
     gap: 12px;
 }
@@ -1172,8 +1115,7 @@
     border: 1px solid #dce6f2;
     border-radius: 11px;
 
-    box-shadow:
-        0 3px 9px rgba(16, 32, 61, 0.025);
+    box-shadow: 0 3px 9px rgba(16, 32, 61, 0.025);
 
     transition:
         background 0.2s ease,
@@ -1212,7 +1154,6 @@
     line-height: 1.65;
 }
 
-
 /* ==========================================================
    25. TRUST & CUSTOMER SECTION
    ========================================================== */
@@ -1246,12 +1187,7 @@
 
     padding: 24px;
 
-    background:
-        linear-gradient(
-            115deg,
-            #f1f6fc,
-            #e7f1fd
-        );
+    background: linear-gradient(115deg, #f1f6fc, #e7f1fd);
 
     border: 1px solid #dce7f5;
     border-radius: 14px;
@@ -1282,7 +1218,6 @@
     line-height: 1.7;
 }
 
-
 /* ==========================================================
    26. TRUST STATISTICS
    ========================================================== */
@@ -1290,8 +1225,7 @@
 .cmbiz-proof-stats {
     display: grid;
 
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     padding: 20px 8px;
 
@@ -1350,7 +1284,6 @@
     font-size: 10px;
     line-height: 1.5;
 }
-
 
 /* ==========================================================
    27. OPTIONAL VERIFIED CUSTOMER TESTIMONIAL
@@ -1439,7 +1372,6 @@
     font-size: 11px;
 }
 
-
 /* ==========================================================
    28. HOSTING ADVICE CARD
    ========================================================== */
@@ -1513,7 +1445,6 @@
     text-underline-offset: 4px;
 }
 
-
 /* ==========================================================
    29. FINAL CTA BANNER
    ========================================================== */
@@ -1530,8 +1461,7 @@
 
     display: grid;
 
-    grid-template-columns:
-        90px minmax(0, 1fr) auto;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
 
     align-items: center;
 
@@ -1541,13 +1471,7 @@
 
     color: #ffffff;
 
-    background:
-        linear-gradient(
-            115deg,
-            #0878d4,
-            #055dc4 55%,
-            #168de8
-        );
+    background: linear-gradient(115deg, #0878d4, #055dc4 55%, #168de8);
 
     border-radius: 17px;
 
@@ -1566,7 +1490,7 @@
     width: 480px;
     height: 310px;
 
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.1);
 
     border-radius: 50%;
 
@@ -1599,8 +1523,7 @@
 
     color: #ffffff;
 
-    border-right:
-        1px solid rgba(255, 255, 255, 0.28);
+    border-right: 1px solid rgba(255, 255, 255, 0.28);
 
     font-size: 45px;
 }
@@ -1634,13 +1557,11 @@
     white-space: nowrap;
 }
 
-
 /* ==========================================================
    30. SMALLER DESKTOP
    ========================================================== */
 
 @media (max-width: 1350px) {
-
     .cmbiz-hero-grid {
         gap: 22px;
     }
@@ -1765,16 +1686,13 @@
     .cmbiz-usecase-card p {
         font-size: 10px;
     }
-
 }
-
 
 /* ==========================================================
    31. TABLETS & SMALL LAPTOPS
    ========================================================== */
 
 @media (max-width: 1100px) {
-
     .cmbiz-container {
         width: calc(100% - 48px);
     }
@@ -1788,8 +1706,7 @@
     }
 
     .cmbiz-hero-highlights {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 18px;
     }
@@ -1841,8 +1758,7 @@
     }
 
     .cmbiz-feature-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .cmbiz-step {
@@ -1854,8 +1770,7 @@
     }
 
     .cmbiz-usecase-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .cmbiz-proof-grid {
@@ -1865,16 +1780,13 @@
     .cmbiz-proof-main {
         min-height: 180px;
     }
-
 }
-
 
 /* ==========================================================
    32. TABLET PORTRAIT
    ========================================================== */
 
 @media (max-width: 850px) {
-
     .cmbiz-section {
         padding-block: 40px;
     }
@@ -1908,8 +1820,7 @@
     }
 
     .cmbiz-hero-highlights {
-        grid-template-columns:
-            repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
 
         text-align: left;
     }
@@ -1924,21 +1835,19 @@
     }
 
     .cmbiz-trust-strip {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cmbiz-trust-item:nth-child(2)::after {
         display: none;
     }
 
-    .cmbiz-trust-item:nth-child(-n+2) {
+    .cmbiz-trust-item:nth-child(-n + 2) {
         border-bottom: 1px solid var(--line);
     }
 
     .cmbiz-feature-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cmbiz-benefits-intro h2 {
@@ -1954,8 +1863,7 @@
     }
 
     .cmbiz-final-cta {
-        grid-template-columns:
-            65px minmax(0, 1fr);
+        grid-template-columns: 65px minmax(0, 1fr);
 
         gap: 20px;
     }
@@ -1964,16 +1872,13 @@
         grid-column: 2;
         justify-self: start;
     }
-
 }
-
 
 /* ==========================================================
    33. MOBILE RESPONSIVENESS
    ========================================================== */
 
 @media (max-width: 600px) {
-
     .cmbiz-container {
         width: calc(100% - 32px);
     }
@@ -1993,7 +1898,6 @@
     .cmbiz-heading p {
         font-size: 12px;
     }
-
 
     /* Hero */
 
@@ -2025,8 +1929,7 @@
     }
 
     .cmbiz-hero-highlights {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 17px;
 
@@ -2051,7 +1954,6 @@
         display: none;
     }
 
-
     /* Trust strip */
 
     .cmbiz-trust-item {
@@ -2075,7 +1977,6 @@
     .cmbiz-trust-item small {
         font-size: 9px;
     }
-
 
     /* Billing toggle */
 
@@ -2103,7 +2004,6 @@
     .cmbiz-pricing-note {
         font-size: 10px;
     }
-
 
     /* Business features */
 
@@ -2165,7 +2065,6 @@
         font-size: 12px;
     }
 
-
     /* Three-step launch process */
 
     .cmbiz-launch-grid {
@@ -2196,17 +2095,13 @@
         left: 50%;
         bottom: -27px;
 
-        transform:
-            translateX(-50%)
-            rotate(90deg);
+        transform: translateX(-50%) rotate(90deg);
     }
-
 
     /* Business use cases */
 
     .cmbiz-usecase-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 11px;
     }
@@ -2228,7 +2123,6 @@
     .cmbiz-usecase-card p {
         font-size: 11px;
     }
-
 
     /* Customer trust */
 
@@ -2263,7 +2157,6 @@
     .cmbiz-stat > small {
         font-size: 9px;
     }
-
 
     /* Final CTA */
 
@@ -2306,16 +2199,13 @@
 
         white-space: normal;
     }
-
 }
-
 
 /* ==========================================================
    34. VERY SMALL MOBILE SCREENS
    ========================================================== */
 
 @media (max-width: 360px) {
-
     .cmbiz-container {
         width: calc(100% - 24px);
     }
@@ -2349,16 +2239,13 @@
     .cmbiz-usecase-card {
         min-height: 0;
     }
-
 }
-
 
 /* ==========================================================
    35. REDUCED MOTION
    ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     .cmbiz *,
     .cmbiz *::before,
     .cmbiz *::after {
@@ -2366,5 +2253,4 @@
         animation: none !important;
         scroll-behavior: auto !important;
     }
-
 }

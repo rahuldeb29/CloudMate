@@ -25,19 +25,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const DEFAULT_VISIBLE = 6;
     const BRANDS = ["all", "intel", "amd"];
-    const DEFAULTS = { brand: "all", ram: 0, storage: "all", budget: 0, search: [], sort: "default", expanded: false };
+    const DEFAULTS = {
+        brand: "all",
+        ram: 0,
+        storage: "all",
+        budget: 0,
+        search: [],
+        sort: "default",
+        expanded: false,
+    };
     const state = { ...DEFAULTS };
 
-    const servers = Array.from(tableBody.querySelectorAll(".cmdedi-server-row"), (row) => ({
-        element: row,
-        brand: row.dataset.brand || "",
-        ram: Number(row.dataset.ram),
-        storage: row.dataset.storage || "",
-        price: Number(row.dataset.price),
-        cores: Number(row.dataset.cores),
-        order: Number(row.dataset.order),
-        search: (row.dataset.search || "").toLowerCase()
-    }));
+    const servers = Array.from(
+        tableBody.querySelectorAll(".cmdedi-server-row"),
+        (row) => ({
+            element: row,
+            brand: row.dataset.brand || "",
+            ram: Number(row.dataset.ram),
+            storage: row.dataset.storage || "",
+            price: Number(row.dataset.price),
+            cores: Number(row.dataset.cores),
+            order: Number(row.dataset.order),
+            search: (row.dataset.search || "").toLowerCase(),
+        }),
+    );
 
     // Ties on RAM and cores fall back to the cheaper server first.
     const SORTS = {
@@ -45,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "price-desc": (a, b) => b.price - a.price,
         "ram-desc": (a, b) => b.ram - a.ram || a.price - b.price,
         "cores-desc": (a, b) => b.cores - a.cores || a.price - b.price,
-        default: (a, b) => a.order - b.order
+        default: (a, b) => a.order - b.order,
     };
 
     const matches = (server) =>
@@ -56,8 +67,12 @@ document.addEventListener("DOMContentLoaded", () => {
         state.search.every((word) => server.search.includes(word));
 
     function render() {
-        const matching = servers.filter(matches).sort(SORTS[state.sort] || SORTS.default);
-        const visible = state.expanded ? matching : matching.slice(0, DEFAULT_VISIBLE);
+        const matching = servers
+            .filter(matches)
+            .sort(SORTS[state.sort] || SORTS.default);
+        const visible = state.expanded
+            ? matching
+            : matching.slice(0, DEFAULT_VISIBLE);
 
         // Hide every row, then re-append the visible ones in order (above the empty state).
         servers.forEach((server) => (server.element.hidden = true));
@@ -79,11 +94,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (showMoreButton) {
             showMoreButton.hidden = matching.length <= DEFAULT_VISIBLE;
-            showMoreButton.setAttribute("aria-expanded", String(state.expanded));
+            showMoreButton.setAttribute(
+                "aria-expanded",
+                String(state.expanded),
+            );
 
             const label = showMoreButton.querySelector("span");
             if (label) {
-                label.textContent = state.expanded ? "Show Fewer Servers" : `View All ${matching.length} Servers`;
+                label.textContent = state.expanded
+                    ? "Show Fewer Servers"
+                    : `View All ${matching.length} Servers`;
             }
         }
 
@@ -102,16 +122,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     brandButtons.forEach((button) => {
         button.addEventListener("click", () => {
-            if (BRANDS.includes(button.dataset.dediBrand)) setFilter({ brand: button.dataset.dediBrand });
+            if (BRANDS.includes(button.dataset.dediBrand))
+                setFilter({ brand: button.dataset.dediBrand });
         });
     });
 
-    ramFilter?.addEventListener("change", () => setFilter({ ram: Number(ramFilter.value) || 0 }));
-    storageFilter?.addEventListener("change", () => setFilter({ storage: storageFilter.value }));
-    budgetFilter?.addEventListener("change", () => setFilter({ budget: Number(budgetFilter.value) || 0 }));
+    ramFilter?.addEventListener("change", () =>
+        setFilter({ ram: Number(ramFilter.value) || 0 }),
+    );
+    storageFilter?.addEventListener("change", () =>
+        setFilter({ storage: storageFilter.value }),
+    );
+    budgetFilter?.addEventListener("change", () =>
+        setFilter({ budget: Number(budgetFilter.value) || 0 }),
+    );
 
     searchInput?.addEventListener("input", () => {
-        setFilter({ search: searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean) });
+        setFilter({
+            search: searchInput.value
+                .trim()
+                .toLowerCase()
+                .split(/\s+/)
+                .filter(Boolean),
+        });
     });
 
     sortFilter?.addEventListener("change", () => {
@@ -137,7 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     page.querySelector("#dedi-reset")?.addEventListener("click", resetFilters);
-    page.querySelector("#dedi-empty-reset")?.addEventListener("click", resetFilters);
+    page.querySelector("#dedi-empty-reset")?.addEventListener(
+        "click",
+        resetFilters,
+    );
 
     render();
 });

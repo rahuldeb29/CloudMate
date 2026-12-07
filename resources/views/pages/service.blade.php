@@ -2,20 +2,20 @@
 
 {{--
 | PAGE: Service pages (one view, many URLs)
-| URL:  /web-development, /seo, /email-marketing, /data-center, /investor   (routes/web.php)
+| URL: /web-development, /seo, /email-marketing, /data-center, /investor (routes/web.php)
 |
 | Where the content comes from (edit these, not the markup, to change text or prices):
-|   Which URLs ........... routes/web.php (list of service slugs)
-|   All page content ..... config/service_pages.php [page key]
-|   Hero image, bento .... config/page_design.php [page key]
+| Which URLs ........... routes/web.php (list of service slugs)
+| All page content ..... config/service_pages.php [page key]
+| Hero image, bento .... config/page_design.php [page key]
 |
 | Shared sections used here:
-|   Bento card grid ...... components/bento-grid.blade.php
-|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+| Bento card grid ...... components/bento-grid.blade.php
+| Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
 |
-| Styles:  public/assets/css/company.css, ssl-domains.css, product-pages.css  (+ tokens.css and styles.css on every page)
-| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
-| Script:  public/assets/js/tech-logos.js (moving technology logos)
+| Styles: public/assets/css/company.css, ssl-domains.css, product-pages.css (+ tokens.css and styles.css on every page)
+| Theme: accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script: public/assets/js/tech-logos.js (moving technology logos)
 --}}
 
 {{-- Web Development, SEO, Email Marketing, Data Center and Investor Relations.

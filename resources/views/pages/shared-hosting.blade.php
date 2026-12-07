@@ -2,24 +2,24 @@
 
 {{--
 | PAGE: Shared Hosting
-| URL:  /shared-hosting   (routes/web.php)
+| URL: /shared-hosting (routes/web.php)
 |
 | Where the content comes from (edit these, not the markup, to change text or prices):
-|   Plans and prices ..... config/cloudmate.php "plans.shared"; checkout links "shared_hosting_checkout_urls"
-|   Section text ......... config/pages.php "shared" (ribbons, features, comparison rows, value strip)
-|   Plan finder .......... components/sig-site-fit.blade.php
-|   Hero price ........... components/hero-price.blade.php
+| Plans and prices ..... config/cloudmate.php "plans.shared"; checkout links "shared_hosting_checkout_urls"
+| Section text ......... config/pages.php "shared" (ribbons, features, comparison rows, value strip)
+| Plan finder .......... components/sig-site-fit.blade.php
+| Hero price ........... components/hero-price.blade.php
 |
 | Shared sections used here:
-|   Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
-|   FAQ section .......... components/faq.blade.php, questions in config/faq.php
-|   Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
-|   Google price data .... components/schema-offers.blade.php (structured data, not visible)
-|   Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
+| Card animations ...... components/card-scene.blade.php + assets/js/card-scenes.js
+| FAQ section .......... components/faq.blade.php, questions in config/faq.php
+| Plan cards ........... components/plan-card.blade.php (styles: assets/css/plan-card.css)
+| Google price data .... components/schema-offers.blade.php (structured data, not visible)
+| Number strip ......... components/stat-strip.blade.php (works out its numbers from config)
 |
-| Styles:  public/assets/css/shared-hosting.css  (+ tokens.css and styles.css on every page)
-| Theme:   accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
-| Script:  public/assets/js/pricing.js (Monthly / Yearly toggle)
+| Styles: public/assets/css/shared-hosting.css (+ tokens.css and styles.css on every page)
+| Theme: accent colour and hero layout set in config/theme.php (theme.css, theme-sections.css)
+| Script: public/assets/js/pricing.js (Monthly / Yearly toggle)
 --}}
 
 @section('title', 'Shared Hosting in India | LiteSpeed & cPanel | CloudMate')
@@ -69,7 +69,7 @@
         <section class="cmsh-hero" aria-labelledby="cmsh-hero-title">
             <div class="cmsh-container">
 
-               
+
 
                 <div class="cmsh-hero-grid">
 
@@ -100,7 +100,7 @@
                         {{-- Starting price (redesign: "price" hero, config/theme.php) --}}
                         @if (config('theme.pages.shared-hosting'))
                             @include('components.hero-price', [
-                                'amount' => '₹' . number_format(min(array_map(fn ($p) => (float) ($p['monthly_price'] ?? $p['price']), $plans)), 2),
+                                'amount' => '₹' . number_format(min(array_map(fn($p) => (float) ($p['monthly_price'] ?? $p['price']), $plans)), 2),
                                 'note' => 'Prices include 18% GST',
                                 'cta' => ['Explore plans', '#cmsh-plans', 'cmsh-btn cmsh-btn-primary'],
                             ])
@@ -114,7 +114,8 @@
                     </div>
 
                     <div class="cmsh-hero-visual">
-                        <img src="{{ asset('assets/images/hero-shared-hosting.webp') }}" alt="CloudMate shared hosting control panel and website dashboard" width="860" height="620"
+                        <img src="{{ asset('assets/images/hero-shared-hosting.webp') }}"
+                            alt="CloudMate shared hosting control panel and website dashboard" width="860" height="620"
                             fetchpriority="high">
                     </div>
 
@@ -142,8 +143,8 @@
         4. SHARED HOSTING — PRICING
         ========================================================= --}}
 
-        <section class="cmsh-section cmsh-pricing-section" id="cmsh-plans" aria-labelledby="cmsh-plans-title"
-            data-pricing data-format="inr-fixed">
+        <section class="cmsh-section cmsh-pricing-section" id="cmsh-plans" aria-labelledby="cmsh-plans-title" data-pricing
+            data-format="inr-fixed">
 
             <div class="cmsh-container">
 
@@ -278,7 +279,8 @@
             <div class="cmsh-container cmsh-features-grid">
 
                 <div class="cmsh-features-art">
-                    <img src="{{ asset('assets/images/cpanel-features.avif') }}" alt="cPanel control panel with one-click tools for websites, email and files" loading="lazy"
+                    <img src="{{ asset('assets/images/cpanel-features.avif') }}"
+                        alt="cPanel control panel with one-click tools for websites, email and files" loading="lazy"
                         width="570" height="430">
                 </div>
 
@@ -311,344 +313,314 @@
 
         {{-- 6. PLAN COMPARISON --}}
         {{-- =========================================================
-     6. SHARED HOSTING — PREMIUM PLAN COMPARISON
-     ========================================================= --}}
+        6. SHARED HOSTING — PREMIUM PLAN COMPARISON
+        ========================================================= --}}
 
-@php
-    $sharedCompareRows = config('pages.shared.compare_rows');
-    $sharedCommonFeatures = config('pages.shared.common_features');
-    $sharedPlanDescriptions = config('pages.shared.plan_descriptions');
-@endphp
-
-
-<section class="cmsh-section cmsh-compare-section"
-         id="cmsh-compare"
-         aria-labelledby="cmsh-comparison-title">
-
-    <div class="cmsh-container">
+        @php
+            $sharedCompareRows = config('pages.shared.compare_rows');
+            $sharedCommonFeatures = config('pages.shared.common_features');
+            $sharedPlanDescriptions = config('pages.shared.plan_descriptions');
+        @endphp
 
 
-        {{-- SECTION HEADING --}}
+        <section class="cmsh-section cmsh-compare-section" id="cmsh-compare" aria-labelledby="cmsh-comparison-title">
 
-        <header class="cmsh-compare-heading">
-
-            <span class="cmsh-compare-eyebrow">
-                Compare Hosting Plans
-            </span>
-
-            <h2 id="cmsh-comparison-title">
-                Find the right hosting for your website.
-            </h2>
-
-            <p>
-                Compare our shared hosting plans and choose
-                the perfect fit for your business.
-            </p>
-
-        </header>
+            <div class="cmsh-container">
 
 
-        {{-- COMPARISON TABLE --}}
+                {{-- SECTION HEADING --}}
 
-        <div class="cmsh-compare-scroll"
-             role="region"
-             aria-label="Shared hosting plan comparison"
-             tabindex="0">
+                <header class="cmsh-compare-heading">
 
-            <table class="cmsh-compare-table">
+                    <span class="cmsh-compare-eyebrow">
+                        Compare Hosting Plans
+                    </span>
 
-                <colgroup>
+                    <h2 id="cmsh-comparison-title">
+                        Find the right hosting for your website.
+                    </h2>
 
-                    <col class="cmsh-compare-feature-col">
+                    <p>
+                        Compare our shared hosting plans and choose
+                        the perfect fit for your business.
+                    </p>
 
-                    @foreach ($plans as $plan)
-                        <col class="cmsh-compare-plan-col">
-                    @endforeach
-
-                </colgroup>
-
-
-                {{-- PLAN HEADERS --}}
-
-                <thead>
-
-                    <tr>
-
-                        <th scope="col"
-                            class="cmsh-compare-core-heading">
-
-                            Core Features
-
-                        </th>
+                </header>
 
 
-                        @foreach ($plans as $plan)
+                {{-- COMPARISON TABLE --}}
 
-                            <th scope="col"
-                                class="cmsh-compare-plan-heading
-                                {{ $plan['popular']
-                                    ? 'cmsh-compare-popular'
-                                    : '' }}">
+                <div class="cmsh-compare-scroll" role="region" aria-label="Shared hosting plan comparison" tabindex="0">
 
-                                <div class="cmsh-compare-badge-space">
+                    <table class="cmsh-compare-table">
 
-                                    @if ($plan['popular'])
+                        <colgroup>
 
-                                        <span class="cmsh-compare-badge">
-                                            Recommended
-                                        </span>
-
-                                    @endif
-
-                                </div>
-
-                                <strong class="cmsh-compare-plan-name">
-                                    {{ $plan['name'] }}
-                                </strong>
-
-                                <small class="cmsh-compare-description">
-                                    {{ $sharedPlanDescriptions[$plan['key']] ?? '' }}
-                                </small>
-
-                            </th>
-
-                        @endforeach
-
-                    </tr>
-
-                </thead>
-
-
-                {{-- TABLE BODY --}}
-
-                <tbody>
-
-
-                    {{-- STARTING PRICE --}}
-
-                    <tr class="cmsh-compare-price-row">
-
-                        <th scope="row">
-                            Starting Price
-                        </th>
-
-                        @foreach ($plans as $plan)
-
-                            <td class="{{ $plan['popular']
-                                ? 'cmsh-compare-popular'
-                                : '' }}">
-
-                                <div class="cmsh-compare-price">
-
-                                    <strong>
-                                        ₹{{ number_format(
-                                            (float) ($plan['monthly_price'] ?? $plan['price']),
-                                            2
-                                        ) }}
-                                    </strong>
-
-                                    <span>/mo</span>
-
-                                </div>
-
-                                <small class="cmsh-compare-billing">
-                                    Monthly billing
-                                </small>
-
-                            </td>
-
-                        @endforeach
-
-                    </tr>
-
-
-                    {{-- PLAN-SPECIFIC RESOURCES --}}
-
-                    @foreach ($sharedCompareRows as $row)
-
-                        <tr class="cmsh-compare-feature-row">
-
-                            <th scope="row">
-                                {{ $row['label'] }}
-                            </th>
+                            <col class="cmsh-compare-feature-col">
 
                             @foreach ($plans as $plan)
+                                <col class="cmsh-compare-plan-col">
+                            @endforeach
 
-                                <td class="{{ $plan['popular']
+                        </colgroup>
+
+
+                        {{-- PLAN HEADERS --}}
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col" class="cmsh-compare-core-heading">
+
+                                    Core Features
+
+                                </th>
+
+
+                                @foreach ($plans as $plan)
+
+                                                        <th scope="col" class="cmsh-compare-plan-heading
+                                                            {{ $plan['popular']
                                     ? 'cmsh-compare-popular'
                                     : '' }}">
 
-                                    <span class="cmsh-compare-value">
+                                                            <div class="cmsh-compare-badge-space">
 
-                                        {{ $plan[$row['field']] }}
+                                                                @if ($plan['popular'])
 
-                                        {{ $row['suffix'] }}
+                                                                    <span class="cmsh-compare-badge">
+                                                                        Recommended
+                                                                    </span>
 
-                                    </span>
+                                                                @endif
 
-                                </td>
+                                                            </div>
+
+                                                            <strong class="cmsh-compare-plan-name">
+                                                                {{ $plan['name'] }}
+                                                            </strong>
+
+                                                            <small class="cmsh-compare-description">
+                                                                {{ $sharedPlanDescriptions[$plan['key']] ?? '' }}
+                                                            </small>
+
+                                                        </th>
+
+                                @endforeach
+
+                            </tr>
+
+                        </thead>
+
+
+                        {{-- TABLE BODY --}}
+
+                        <tbody>
+
+
+                            {{-- STARTING PRICE --}}
+
+                            <tr class="cmsh-compare-price-row">
+
+                                <th scope="row">
+                                    Starting Price
+                                </th>
+
+                                @foreach ($plans as $plan)
+
+                                                            <td class="{{ $plan['popular']
+                                        ? 'cmsh-compare-popular'
+                                        : '' }}">
+
+                                                                <div class="cmsh-compare-price">
+
+                                                                    <strong>
+                                                                        ₹{{ number_format(
+                                        (float) ($plan['monthly_price'] ?? $plan['price']),
+                                        2
+                                    ) }}
+                                                                    </strong>
+
+                                                                    <span>/mo</span>
+
+                                                                </div>
+
+                                                                <small class="cmsh-compare-billing">
+                                                                    Monthly billing
+                                                                </small>
+
+                                                            </td>
+
+                                @endforeach
+
+                            </tr>
+
+
+                            {{-- PLAN-SPECIFIC RESOURCES --}}
+
+                            @foreach ($sharedCompareRows as $row)
+
+                                <tr class="cmsh-compare-feature-row">
+
+                                    <th scope="row">
+                                        {{ $row['label'] }}
+                                    </th>
+
+                                    @foreach ($plans as $plan)
+
+                                                        <td class="{{ $plan['popular']
+                                        ? 'cmsh-compare-popular'
+                                        : '' }}">
+
+                                                            <span class="cmsh-compare-value">
+
+                                                                {{ $plan[$row['field']] }}
+
+                                                                {{ $row['suffix'] }}
+
+                                                            </span>
+
+                                                        </td>
+
+                                    @endforeach
+
+                                </tr>
 
                             @endforeach
 
-                        </tr>
 
-                    @endforeach
+                            {{-- COMMON HOSTING FEATURES --}}
 
+                            @foreach ($sharedCommonFeatures as [$label, $value])
 
-                    {{-- COMMON HOSTING FEATURES --}}
+                                <tr class="cmsh-compare-feature-row">
 
-                    @foreach ($sharedCommonFeatures as [$label, $value])
+                                    <th scope="row">
+                                        {{ $label }}
+                                    </th>
 
-                        <tr class="cmsh-compare-feature-row">
+                                    @foreach ($plans as $plan)
 
-                            <th scope="row">
-                                {{ $label }}
-                            </th>
+                                                        <td class="{{ $plan['popular']
+                                        ? 'cmsh-compare-popular'
+                                        : '' }}">
 
-                            @foreach ($plans as $plan)
+                                                            <span class="cmsh-compare-included">
 
-                                <td class="{{ $plan['popular']
-                                    ? 'cmsh-compare-popular'
-                                    : '' }}">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                                    stroke-linejoin="round" aria-hidden="true">
 
-                                    <span class="cmsh-compare-included">
+                                                                    <path d="m5 12 4 4L19 6" />
 
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            aria-hidden="true">
+                                                                </svg>
 
-                                            <path d="m5 12 4 4L19 6"/>
+                                                                <span>{{ $value }}</span>
 
-                                        </svg>
+                                                            </span>
 
-                                        <span>{{ $value }}</span>
+                                                        </td>
 
-                                    </span>
+                                    @endforeach
 
-                                </td>
+                                </tr>
 
                             @endforeach
 
-                        </tr>
-
-                    @endforeach
-
-                </tbody>
+                        </tbody>
 
 
-                {{-- TABLE FOOTER / PLAN BUTTONS --}}
+                        {{-- TABLE FOOTER / PLAN BUTTONS --}}
 
-                <tfoot>
+                        <tfoot>
 
-                    <tr>
+                            <tr>
 
-                        <th scope="row">
+                                <th scope="row">
 
-                            <div class="cmsh-compare-footer-label">
+                                    <div class="cmsh-compare-footer-label">
 
-                                <strong>Ready to get started?</strong>
+                                        <strong>Ready to get started?</strong>
 
-                                <small>
-                                    Choose your hosting plan.
-                                </small>
+                                        <small>
+                                            Choose your hosting plan.
+                                        </small>
 
-                            </div>
+                                    </div>
 
-                        </th>
-
-
-                        @foreach ($plans as $plan)
-
-                            @php
-                                $checkoutUrl = $plan['monthly_url'] ?? config(
-                                    'cloudmate.shared_hosting_checkout_urls.' . $plan['key'],
-                                    config('cloudmate.client_area_url')
-                                );
-                            @endphp
-
-                            <td class="{{ $plan['popular']
-                                ? 'cmsh-compare-popular'
-                                : '' }}">
-
-                                <a href="{{ $checkoutUrl }}"
-
-                                   class="cmsh-compare-btn
-                                   {{ $plan['popular']
-                                       ? 'cmsh-compare-btn-primary'
-                                       : '' }}"
-
-                                   aria-label="Choose {{ $plan['name'] }} hosting">
-
-                                    Choose {{ $plan['name'] }}
-
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true">
-
-                                        <path d="M5 12h14m-6-6 6 6-6 6"/>
-
-                                    </svg>
-
-                                </a>
-
-                            </td>
-
-                        @endforeach
-
-                    </tr>
-
-                </tfoot>
-
-            </table>
-
-        </div>
+                                </th>
 
 
-        {{-- MOBILE SCROLL HINT --}}
+                                @foreach ($plans as $plan)
 
-        <div class="cmsh-compare-scroll-hint">
+                                                        @php
+                                                            $checkoutUrl = $plan['monthly_url'] ?? config(
+                                                                'cloudmate.shared_hosting_checkout_urls.' . $plan['key'],
+                                                                config('cloudmate.client_area_url')
+                                                            );
+                                                        @endphp
 
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
+                                                        <td class="{{ $plan['popular']
+                                    ? 'cmsh-compare-popular'
+                                    : '' }}">
 
-                <path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/>
+                                                            <a href="{{ $checkoutUrl }}" class="cmsh-compare-btn
+                                                               {{ $plan['popular']
+                                    ? 'cmsh-compare-btn-primary'
+                                    : '' }}" aria-label="Choose {{ $plan['name'] }} hosting">
 
-            </svg>
+                                                                Choose {{ $plan['name'] }}
 
-            Swipe horizontally to compare all plans
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                                    stroke-linejoin="round" aria-hidden="true">
 
-        </div>
+                                                                    <path d="M5 12h14m-6-6 6 6-6 6" />
+
+                                                                </svg>
+
+                                                            </a>
+
+                                                        </td>
+
+                                @endforeach
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
 
 
-        {{-- PRICING NOTE --}}
+                {{-- MOBILE SCROLL HINT --}}
 
-        <p class="cmsh-compare-note">
-            Prices shown include 18% GST for Indian customers.
-            Final billing terms are confirmed at checkout.
-        </p>
+                <div class="cmsh-compare-scroll-hint">
 
-    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 
-</section>
+                        <path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4" />
+
+                    </svg>
+
+                    Swipe horizontally to compare all plans
+
+                </div>
+
+
+                {{-- PRICING NOTE --}}
+
+                <p class="cmsh-compare-note">
+                    Prices shown include 18% GST for Indian customers.
+                    Final billing terms are confirmed at checkout.
+                </p>
+
+            </div>
+
+        </section>
 
 
         {{-- 7. HELP CHOOSING A PLAN --}}
@@ -662,8 +634,7 @@
                     <p>Tell us about your website and we'll recommend the best option for you.</p>
                 </div>
 
-                <a href="{{ config('cloudmate.contact_url') }}"
-                    class="cmsh-btn cmsh-btn-primary">
+                <a href="{{ config('cloudmate.contact_url') }}" class="cmsh-btn cmsh-btn-primary">
                     Talk to our experts
                     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>

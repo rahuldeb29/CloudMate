@@ -352,8 +352,7 @@ return [
             ['fa-briefcase', 'Best suited for', 'Growing websites', 'Variable workloads', 'Demanding workloads'],
         ],
         'infrastructure_checks' => ['Enterprise-grade hardware', 'High-speed networking', 'Redundant power & cooling', 'India-based infrastructure'],
-        'hero_checks' => ['Exclusive Resources', 'Full Root Access', 'Enterprise Hardware'],
-    ],
+        'hero_checks' => ['Exclusive Resources', 'Full Root Access', 'Enterprise Hardware'],    ],
 
     // Reseller hosting page
     'reseller' => [
@@ -436,22 +435,42 @@ return [
         // "Which type of SSL do you need?" bento grid (same layout as the WordPress page).
         // 'type' is the certificate tab the button opens in the "All certificates" table.
         'validation_bento' => [
-            ['slug' => 'dv', 'label' => '01 / DOMAIN VALIDATION (DV)', 'title' => 'Secure your site in minutes',
+            [
+                'slug' => 'dv',
+                'label' => '01 / DOMAIN VALIDATION (DV)',
+                'title' => 'Secure your site in minutes',
                 'text' => 'Confirms you control the domain. Issued automatically, with no paperwork, so your site shows the padlock almost instantly.',
                 'points' => ['Issued in minutes', 'Checks domain ownership only', 'Best for blogs, portfolios and personal sites'],
-                'cta' => 'Compare DV certificates', 'type' => 'dv'],
-            ['slug' => 'ov', 'label' => '02 / ORGANISATION VALIDATION (OV)', 'title' => 'Show customers who you are.',
+                'cta' => 'Compare DV certificates',
+                'type' => 'dv'
+            ],
+            [
+                'slug' => 'ov',
+                'label' => '02 / ORGANISATION VALIDATION (OV)',
+                'title' => 'Show customers who you are.',
                 'text' => 'The certificate authority also verifies your registered business, and your company name appears in the certificate details.',
                 'points' => ['Issued in 1–3 business days', 'Checks domain + business registration', 'Best for business sites and customer logins'],
-                'cta' => 'Compare OV certificates', 'type' => 'ov'],
-            ['slug' => 'ev', 'label' => '03 / EXTENDED VALIDATION (EV)', 'title' => 'The highest level of trust',
+                'cta' => 'Compare OV certificates',
+                'type' => 'ov'
+            ],
+            [
+                'slug' => 'ev',
+                'label' => '03 / EXTENDED VALIDATION (EV)',
+                'title' => 'The highest level of trust',
                 'text' => 'The most thorough checks of your organisation, for sites that take payments.',
                 'points' => ['Issued in 3–7 business days', 'Best for stores, payments and finance'],
-                'cta' => 'Compare EV certificates', 'type' => 'ev'],
-            ['slug' => 'help', 'label' => '04 / NOT SURE?', 'title' => 'Let our experts choose',
+                'cta' => 'Compare EV certificates',
+                'type' => 'ev'
+            ],
+            [
+                'slug' => 'help',
+                'label' => '04 / NOT SURE?',
+                'title' => 'Let our experts choose',
                 'text' => 'Tell us about your website and we will recommend the right certificate and help you install it.',
                 'points' => ['Free advice from our team', 'Help with installation'],
-                'cta' => 'Talk to an Expert', 'type' => null],
+                'cta' => 'Talk to an Expert',
+                'type' => null
+            ],
         ],
         // [title, text]
         // [icon, title, text]
@@ -492,22 +511,42 @@ return [
         ],
         // "Why CloudMate" bento grid (same layout as the WordPress page). slug sets the colour and artwork.
         'bento' => [
-            ['slug' => 'dns', 'label' => '01 / DNS MANAGEMENT', 'title' => 'Full control of your DNS',
+            [
+                'slug' => 'dns',
+                'label' => '01 / DNS MANAGEMENT',
+                'title' => 'Full control of your DNS',
                 'text' => 'Point your domain to CloudMate, another host or dedicated IPs, and manage every record from one simple dashboard.',
                 'points' => ['A, CNAME, MX and TXT records', 'Connect any website or email', 'Changes in a few clicks'],
-                'cta' => 'Search Your Domain', 'href' => '#cmds-domain-search'],
-            ['slug' => 'lock', 'label' => '02 / DOMAIN LOCK', 'title' => 'Your name stays yours.',
+                'cta' => 'Search Your Domain',
+                'href' => '#cmds-domain-search'
+            ],
+            [
+                'slug' => 'lock',
+                'label' => '02 / DOMAIN LOCK',
+                'title' => 'Your name stays yours.',
                 'text' => 'Domain lock prevents unauthorised transfers, and you can unlock your domain yourself whenever you need to.',
                 'points' => ['Free registrar lock', 'Privacy protection available', 'Status alerts on important changes'],
-                'cta' => 'Transfer to CloudMate', 'href' => '#cmds-domain-transfer'],
-            ['slug' => 'renew', 'label' => '03 / AUTO-RENEWAL', 'title' => 'Never lose your domain',
+                'cta' => 'Transfer to CloudMate',
+                'href' => '#cmds-domain-transfer'
+            ],
+            [
+                'slug' => 'renew',
+                'label' => '03 / AUTO-RENEWAL',
+                'title' => 'Never lose your domain',
                 'text' => 'Turn on auto-renewal and your domain renews before it expires.',
                 'points' => ['Automatic renewals', 'Renewal reminders'],
-                'cta' => 'See Domain Prices', 'href' => '#cmds-domain-pricing'],
-            ['slug' => 'email', 'label' => '04 / EMAIL FORWARDING', 'title' => 'Professional email, instantly',
+                'cta' => 'See Domain Prices',
+                'href' => '#cmds-domain-pricing'
+            ],
+            [
+                'slug' => 'email',
+                'label' => '04 / EMAIL FORWARDING',
+                'title' => 'Professional email, instantly',
                 'text' => 'Forward hello@yourbusiness.in to the inbox you already use.',
                 'points' => ['Free email forwarding', 'Use any existing inbox'],
-                'cta' => 'Talk to Our Team', 'href' => '/contact'],
+                'cta' => 'Talk to Our Team',
+                'href' => '/contact'
+            ],
         ],
         // [title, text]
         'transfer_steps' => [
@@ -774,46 +813,70 @@ return [
         // Hosting types, in table order. 'plans' is the config/cloudmate.php plans key for the starting price.
         'types' => [
             'shared' => [
-                'icon' => 'fa-solid fa-server', 'name' => 'Shared Hosting', 'route' => 'shared-hosting',
+                'icon' => 'fa-solid fa-server',
+                'name' => 'Shared Hosting',
+                'route' => 'shared-hosting',
                 'best_for' => 'Personal sites, blogs and small businesses',
                 'summary' => 'The easiest and most affordable way to get a website online.',
-                'resources' => 'Shared server resources', 'control' => 'Fully managed, with cPanel',
-                'skill' => 'Beginner', 'scaling' => 'Upgrade to a bigger plan',
+                'resources' => 'Shared server resources',
+                'control' => 'Fully managed, with cPanel',
+                'skill' => 'Beginner',
+                'scaling' => 'Upgrade to a bigger plan',
             ],
             'wordpress' => [
-                'icon' => 'fa-brands fa-wordpress', 'name' => 'WordPress Hosting', 'route' => 'wordpress-hosting',
+                'icon' => 'fa-brands fa-wordpress',
+                'name' => 'WordPress Hosting',
+                'route' => 'wordpress-hosting',
                 'best_for' => 'WordPress websites and WooCommerce stores',
                 'summary' => 'Hosting tuned for WordPress, with backups and free SSL.',
-                'resources' => 'Optimised for WordPress', 'control' => 'Fully managed WordPress',
-                'skill' => 'Beginner', 'scaling' => 'Plans up to 25 websites',
+                'resources' => 'Optimised for WordPress',
+                'control' => 'Fully managed WordPress',
+                'skill' => 'Beginner',
+                'scaling' => 'Plans up to 25 websites',
             ],
             'cloud' => [
-                'icon' => 'fa-solid fa-cloud', 'name' => 'Cloud Hosting', 'route' => 'cloud-hosting',
+                'icon' => 'fa-solid fa-cloud',
+                'name' => 'Cloud Hosting',
+                'route' => 'cloud-hosting',
                 'best_for' => 'Growing businesses and online stores',
                 'summary' => 'Scalable NVMe cloud resources that grow with your traffic.',
-                'resources' => 'Scalable cloud resources', 'control' => 'Unmanaged, full control',
-                'skill' => 'Beginner to intermediate', 'scaling' => 'Scale resources as you grow',
+                'resources' => 'Scalable cloud resources',
+                'control' => 'Unmanaged, full control',
+                'skill' => 'Beginner to intermediate',
+                'scaling' => 'Scale resources as you grow',
             ],
             'vps' => [
-                'icon' => 'fa-solid fa-layer-group', 'name' => 'VPS Hosting', 'route' => 'vps-hosting',
+                'icon' => 'fa-solid fa-layer-group',
+                'name' => 'VPS Hosting',
+                'route' => 'vps-hosting',
                 'best_for' => 'Developers, apps and high-traffic sites',
                 'summary' => 'Dedicated virtual resources with full root access.',
-                'resources' => 'Dedicated vCPU and RAM', 'control' => 'Full root access',
-                'skill' => 'Intermediate', 'scaling' => 'Upgrade CPU, RAM and storage',
+                'resources' => 'Dedicated vCPU and RAM',
+                'control' => 'Full root access',
+                'skill' => 'Intermediate',
+                'scaling' => 'Upgrade CPU, RAM and storage',
             ],
             'dedicated' => [
-                'icon' => 'fa-solid fa-hard-drive', 'name' => 'Dedicated Servers', 'route' => 'dedicated-server',
+                'icon' => 'fa-solid fa-hard-drive',
+                'name' => 'Dedicated Servers',
+                'route' => 'dedicated-server',
                 'best_for' => 'Large workloads, databases and enterprises',
                 'summary' => 'A whole physical server with every resource to yourself.',
-                'resources' => 'An entire physical server', 'control' => 'Full hardware control',
-                'skill' => 'Advanced', 'scaling' => 'Choose from Intel and AMD servers',
+                'resources' => 'An entire physical server',
+                'control' => 'Full hardware control',
+                'skill' => 'Advanced',
+                'scaling' => 'Choose from Intel and AMD servers',
             ],
             'reseller' => [
-                'icon' => 'fa-solid fa-store', 'name' => 'Reseller Hosting', 'route' => 'reseller-hosting',
+                'icon' => 'fa-solid fa-store',
+                'name' => 'Reseller Hosting',
+                'route' => 'reseller-hosting',
                 'best_for' => 'Agencies, freelancers and hosting businesses',
                 'summary' => 'Host client websites and set your own prices.',
-                'resources' => 'Shared among your clients', 'control' => 'Manage client cPanel accounts',
-                'skill' => 'Intermediate', 'scaling' => 'Master and Alpha reseller tiers',
+                'resources' => 'Shared among your clients',
+                'control' => 'Manage client cPanel accounts',
+                'skill' => 'Intermediate',
+                'scaling' => 'Master and Alpha reseller tiers',
             ],
         ],
         // Plan finder: [icon, label, hosting type key]

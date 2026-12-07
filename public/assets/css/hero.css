@@ -263,7 +263,6 @@
     animation: none;
 }
 
-
 .cm-hero.cm-hero-human .cm-human-team img:nth-child(1) {
     transform: rotate(-3deg);
 }
@@ -279,7 +278,6 @@
 .cm-hero.cm-hero-human .cm-human-team img:hover {
     transform: translateY(-4px) rotate(0);
 }
-
 
 /* ==========================================================
    08. HUMANS TEXT AND SMALL LABEL

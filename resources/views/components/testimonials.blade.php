@@ -13,16 +13,16 @@
 @endPushOnce
 
 @php
-    $rating      = $rating ?? config('cloudmate.trustpilot.rating');
+    $rating = $rating ?? config('cloudmate.trustpilot.rating');
     $reviewCount = $reviewCount ?? config('cloudmate.trustpilot.review_count');
-    $trustpilot  = config('cloudmate.trustpilot.url');
+    $trustpilot = config('cloudmate.trustpilot.url');
     $activeIndex = 2; // third review starts in the centre
 
     $reviews = [
-        ['name' => 'Vyom Cloud',  'initial' => 'V', 'text' => "I got to know about cloudmate by one of my friend who is using cloudmate for 3 years. When i started using cloudmate servers for my business. I really got very impressed with their services. Now i'm starts feeling awesome."],
-        ['name' => 'Vanesh',      'initial' => 'V', 'text' => 'Easy to use, great connectivity, minimal effort to understand. Cloudmate has always been my go solution for all projects I have done.'],
-        ['name' => 'Enaram LLC',  'initial' => 'E', 'text' => 'CloudMate help us dealing with high challenges on our servers, from hardware acquisition to high security management. They are available anytime with reasonable prices ! Warmly recommended !'],
-        ['name' => 'K. Rahul',    'initial' => 'K', 'text' => 'A hacker hacked my server and made it unbootable. Their team fixed the whole operating system and recovered all the data when every else company declined. Really recommended for server recovery.'],
+        ['name' => 'Vyom Cloud', 'initial' => 'V', 'text' => "I got to know about cloudmate by one of my friend who is using cloudmate for 3 years. When i started using cloudmate servers for my business. I really got very impressed with their services. Now i'm starts feeling awesome."],
+        ['name' => 'Vanesh', 'initial' => 'V', 'text' => 'Easy to use, great connectivity, minimal effort to understand. Cloudmate has always been my go solution for all projects I have done.'],
+        ['name' => 'Enaram LLC', 'initial' => 'E', 'text' => 'CloudMate help us dealing with high challenges on our servers, from hardware acquisition to high security management. They are available anytime with reasonable prices ! Warmly recommended !'],
+        ['name' => 'K. Rahul', 'initial' => 'K', 'text' => 'A hacker hacked my server and made it unbootable. Their team fixed the whole operating system and recovered all the data when every else company declined. Really recommended for server recovery.'],
         ['name' => 'Vimal Anand', 'initial' => 'V', 'text' => 'Best Experience as a customer since 4 year no problem in service and troubleshooting. 10 Star'],
     ];
 @endphp

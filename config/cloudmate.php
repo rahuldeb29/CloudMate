@@ -28,7 +28,7 @@ $domains = [
 ];
 
 // ₹ price text: whole rupees stay whole, otherwise two decimals (₹910, ₹1,043.12).
-$inr = fn (float $amount): string => '₹' . number_format($amount, fmod($amount, 1) == 0 ? 0 : 2);
+$inr = fn(float $amount): string => '₹' . number_format($amount, fmod($amount, 1) == 0 ? 0 : 2);
 
 return [
 
@@ -377,7 +377,7 @@ return [
 
     // Home page hero search: price pills for the first five extensions.
     'domain_prices' => array_map(
-        fn (array $domain): array => [$domain[0], $inr($domain[2]) . '/yr'],
+        fn(array $domain): array => [$domain[0], $inr($domain[2]) . '/yr'],
         array_slice($domains, 0, 5)
     ),
 
@@ -393,94 +393,145 @@ return [
     */
     // Rows: [name, price, "from" price?, store path, brand, validation (DV/OV/EV), coverage]
     'ssl_catalogue' => [
-        'dv' => ['label' => 'Domain Validated', 'certificates' => [
-            ['Comodo PositiveSSL', 723.94, false, 'dv-ssl-certificate/comodo-positivessl', 'Comodo', 'DV', 'Single domain'],
-            ['Essential SSL Certificate (DV)', 1544.4, false, 'dv-ssl-certificate/essential-ssl-certificate-dv', 'Comodo', 'DV', 'Single domain'],
-            ['Thawte SSL123', 3861, false, 'dv-ssl-certificate/thawte-ssl123', 'Thawte', 'DV', 'Single domain'],
-            ['Comodo SSL Certificate (DV)', 5308.88, false, 'dv-ssl-certificate/comodo-ssl-certificate-dv', 'Comodo', 'DV', 'Single domain'],
-            ['Sectigo SSL', 5308.88, false, 'dv-ssl-certificate/sectigo-ssl', 'Sectigo', 'DV', 'Single domain'],
-            ['GeoTrust QuickSSL Premium', 5791.5, false, 'dv-ssl-certificate/geotrust-quickssl-premium-1', 'GeoTrust', 'DV', 'Single domain'],
-            ['GeoTrust True BusinessID', 7915.05, false, 'dv-ssl-certificate/geotrust-true-businessid-1', 'GeoTrust', 'OV', 'Single domain'],
-            ['Comodo Unified Communications Certificate', 9555.98, true, 'dv-ssl-certificate/comodo-unified-communications-certificate', 'Comodo', 'DV', 'Multiple domains'],
-            ['Comodo Domain Validated UCC SSL', 9555.98, false, 'dv-ssl-certificate/comodo-domain-validated-ucc-ssl', 'Comodo', 'DV', 'Multiple domains'],
-            ['Enterprise SSL', 26061.75, false, 'dv-ssl-certificate/enterprise-ssl', 'Comodo', 'OV', 'Single domain'],
-            ['Enterprise SSL Pro', 67470.98, false, 'dv-ssl-certificate/enterprise-ssl-pro', 'Comodo', 'OV', 'Single domain'],
-        ]],
-        'wildcard' => ['label' => 'Wildcard', 'certificates' => [
-            ['Comodo PositiveSSL Wildcard', 8011.58, false, 'wildcard-ssl-certificate/comodo-positivessl-wildcard', 'Comodo', 'DV', 'Domain + subdomains'],
-            ['EssentialSSL Wildcard (DV)', 8590.73, false, 'wildcard-ssl-certificate/essentialssl-wildcard-dv', 'Comodo', 'DV', 'Domain + subdomains'],
-            ['GeoTrust QuickSSL Premium SAN', 10617.75, false, 'wildcard-ssl-certificate/geotrust-quickssl-premium-san', 'GeoTrust', 'DV', 'Multiple domains'],
-            ['Sectigo SSL Wildcard', 16891.88, false, 'wildcard-ssl-certificate/sectigo-ssl-wildcard', 'Sectigo', 'DV', 'Domain + subdomains'],
-            ['Comodo Wildcard SSL Certificate (DV)', 17277.98, false, 'wildcard-ssl-certificate/comodo-wildcard-ssl-certificate-dv', 'Comodo', 'DV', 'Domain + subdomains'],
-            ['Thawte SSL123 Wildcard', 20270.25, false, 'wildcard-ssl-certificate/thawte-ssl123-wildcard', 'Thawte', 'DV', 'Domain + subdomains'],
-            ['GeoTrust QuickSSL Premium Wildcard', 20752.88, false, 'wildcard-ssl-certificate/geotrust-quickssl-premium-wildcard-1', 'GeoTrust', 'DV', 'Domain + subdomains'],
-            ['Thawte SSL123 (FLEX)', 24141, false, 'wildcard-ssl-certificate/thawte-ssl123-flex', 'Thawte', 'DV', 'Domain + subdomains'],
-            ['Thawte Wildcard SSL', 28860.98, false, 'wildcard-ssl-certificate/thawte-wildcard-ssl', 'Thawte', 'DV', 'Domain + subdomains'],
-            ['GeoTrust True BusinessID Wildcard', 34652.48, false, 'wildcard-ssl-certificate/geotrust-true-businessid-wildcard', 'GeoTrust', 'OV', 'Domain + subdomains'],
-            ['Enterprise SSL Pro Wildcard', 115733.48, false, 'wildcard-ssl-certificate/enterprise-ssl-pro-wildcard', 'Comodo', 'OV', 'Domain + subdomains'],
-        ]],
-        'ov' => ['label' => 'Organisation Validated', 'certificates' => [
-            ['InstantSSL (OV)', 3378.38, false, 'organization-validated-ssl/instantssl-ov', 'Comodo', 'OV', 'Single domain'],
-            ['InstantSSL Pro (OV)', 4633.2, false, 'organization-validated-ssl/instantssl-pro-ov', 'Comodo', 'OV', 'Single domain'],
-            ['InstantSSL Premium (OV)', 7239.38, false, 'organization-validated-ssl/instantssl-premium-ov', 'Comodo', 'OV', 'Single domain'],
-            ['GeoTrust True BusinessID (FLEX)', 7915.05, false, 'organization-validated-ssl/geotrust-true-businessid-flex', 'GeoTrust', 'OV', 'Single domain'],
-            ['Thawte SSL Web Server (Flex)', 8011.58, false, 'organization-validated-ssl/thawte-ssl-web-server-flex', 'Thawte', 'OV', 'Single domain'],
-            ['Sectigo OV SSL', 9266.4, false, 'organization-validated-ssl/sectigo-ov-ssl', 'Sectigo', 'OV', 'Single domain'],
-            ['Elite SSL (OV)', 9555.98, false, 'organization-validated-ssl/elite-ssl-ov', 'Comodo', 'OV', 'Single domain'],
-            ['InstantSSL Premium Wildcard (OV)', 14478.75, false, 'organization-validated-ssl/instantssl-premium-wildcard-ov', 'Comodo', 'OV', 'Domain + subdomains'],
-            ['Comodo OV Unified Communications Wildcard', 26061.76, false, 'organization-validated-ssl/comodo-ov-unified-communications-wildcard', 'Comodo', 'OV', 'Multi-domain wildcard'],
-            ['DigiCert Secure Site OV (FLEX)', 30810.78, false, 'organization-validated-ssl/digicert-secure-site-ov-flex', 'DigiCert', 'OV', 'Single domain'],
-            ['Sectigo OV Wildcard SSL', 46235.48, false, 'organization-validated-ssl/sectigo-ov-wildcard-ssl', 'Sectigo', 'OV', 'Domain + subdomains'],
-            ['Secure Site Pro SSL (FLEX)', 76833.9, false, 'organization-validated-ssl/secure-site-pro-ssl-flex', 'DigiCert', 'OV', 'Single domain'],
-        ]],
-        'multi' => ['label' => 'Multi-Domain', 'certificates' => [
-            ['Sectigo Multi-Domain/UCC Wildcard (DV)', 26061.75, true, 'dv-ssl-certificate/sectigo-multi-domainucc-wildcard-dv', 'Sectigo', 'DV', 'Multi-domain wildcard'],
-            ['Comodo PositiveSSL Multi-Domain', 1882.24, true, 'dv-ssl-certificate/comodo-positivessl-multi-domain', 'Comodo', 'DV', 'Multiple domains'],
-            ['Sectigo SSL Multi-Domain/UCC', 9169.88, true, 'dv-ssl-certificate/sectigo-ssl-multi-domainucc', 'Sectigo', 'DV', 'Multiple domains'],
-            ['GeoTrust True BusinessID Multi-Domain', 20849.4, true, 'dv-ssl-certificate/geotrust-true-businessid-multi-domain', 'GeoTrust', 'OV', 'Multiple domains'],
-            ['Comodo PositiveSSL Multi-Domain Wildcard', 16409.25, false, 'wildcard-ssl-certificate/comodo-positivessl-multi-domain-wildcard', 'Comodo', 'DV', 'Multi-domain wildcard'],
-            ['Thawte SSL Web Server Multi-Domain Wildcard', 44884.13, false, 'wildcard-ssl-certificate/thawte-ssl-web-server-multi-domain-wildcard', 'Thawte', 'DV', 'Multi-domain wildcard'],
-            ['GeoTrust True BusinessID with Multi-Domain Wildcard', 45366.75, true, 'wildcard-ssl-certificate/geotrust-true-businessid-with-multi-domain-wildcard', 'GeoTrust', 'OV', 'Multi-domain wildcard'],
-            ['Comodo Multi-Domain SSL (OV)', 9169.88, false, 'organization-validated-ssl/comodo-multi-domain-ssl-ov', 'Comodo', 'OV', 'Multiple domains'],
-            ['Sectigo OV SSL Multi-Domain/UCC', 9169.88, false, 'organization-validated-ssl/sectigo-ov-ssl-multi-domainucc', 'Sectigo', 'OV', 'Multiple domains'],
-            ['Comodo Multi-Domain Wildcard (OV)', 26061.75, false, 'organization-validated-ssl/comodo-multi-domain-wildcard-ov', 'Comodo', 'OV', 'Multi-domain wildcard'],
-            ['Sectigo OV SSL Multi-Domain Wildcard', 26061.75, false, 'organization-validated-ssl/sectigo-ov-ssl-multi-domain-wildcard', 'Sectigo', 'OV', 'Multi-domain wildcard'],
-            ['Comodo EV Multi-Domain', 23359.05, false, 'extended-validation-ssl/comodo-ev-multi-domain', 'Comodo', 'EV', 'Multiple domains'],
-            ['Sectigo EV Multi-Domain/UCC', 23359.05, false, 'extended-validation-ssl/sectigo-ev-multi-domainucc', 'Sectigo', 'EV', 'Multiple domains'],
-            ['Positive SSL EV Multi-Domain', 15830.1, false, 'extended-validation-ssl/positive-ssl-ev-multi-domain', 'Comodo', 'EV', 'Multiple domains'],
-            ['GeoTrust True BusinessID w/ EV Multi-Domain', 33783.75, false, 'extended-validation-ssl/geotrust-true-businessid-w-ev-multi-domain', 'GeoTrust', 'EV', 'Multiple domains'],
-            ['Enterprise SSL Pro with EV Multi-Domain', 270173.48, false, 'extended-validation-ssl/enterprise-ssl-pro-with-ev-multi-domain', 'Comodo', 'EV', 'Multiple domains'],
-        ]],
-        'ev' => ['label' => 'Extended Validation', 'certificates' => [
-            ['PositiveSSL EV', 8687.25, false, 'extended-validation-ssl/positivessl-ev', 'Comodo', 'EV', 'Single domain'],
-            ['Comodo EV SSL', 13416.98, false, 'extended-validation-ssl/comodo-ev-ssl', 'Comodo', 'EV', 'Single domain'],
-            ['Sectigo EV SSL', 13416.98, false, 'extended-validation-ssl/sectigo-ev-ssl', 'Sectigo', 'EV', 'Single domain'],
-            ['Thawte SSL Web Server with EV', 15444, false, 'extended-validation-ssl/thawte-ssl-web-server-with-ev', 'Thawte', 'EV', 'Single domain'],
-            ['GeoTrust True BusinessID with EV', 15444, false, 'extended-validation-ssl/geotrust-true-businessid-with-ev', 'GeoTrust', 'EV', 'Single domain'],
-            ['Thawte SSL Web Server with EV (FLEX)', 15444, false, 'extended-validation-ssl/thawte-ssl-web-server-with-ev-flex', 'Thawte', 'EV', 'Single domain'],
-            ['GeoTrust True BusinessID with EV (FLEX)', 15444, false, 'extended-validation-ssl/geotrust-true-businessid-with-ev-flex', 'GeoTrust', 'EV', 'Single domain'],
-            ['DigiCert Secure Site EV (FLEX)', 76833.9, false, 'extended-validation-ssl/digicert-secure-site-ev-flex', 'DigiCert', 'EV', 'Single domain'],
-            ['Enterprise SSL Pro with EV', 103764.38, false, 'extended-validation-ssl/enterprise-ssl-pro-with-ev', 'Comodo', 'EV', 'Single domain'],
-        ]],
+        'dv' => [
+            'label' => 'Domain Validated',
+            'certificates' => [
+                ['Comodo PositiveSSL', 723.94, false, 'dv-ssl-certificate/comodo-positivessl', 'Comodo', 'DV', 'Single domain'],
+                ['Essential SSL Certificate (DV)', 1544.4, false, 'dv-ssl-certificate/essential-ssl-certificate-dv', 'Comodo', 'DV', 'Single domain'],
+                ['Thawte SSL123', 3861, false, 'dv-ssl-certificate/thawte-ssl123', 'Thawte', 'DV', 'Single domain'],
+                ['Comodo SSL Certificate (DV)', 5308.88, false, 'dv-ssl-certificate/comodo-ssl-certificate-dv', 'Comodo', 'DV', 'Single domain'],
+                ['Sectigo SSL', 5308.88, false, 'dv-ssl-certificate/sectigo-ssl', 'Sectigo', 'DV', 'Single domain'],
+                ['GeoTrust QuickSSL Premium', 5791.5, false, 'dv-ssl-certificate/geotrust-quickssl-premium-1', 'GeoTrust', 'DV', 'Single domain'],
+                ['GeoTrust True BusinessID', 7915.05, false, 'dv-ssl-certificate/geotrust-true-businessid-1', 'GeoTrust', 'OV', 'Single domain'],
+                ['Comodo Unified Communications Certificate', 9555.98, true, 'dv-ssl-certificate/comodo-unified-communications-certificate', 'Comodo', 'DV', 'Multiple domains'],
+                ['Comodo Domain Validated UCC SSL', 9555.98, false, 'dv-ssl-certificate/comodo-domain-validated-ucc-ssl', 'Comodo', 'DV', 'Multiple domains'],
+                ['Enterprise SSL', 26061.75, false, 'dv-ssl-certificate/enterprise-ssl', 'Comodo', 'OV', 'Single domain'],
+                ['Enterprise SSL Pro', 67470.98, false, 'dv-ssl-certificate/enterprise-ssl-pro', 'Comodo', 'OV', 'Single domain'],
+            ]
+        ],
+        'wildcard' => [
+            'label' => 'Wildcard',
+            'certificates' => [
+                ['Comodo PositiveSSL Wildcard', 8011.58, false, 'wildcard-ssl-certificate/comodo-positivessl-wildcard', 'Comodo', 'DV', 'Domain + subdomains'],
+                ['EssentialSSL Wildcard (DV)', 8590.73, false, 'wildcard-ssl-certificate/essentialssl-wildcard-dv', 'Comodo', 'DV', 'Domain + subdomains'],
+                ['GeoTrust QuickSSL Premium SAN', 10617.75, false, 'wildcard-ssl-certificate/geotrust-quickssl-premium-san', 'GeoTrust', 'DV', 'Multiple domains'],
+                ['Sectigo SSL Wildcard', 16891.88, false, 'wildcard-ssl-certificate/sectigo-ssl-wildcard', 'Sectigo', 'DV', 'Domain + subdomains'],
+                ['Comodo Wildcard SSL Certificate (DV)', 17277.98, false, 'wildcard-ssl-certificate/comodo-wildcard-ssl-certificate-dv', 'Comodo', 'DV', 'Domain + subdomains'],
+                ['Thawte SSL123 Wildcard', 20270.25, false, 'wildcard-ssl-certificate/thawte-ssl123-wildcard', 'Thawte', 'DV', 'Domain + subdomains'],
+                ['GeoTrust QuickSSL Premium Wildcard', 20752.88, false, 'wildcard-ssl-certificate/geotrust-quickssl-premium-wildcard-1', 'GeoTrust', 'DV', 'Domain + subdomains'],
+                ['Thawte SSL123 (FLEX)', 24141, false, 'wildcard-ssl-certificate/thawte-ssl123-flex', 'Thawte', 'DV', 'Domain + subdomains'],
+                ['Thawte Wildcard SSL', 28860.98, false, 'wildcard-ssl-certificate/thawte-wildcard-ssl', 'Thawte', 'DV', 'Domain + subdomains'],
+                ['GeoTrust True BusinessID Wildcard', 34652.48, false, 'wildcard-ssl-certificate/geotrust-true-businessid-wildcard', 'GeoTrust', 'OV', 'Domain + subdomains'],
+                ['Enterprise SSL Pro Wildcard', 115733.48, false, 'wildcard-ssl-certificate/enterprise-ssl-pro-wildcard', 'Comodo', 'OV', 'Domain + subdomains'],
+            ]
+        ],
+        'ov' => [
+            'label' => 'Organisation Validated',
+            'certificates' => [
+                ['InstantSSL (OV)', 3378.38, false, 'organization-validated-ssl/instantssl-ov', 'Comodo', 'OV', 'Single domain'],
+                ['InstantSSL Pro (OV)', 4633.2, false, 'organization-validated-ssl/instantssl-pro-ov', 'Comodo', 'OV', 'Single domain'],
+                ['InstantSSL Premium (OV)', 7239.38, false, 'organization-validated-ssl/instantssl-premium-ov', 'Comodo', 'OV', 'Single domain'],
+                ['GeoTrust True BusinessID (FLEX)', 7915.05, false, 'organization-validated-ssl/geotrust-true-businessid-flex', 'GeoTrust', 'OV', 'Single domain'],
+                ['Thawte SSL Web Server (Flex)', 8011.58, false, 'organization-validated-ssl/thawte-ssl-web-server-flex', 'Thawte', 'OV', 'Single domain'],
+                ['Sectigo OV SSL', 9266.4, false, 'organization-validated-ssl/sectigo-ov-ssl', 'Sectigo', 'OV', 'Single domain'],
+                ['Elite SSL (OV)', 9555.98, false, 'organization-validated-ssl/elite-ssl-ov', 'Comodo', 'OV', 'Single domain'],
+                ['InstantSSL Premium Wildcard (OV)', 14478.75, false, 'organization-validated-ssl/instantssl-premium-wildcard-ov', 'Comodo', 'OV', 'Domain + subdomains'],
+                ['Comodo OV Unified Communications Wildcard', 26061.76, false, 'organization-validated-ssl/comodo-ov-unified-communications-wildcard', 'Comodo', 'OV', 'Multi-domain wildcard'],
+                ['DigiCert Secure Site OV (FLEX)', 30810.78, false, 'organization-validated-ssl/digicert-secure-site-ov-flex', 'DigiCert', 'OV', 'Single domain'],
+                ['Sectigo OV Wildcard SSL', 46235.48, false, 'organization-validated-ssl/sectigo-ov-wildcard-ssl', 'Sectigo', 'OV', 'Domain + subdomains'],
+                ['Secure Site Pro SSL (FLEX)', 76833.9, false, 'organization-validated-ssl/secure-site-pro-ssl-flex', 'DigiCert', 'OV', 'Single domain'],
+            ]
+        ],
+        'multi' => [
+            'label' => 'Multi-Domain',
+            'certificates' => [
+                ['Sectigo Multi-Domain/UCC Wildcard (DV)', 26061.75, true, 'dv-ssl-certificate/sectigo-multi-domainucc-wildcard-dv', 'Sectigo', 'DV', 'Multi-domain wildcard'],
+                ['Comodo PositiveSSL Multi-Domain', 1882.24, true, 'dv-ssl-certificate/comodo-positivessl-multi-domain', 'Comodo', 'DV', 'Multiple domains'],
+                ['Sectigo SSL Multi-Domain/UCC', 9169.88, true, 'dv-ssl-certificate/sectigo-ssl-multi-domainucc', 'Sectigo', 'DV', 'Multiple domains'],
+                ['GeoTrust True BusinessID Multi-Domain', 20849.4, true, 'dv-ssl-certificate/geotrust-true-businessid-multi-domain', 'GeoTrust', 'OV', 'Multiple domains'],
+                ['Comodo PositiveSSL Multi-Domain Wildcard', 16409.25, false, 'wildcard-ssl-certificate/comodo-positivessl-multi-domain-wildcard', 'Comodo', 'DV', 'Multi-domain wildcard'],
+                ['Thawte SSL Web Server Multi-Domain Wildcard', 44884.13, false, 'wildcard-ssl-certificate/thawte-ssl-web-server-multi-domain-wildcard', 'Thawte', 'DV', 'Multi-domain wildcard'],
+                ['GeoTrust True BusinessID with Multi-Domain Wildcard', 45366.75, true, 'wildcard-ssl-certificate/geotrust-true-businessid-with-multi-domain-wildcard', 'GeoTrust', 'OV', 'Multi-domain wildcard'],
+                ['Comodo Multi-Domain SSL (OV)', 9169.88, false, 'organization-validated-ssl/comodo-multi-domain-ssl-ov', 'Comodo', 'OV', 'Multiple domains'],
+                ['Sectigo OV SSL Multi-Domain/UCC', 9169.88, false, 'organization-validated-ssl/sectigo-ov-ssl-multi-domainucc', 'Sectigo', 'OV', 'Multiple domains'],
+                ['Comodo Multi-Domain Wildcard (OV)', 26061.75, false, 'organization-validated-ssl/comodo-multi-domain-wildcard-ov', 'Comodo', 'OV', 'Multi-domain wildcard'],
+                ['Sectigo OV SSL Multi-Domain Wildcard', 26061.75, false, 'organization-validated-ssl/sectigo-ov-ssl-multi-domain-wildcard', 'Sectigo', 'OV', 'Multi-domain wildcard'],
+                ['Comodo EV Multi-Domain', 23359.05, false, 'extended-validation-ssl/comodo-ev-multi-domain', 'Comodo', 'EV', 'Multiple domains'],
+                ['Sectigo EV Multi-Domain/UCC', 23359.05, false, 'extended-validation-ssl/sectigo-ev-multi-domainucc', 'Sectigo', 'EV', 'Multiple domains'],
+                ['Positive SSL EV Multi-Domain', 15830.1, false, 'extended-validation-ssl/positive-ssl-ev-multi-domain', 'Comodo', 'EV', 'Multiple domains'],
+                ['GeoTrust True BusinessID w/ EV Multi-Domain', 33783.75, false, 'extended-validation-ssl/geotrust-true-businessid-w-ev-multi-domain', 'GeoTrust', 'EV', 'Multiple domains'],
+                ['Enterprise SSL Pro with EV Multi-Domain', 270173.48, false, 'extended-validation-ssl/enterprise-ssl-pro-with-ev-multi-domain', 'Comodo', 'EV', 'Multiple domains'],
+            ]
+        ],
+        'ev' => [
+            'label' => 'Extended Validation',
+            'certificates' => [
+                ['PositiveSSL EV', 8687.25, false, 'extended-validation-ssl/positivessl-ev', 'Comodo', 'EV', 'Single domain'],
+                ['Comodo EV SSL', 13416.98, false, 'extended-validation-ssl/comodo-ev-ssl', 'Comodo', 'EV', 'Single domain'],
+                ['Sectigo EV SSL', 13416.98, false, 'extended-validation-ssl/sectigo-ev-ssl', 'Sectigo', 'EV', 'Single domain'],
+                ['Thawte SSL Web Server with EV', 15444, false, 'extended-validation-ssl/thawte-ssl-web-server-with-ev', 'Thawte', 'EV', 'Single domain'],
+                ['GeoTrust True BusinessID with EV', 15444, false, 'extended-validation-ssl/geotrust-true-businessid-with-ev', 'GeoTrust', 'EV', 'Single domain'],
+                ['Thawte SSL Web Server with EV (FLEX)', 15444, false, 'extended-validation-ssl/thawte-ssl-web-server-with-ev-flex', 'Thawte', 'EV', 'Single domain'],
+                ['GeoTrust True BusinessID with EV (FLEX)', 15444, false, 'extended-validation-ssl/geotrust-true-businessid-with-ev-flex', 'GeoTrust', 'EV', 'Single domain'],
+                ['DigiCert Secure Site EV (FLEX)', 76833.9, false, 'extended-validation-ssl/digicert-secure-site-ev-flex', 'DigiCert', 'EV', 'Single domain'],
+                ['Enterprise SSL Pro with EV', 103764.38, false, 'extended-validation-ssl/enterprise-ssl-pro-with-ev', 'Comodo', 'EV', 'Single domain'],
+            ]
+        ],
     ],
 
     'ssl' => [
-        ['key' => 'standard', 'product' => 'dv-ssl-certificate/comodo-positivessl', 'validation' => 'DV', 'popular' => true,
-            'ribbon' => 'MOST POPULAR', 'icon' => 'fa-solid fa-lock',
+        [
+            'key' => 'standard',
+            'product' => 'dv-ssl-certificate/comodo-positivessl',
+            'validation' => 'DV',
+            'popular' => true,
+            'ribbon' => 'MOST POPULAR',
+            'icon' => 'fa-solid fa-lock',
             'description' => 'Issued in minutes, with a dynamic site seal and unlimited server licensing.',
-            'covers' => '1 domain + www', 'issued' => 'In minutes', 'company' => false, 'best_for' => 'Blogs & small business sites'],
-        ['key' => 'wildcard', 'product' => 'wildcard-ssl-certificate/comodo-positivessl-wildcard', 'validation' => 'DV', 'popular' => false,
-            'ribbon' => 'ALL SUBDOMAINS', 'icon' => 'fa-solid fa-asterisk',
+            'covers' => '1 domain + www',
+            'issued' => 'In minutes',
+            'company' => false,
+            'best_for' => 'Blogs & small business sites'
+        ],
+        [
+            'key' => 'wildcard',
+            'product' => 'wildcard-ssl-certificate/comodo-positivessl-wildcard',
+            'validation' => 'DV',
+            'popular' => false,
+            'ribbon' => 'ALL SUBDOMAINS',
+            'icon' => 'fa-solid fa-asterisk',
             'description' => 'Secure your domain and all of its subdomains with one certificate.',
-            'covers' => 'Domain + all subdomains', 'issued' => 'In minutes', 'company' => false, 'best_for' => 'Sites with many subdomains'],
-        ['key' => 'business', 'product' => 'organization-validated-ssl/instantssl-ov', 'validation' => 'OV', 'popular' => false,
-            'ribbon' => 'VERIFIED BUSINESS', 'icon' => 'fa-solid fa-building-shield',
+            'covers' => 'Domain + all subdomains',
+            'issued' => 'In minutes',
+            'company' => false,
+            'best_for' => 'Sites with many subdomains'
+        ],
+        [
+            'key' => 'business',
+            'product' => 'organization-validated-ssl/instantssl-ov',
+            'validation' => 'OV',
+            'popular' => false,
+            'ribbon' => 'VERIFIED BUSINESS',
+            'icon' => 'fa-solid fa-building-shield',
             'description' => 'Verified business details in the certificate. Ideal for light e-commerce.',
-            'covers' => '1 domain + www', 'issued' => '1–3 business days', 'company' => true, 'best_for' => 'Business websites'],
-        ['key' => 'extended', 'product' => 'extended-validation-ssl/positivessl-ev', 'validation' => 'EV', 'popular' => false,
-            'ribbon' => 'HIGHEST ASSURANCE', 'icon' => 'fa-solid fa-shield-halved',
+            'covers' => '1 domain + www',
+            'issued' => '1–3 business days',
+            'company' => true,
+            'best_for' => 'Business websites'
+        ],
+        [
+            'key' => 'extended',
+            'product' => 'extended-validation-ssl/positivessl-ev',
+            'validation' => 'EV',
+            'popular' => false,
+            'ribbon' => 'HIGHEST ASSURANCE',
+            'icon' => 'fa-solid fa-shield-halved',
             'description' => 'The strictest checks, for online stores, payments and financial services.',
-            'covers' => '1 domain + www', 'issued' => '3–7 business days', 'company' => true, 'best_for' => 'E-commerce & finance'],
+            'covers' => '1 domain + www',
+            'issued' => '3–7 business days',
+            'company' => true,
+            'best_for' => 'E-commerce & finance'
+        ],
     ],
 
     // Trustpilot summary shown in the hero and testimonials sections.

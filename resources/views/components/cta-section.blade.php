@@ -1,5 +1,5 @@
 {{-- resources/views/components/cta-section.blade.php
-     Include with: @include('components.cta-section') --}}
+Include with: @include('components.cta-section') --}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/cta-section.css') }}">
@@ -17,8 +17,8 @@
         <!-- LEFT: ILLUSTRATION -->
         <div class="cm-final-cta-visual">
             <img src="{{ asset('assets/images/cta-wordpress-woo.webp') }}"
-                 alt="Illustration of website hosting, cloud infrastructure and security"
-                 width="610" height="410" loading="lazy" decoding="async">
+                alt="Illustration of website hosting, cloud infrastructure and security" width="610" height="410"
+                loading="lazy" decoding="async">
         </div>
 
         <!-- RIGHT: CONTENT -->

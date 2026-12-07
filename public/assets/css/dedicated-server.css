@@ -1315,11 +1315,14 @@
     }
 }
 
-
 /* No amber glow behind the hero picture: a plain, cool background instead */
 .cm-themed section.cmdedi-hero.cmdedi-hero {
     background:
-        radial-gradient(32% 55% at 2% 100%, var(--accent-glow-2), transparent 70%),
+        radial-gradient(
+            32% 55% at 2% 100%,
+            var(--accent-glow-2),
+            transparent 70%
+        ),
         linear-gradient(180deg, #f6f8fc 0%, #fff 92%);
 }
 
@@ -1331,7 +1334,9 @@
 }
 
 /* Dedicated Server: no tinted stage behind the hero picture (theme.css "BLEED") */
-[data-hero="bleed"] .cmdedi-hero .cmdedi-hero-visual.cmdedi-hero-visual::before {
+[data-hero="bleed"]
+    .cmdedi-hero
+    .cmdedi-hero-visual.cmdedi-hero-visual::before {
     opacity: 0.45;
 }
 

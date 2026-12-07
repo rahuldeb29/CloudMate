@@ -1,6 +1,6 @@
 {{-- resources/views/components/faq.blade.php
-     Include with: @include('components.faq')
-     Questions and answers live in config/faq.php. --}}
+Include with: @include('components.faq')
+Questions and answers live in config/faq.php. --}}
 
 @pushOnce('styles')
     <link rel="stylesheet" href="{{ \App\Support\Asset::url('assets/css/faq.css') }}">
@@ -99,7 +99,8 @@
                         <p id="faqPanelDescription">{{ $first['description'] }}</p>
                     </div>
 
-                    <div class="cm-faq-count" id="faqPanelCount">{{ str_pad(count($first['questions']), 2, '0', STR_PAD_LEFT) }}</div>
+                    <div class="cm-faq-count" id="faqPanelCount">
+                        {{ str_pad(count($first['questions']), 2, '0', STR_PAD_LEFT) }}</div>
 
                 </div>
 
