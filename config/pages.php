@@ -787,11 +787,11 @@ return [
             [
                 'label' => '04 / VISIT US',
                 'title' => 'Our office',
-                'text' => '31-A Govindpuri-H, Swej Farm, Jaipur 302019, Rajasthan, India.',
+                'text' => implode(', ', $cloudmate['company']['address']) . '.',
                 'points' => ['Mon to Fri, 10 AM to 5 PM'],
                 'cta' => 'Get Directions',
-                'href' => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('31-A Govindpuri-H, Swej Farm, Jaipur 302019'),
-                'art' => ['chat', 'fa-solid fa-location-dot', 'Swej Farm, Jaipur', 'fa-solid fa-building', 'CloudMate office'],
+                'href' => $cloudmate['company']['map']['place_url'],
+                'art' => ['chat', 'fa-solid fa-location-dot', 'Okay Plus, Jaipur', 'fa-solid fa-building', 'LHY Technologies'],
             ],
         ],
         // [icon, title, text, url, link text]

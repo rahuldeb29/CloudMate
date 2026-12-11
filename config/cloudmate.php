@@ -56,7 +56,7 @@ return [
             'query' => 'LHY Technologies, Okay Plus, Sunder Singh Bhandari Nagar, Jaipur 302019',
             'lat' => 26.8912013,
             'lng' => 75.7726238,
-            'place_url' => 'https://www.google.com/maps/place/LHY+Technologies/@26.8912013,75.7726238,17z/data=!4m6!3m5!1s0x396db54f132fdc6d:0xef82ef2948b114f9!8m2!3d26.8912013!4d75.7726238!16s%2Fg%2F11t2cnr_gj',
+            'place_url' => 'https://www.google.com/maps/place/LHY+Technologies/data=!4m2!3m1!1s0x0:0xef82ef2948b114f9?sa=X&ved=1t:2428&ictx=111',
         ],
         'office_hours' => 'Monday to Friday, 10:00 AM to 5:00 PM IST',
         'ticket_hours' => '24x7, 365 days',
