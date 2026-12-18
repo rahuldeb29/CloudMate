@@ -152,12 +152,38 @@ $jsonFlags   = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSO
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/></symbol>
 </svg>
 
 <a class="skip-link" href="#plans">Skip to VPS plans</a>
 
-<main id="main">
+<!-- HEADER (sticky). The logo only returns to the top of this page; it does not link to the main site. -->
+<header class="site-header" id="site-header">
+  <p class="offer-bar">Linux VPS from <strong>$<?= e((string) $plans[0]['price']['USD']) ?>/month</strong><span class="offer-bar__more"> · 7-day refund for new customers · No setup fee</span></p>
+  <div class="container site-header__inner">
+    <a href="#main" class="site-header__logo" aria-label="CloudMate, back to top">
+      <img src="images/cloudmate-logo.webp" alt="" width="160" height="36" decoding="async">
+    </a>
+    <nav class="site-header__tabs" aria-label="Page sections">
+      <ul>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#use-cases">Use Cases</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a href="tel:+919461043473" class="site-header__phone" data-contact-intent>+91 94610 43473</a>
+      <a href="#plans" class="site-header__cta"><span>See <span class="site-header__cta-extra">VPS </span>plans</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
 
 <!-- 1. HERO -->
 <section class="hero">
@@ -317,7 +343,7 @@ $jsonFlags   = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSO
 </section>
 
 <!-- 6. USE CASES -->
-<section class="usecases" aria-labelledby="uc-h">
+<section class="usecases" id="use-cases" aria-labelledby="uc-h">
   <div class="container">
     <h2 class="h2 center" id="uc-h">Real-World Use Cases of <span class="accent">VPS Hosting</span></h2>
     <p class="lead center lead--wide">A VPS gives you dedicated resources and full control without the cost of a dedicated server. Here is what you can run on a CloudMate VPS.</p>
@@ -352,7 +378,7 @@ $jsonFlags   = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSO
 </section>
 
 <!-- 7. WHY CHOOSE -->
-<section class="why" aria-labelledby="why-h">
+<section class="why" id="why-us" aria-labelledby="why-h">
   <div class="container">
     <p class="eyebrow center">YOUR SERVER. YOUR STACK. YOUR RULES.</p>
     <h2 class="h2 center" id="why-h">Why Choose CloudMate for <span class="accent">VPS Hosting?</span></h2>
@@ -443,7 +469,7 @@ $reviews = [
     ['Enaram LLC', 5, 'Senior confirmed expertise', "CloudMate help us dealing with high challenges on our servers, from hardware acquisition to high security management.\nThey are available anytime with reasonable prices !\nWarmly recommended !", 'Oct 2023', false, '653d01d4721ce49d4eb4c863'],
 ];
 ?>
-<section class="reviews" aria-labelledby="rev-h">
+<section class="reviews" id="reviews" aria-labelledby="rev-h">
   <div class="container">
     <h2 class="h2 center" id="rev-h">What Our <span class="accent">Clients</span> Say</h2>
     <p class="lead center">Real reviews from CloudMate customers on Trustpilot.</p>
@@ -484,7 +510,7 @@ $reviews = [
 </section>
 
 <!-- 11. FAQ -->
-<section class="faq" aria-labelledby="faq-h">
+<section class="faq" id="faq" aria-labelledby="faq-h">
   <div class="container">
     <p class="eyebrow center">FAQ</p>
     <h2 class="h2 center" id="faq-h">Questions <span class="accent">before you buy</span></h2>
@@ -608,10 +634,71 @@ $reviews = [
 </main>
 
 <!-- 13. FOOTER -->
+<?php
+$footerCols = [
+    'Products' => [
+        ['VPS Servers', 'https://www.cloudmate.in/vps'],
+        ['VPS India', 'https://www.cloudmate.in/vps-india'],
+        ['Dedicated Servers', 'https://www.cloudmate.in/dedi-servers'],
+        ['Shared Hosting', 'https://www.cloudmate.in/shared-hosting'],
+        ['Reseller Hosting', 'https://www.cloudmate.in/reseller-hosting'],
+        ['Server Colocation', 'https://www.cloudmate.in/colocation'],
+        ['Domains', 'https://www.cloudmate.in/domains'],
+    ],
+    'Resources' => [
+        ['Help Center', 'https://host.cloudmate.in/index.php/knowledgebase'],
+        ['CloudMate Blog', 'https://www.cloudmate.in/blog/'],
+        ['Community', 'https://community.lhytechnologies.com/'],
+        ['Network Status', 'https://status.cloudmate.in'],
+    ],
+    'Company' => [
+        ['About Us', 'https://www.cloudmate.in/about'],
+        ['Data Center', 'https://www.cloudmate.in/data-center'],
+        ['Careers', 'https://lhytechnologies.com/careers/'],
+        ['Contact Us', 'https://www.cloudmate.in/contact'],
+    ],
+    'Policy' => [
+        ['Terms of Use', 'https://lhytechnologies.com/terms-and-conditions/'],
+        ['Privacy Policy', 'https://lhytechnologies.com/privacy-policy/'],
+        ['Refund Policy', 'https://lhytechnologies.com/legal-refund-policy/'],
+        ['Legal', 'https://lhytechnologies.com/legal-notice/'],
+    ],
+];
+?>
 <footer class="footer">
+  <div class="container footer__main">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <img src="images/favicon.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+        <p class="footer__logo-text">CloudMate</p>
+      </div>
+      <p class="footer__desc">VPS, dedicated servers, colocation and domains from CloudMate, a brand of LHY Technologies, backed by 24×7 ticket support.</p>
+    </div>
+    <?php foreach ($footerCols as $title => $links): ?>
+    <div class="footer__col">
+      <h2 class="footer__title"><?= e($title) ?></h2>
+      <ul class="footer__links">
+        <?php foreach ($links as [$label, $href]): ?>
+        <li><a href="<?= e($href) ?>" target="_blank" rel="noopener"><?= e($label) ?></a></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+    <?php endforeach; ?>
+    <div class="footer__col">
+      <h2 class="footer__title">Contact Us</h2>
+      <address class="footer__contact">
+        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>31-A Govindpuri-H, Swej Farm, Jaipur 302019, India</span>
+        <a href="tel:+919461043473" data-contact-intent><svg aria-hidden="true"><use href="#i-support"/></svg>+91 94610 43473</a>
+        <a href="mailto:support@cloudmate.in"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@cloudmate.in</a>
+      </address>
+      <div class="footer__social">
+        <a href="https://www.facebook.com/cloudmatesoftwares/" target="_blank" rel="noopener noreferrer" aria-label="CloudMate on Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+        <a href="https://www.linkedin.com/company/cloudmate-softwares/" target="_blank" rel="noopener noreferrer" aria-label="CloudMate on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9h3.5v11H5zM6.7 3.5a2 2 0 110 4 2 2 0 010-4zM10.5 9H14v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4 2.3 4 5.3V20H18v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20h-3.6z"/></svg></a>
+      </div>
+    </div>
+  </div>
   <div class="container footer__inner">
-    <p>© <?= e(date('Y')) ?> LHY Technologies Pvt. Ltd. All rights reserved.</p>
-    <p class="footer__tm">CloudMate is a registered trademark of LHY Technologies.</p>
+    <p>© <?= e(date('Y')) ?> LHY Technologies Pvt. Ltd. All rights reserved. CloudMate is a registered trademark of LHY Technologies.</p>
     <nav aria-label="Legal">
       <a href="https://lhytechnologies.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
       <a href="https://lhytechnologies.com/terms-and-conditions/" target="_blank" rel="noopener">Terms of Service</a>

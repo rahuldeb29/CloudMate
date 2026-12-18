@@ -186,6 +186,42 @@
     });
   });
 
+  /* Sticky header: publish its height (anchor offsets, stacking cards) and highlight the section in view. */
+  (function () {
+    var header = document.getElementById('site-header');
+    if (!header) { return; }
+    var setH = function () { document.documentElement.style.setProperty('--hdr', Math.round(header.getBoundingClientRect().height) + 'px'); };
+    setH();
+    if ('ResizeObserver' in window) { new ResizeObserver(setH).observe(header); } else { window.addEventListener('resize', setH); }
+
+    var tabs = $$('.site-header__tabs a');
+    var strip = $('.site-header__tabs');
+    var sections = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var current = null;
+    var mark = function (i) {
+      if (i === current) { return; }
+      current = i;
+      tabs.forEach(function (a, k) { if (k === i) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
+      // keep the active tab visible in the scrollable strip on small screens
+      if (i !== null && strip && strip.scrollWidth > strip.clientWidth) {
+        var a = tabs[i];
+        strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: 'auto' });
+      }
+    };
+    var spy = function () {
+      var line = header.getBoundingClientRect().height + window.innerHeight * 0.3;
+      var found = null;
+      sections.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) { found = i; } });
+      if (found !== null && sections[found].getBoundingClientRect().bottom < header.getBoundingClientRect().height) { found = null; }
+      mark(found);
+    };
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(function () { ticking = false; spy(); }); }
+    }, { passive: true });
+    spy();
+  })();
+
   /* Contact intent (phone link) */
   $$('[data-contact-intent]').forEach(function (a) {
     a.addEventListener('click', function () { tracking.track('Contact', { content_name: 'Phone call' }, null, 'contact-phone'); });
