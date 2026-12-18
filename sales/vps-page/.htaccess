@@ -1,0 +1,32 @@
+# CloudMate VPS landing page — directory-level rules for /vps-offers/ only.
+# The site's root .htaccess is untouched. No RewriteEngine here on purpose:
+# enabling it in this folder would stop the root's www/HTTPS redirect rules applying.
+
+DirectoryIndex index.php
+Options -Indexes
+
+# Never serve configuration, helpers, docs or local secrets directly.
+<FilesMatch "^(config\.local\.php|config\.sample\.php|lib\.php|config\.php|README\.md|\.gitignore)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    # Keep the landing page out of search results while leaving it crawlable
+    # (Meta's ad review and search engines must be able to read the noindex).
+    Header always set X-Robots-Tag "noindex, follow"
+
+    # Pages vary by currency/session: do not let shared caches store them.
+    # (Overrides the root .htaccess "public, max-age=3600" for PHP files in this folder.)
+    <FilesMatch "\.php$">
+        Header set Cache-Control "private, no-cache"
+    </FilesMatch>
+    <FilesMatch "^(contact|track)\.php$">
+        Header set Cache-Control "no-store, max-age=0"
+    </FilesMatch>
+</IfModule>
