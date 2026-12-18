@@ -71,6 +71,11 @@ Edit them there; the table, modal, hero and JSON for the script all read from it
 - Windows Server licence cost is not stated. Check whether it adds a fee at checkout.
 - Images `hero-server.webp`, `infrastructure.webp` and the logo are copies of existing CloudMate site
   assets. Confirm the licences cover ad landing-page use.
+- The navbar and footer reproduce www.cloudmate.in's own navbar and footer (menus, links, notice bar) in this
+  folder's own markup and CSS; nothing is loaded from the main site. `lhy-logo.png`, `social-*.png` and `pay-*`
+  are copies of the main site's footer images. The yellow notice bar repeats the main site's current offer
+  ("Save 20% on all Shared Hosting Plans", promo NEWUSER); update or remove it in `index.php` when that offer changes.
+  The page logo is deliberately not a link.
 - Reviews: five real 5-star reviews are copied word for word from trustpilot.com/review/cloudmate.in
   (snapshot 18 Dec 2026, TrustScore 4.1 from 28 reviews; `$reviews` and `$reviewSummary` in `index.php`).
   Each card links to its original review, and the overall score is shown next to them. The profile also has

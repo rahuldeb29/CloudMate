@@ -158,32 +158,144 @@ $jsonFlags   = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSO
 
 <a class="skip-link" href="#plans">Skip to VPS plans</a>
 
-<!-- HEADER (sticky). The logo only returns to the top of this page; it does not link to the main site. -->
-<header class="site-header" id="site-header">
-  <p class="offer-bar">Linux VPS from <strong>$<?= e((string) $plans[0]['price']['USD']) ?>/month</strong><span class="offer-bar__more"> · 7-day refund for new customers · No setup fee</span></p>
-  <div class="container site-header__inner">
-    <a href="#main" class="site-header__logo" aria-label="CloudMate, back to top">
-      <img src="images/cloudmate-logo.webp" alt="" width="160" height="36" decoding="async">
-    </a>
-    <nav class="site-header__tabs" aria-label="Page sections">
-      <ul>
-        <li><a href="#plans">Plans</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#use-cases">Use Cases</a></li>
-        <li><a href="#why-us">Why Us</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="site-header__actions">
-      <a href="tel:+919461043473" class="site-header__phone" data-contact-intent>+91 94610 43473</a>
-      <a href="#plans" class="site-header__cta"><span>See <span class="site-header__cta-extra">VPS </span>plans</span></a>
+<!-- NAVBAR: mirrors the navbar of www.cloudmate.in. The logo is deliberately not a link. -->
+<?php
+$navMenus = [
+    ['Home', 'https://www.cloudmate.in/', null],
+    ['Hosting', null, [
+        'Web Hosting' => [['Shared Hosting', 'https://www.cloudmate.in/shared-hosting', '']],
+        'Application Hosting' => [['Wordpress Hosting', null, 'soon']],
+    ]],
+    ['Resellers', null, [
+        'Hosting' => [
+            ['Reseller Hosting', 'https://www.cloudmate.in/reseller-hosting', ''],
+            ['Master Reseller Hosting', 'https://www.cloudmate.in/master-reseller', 'new'],
+            ['Alpha Reseller Hosting', 'https://www.cloudmate.in/alpha-reseller', 'new'],
+        ],
+        'Domains' => [['Domains Reseller', null, 'soon']],
+        'Misc.' => [['SSL Certificate Reseller', null, 'soon']],
+    ]],
+    ['Servers', null, [
+        'Cloud' => [
+            ['VPS', 'https://www.cloudmate.in/vps', ''],
+            ['VPS India', 'https://www.cloudmate.in/vps-india', 'new'],
+            ['Managed VPS', 'https://www.cloudmate.in/managed-vps', ''],
+            ['Cloud Servers', 'https://www.cloudmate.in/cloud', 'new'],
+        ],
+        'Bare Metal' => [
+            ['Cheap Dedicated Servers', null, 'soon'],
+            ['Dedicated Servers', 'https://www.cloudmate.in/dedi-servers', 'new'],
+        ],
+        'Powerful' => [['High Grade Servers', null, 'soon']],
+    ]],
+    ['SSL Certificates', 'https://www.cloudmate.in/ssl', null],
+    ['Domains', 'https://www.cloudmate.in/domains', null],
+    ['About Us', 'https://www.cloudmate.in/about', null],
+    ['Support', null, [
+        'Product Support' => [
+            ['Open a New Ticket', 'https://host.cloudmate.in/submitticket.php', ''],
+            ['Knowledgebase', 'https://host.cloudmate.in/index.php/knowledgebase', ''],
+            ['Blogs', 'https://www.cloudmate.in/blog', ''],
+        ],
+        'Contact' => [
+            ['Contact Us', 'https://www.cloudmate.in/contact', ''],
+            ['Report Abuse', 'https://www.cloudmate.in/abuse', ''],
+        ],
+    ]],
+];
+$topProducts = [
+    ['Business Mail', 'https://www.cloudmate.in/email-marketing', 'i-mail'],
+    ['SEO', 'https://www.cloudmate.in/seo', 'i-pulse'],
+    ['Web Development', 'https://www.cloudmate.in/web-development', 'i-code'],
+];
+$recommended = [
+    ['Virtual Private Servers', 'Flexible virtual machines', 'https://www.cloudmate.in/vps', 'i-layers'],
+    ['Dedicated Servers', 'Powerful bare metal servers', 'https://www.cloudmate.in/dedi-servers', 'i-cpu'],
+    ['Management Services', 'Keep your data safe, secure and systems updated', null, 'i-shield'],
+    ['Web Hosting', 'Start hosting your website', 'https://www.cloudmate.in/shared-hosting', 'i-globe'],
+    ['Wordpress Hosting', 'Fast and Reliable Wordpress CMS hosting', null, 'i-box'],
+    ['Reseller Hosting', 'Start your hosting business', 'https://www.cloudmate.in/reseller-hosting', 'i-briefcase'],
+    ['Managed Virtual Private Servers', 'Flexible virtual machines with CloudMate security', 'https://www.cloudmate.in/managed-vps', 'i-layers'],
+    ['SSL Certificates', 'Keep your data secure with traffic encryption.', 'https://www.cloudmate.in/ssl', 'i-lock'],
+    ['Master Reseller Hosting', 'Next Level plan to create resellers', 'https://www.cloudmate.in/master-reseller', 'i-briefcase'],
+];
+?>
+<nav class="cm-nav" aria-label="CloudMate">
+  <div class="cm-notice" data-notice>
+    <div class="cm-wrap cm-notice__in">
+      <p class="cm-notice__text">CloudMate Special Deals! Save 20% on all Shared Hosting Plans</p>
+      <a href="https://www.cloudmate.in/shared-hosting?promo=NEWUSER" class="cm-notice__btn">Buy Now</a>
+      <button type="button" class="cm-notice__close" data-notice-close aria-label="Close this notice"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
   </div>
-</header>
+  <div class="cm-wrap">
+    <div class="cm-top">
+      <button type="button" class="cm-burger" data-menu-open aria-expanded="false" aria-controls="cm-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <span class="cm-brand"><img src="images/cloudmate-logo.webp" alt="CloudMate" width="166" height="34" decoding="async"></span>
+      <div class="cm-actions">
+        <a href="https://host.cloudmate.in/register.php" class="cm-btn cm-btn--fill">Register</a>
+        <a href="https://host.cloudmate.in/clientarea.php" class="cm-btn cm-btn--line">Login</a>
+      </div>
+      <div class="cm-icons">
+        <a href="https://host.cloudmate.in/index.php/knowledgebase" class="cm-icon" aria-label="Help Center"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.3a2.8 2.8 0 015.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6v.1"/></svg></a>
+        <div class="cm-user">
+          <button type="button" class="cm-icon" data-dd aria-expanded="false" aria-controls="cm-user-menu" aria-label="Account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></svg></button>
+          <ul class="cm-user__menu" id="cm-user-menu" hidden>
+            <li><p class="cm-user__t">Registered Users</p><p class="cm-user__p">Login to CloudMate Hosting Portal</p><a href="https://host.cloudmate.in/clientarea.php">Sign In</a></li>
+            <li><p class="cm-user__t">New Customer</p><p class="cm-user__p">New to CloudMate? Create an account to get started today.</p><a href="https://host.cloudmate.in/register.php">Create an Account</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cm-bottom">
+      <a href="tel:+919461043473" class="cm-phone" data-contact-intent><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11 11 0 006.1 6.1l1.4-2.1 4.3 1.6V18a2.5 2.5 0 01-2.7 2.5C10 20 4 14 3.5 6.2A2.5 2.5 0 015 3.5z"/></svg>+91 94610 43473</a>
+      <div class="cm-links" id="cm-links">
+        <button type="button" class="cm-links__close" data-menu-close aria-label="Close menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <ul class="cm-links__list">
+          <?php foreach ($navMenus as $mi => [$label, $href, $groups]): ?>
+          <li class="cm-link<?= $groups ? ' has-dd' : '' ?>">
+            <?php if (!$groups): ?>
+            <a href="<?= e($href) ?>"><?= e($label) ?></a>
+            <?php else: ?>
+            <button type="button" data-dd aria-expanded="false" aria-controls="cm-dd-<?= $mi ?>"><?= e($label) ?><svg class="cm-caret" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <ul class="cm-dd" id="cm-dd-<?= $mi ?>" hidden>
+              <?php foreach ($groups as $gt => $items): ?>
+              <li class="cm-dd__group"><?= e($gt) ?></li>
+              <?php foreach ($items as [$il, $ih, $tag]): ?>
+              <li><?php if ($ih): ?><a href="<?= e($ih) ?>" class="cm-dd__link"><?= e($il) ?><?php if ($tag === 'new'): ?><span class="cm-tag cm-tag--new">New</span><?php endif; ?></a><?php else: ?><span class="cm-dd__link is-soon" aria-disabled="true"><?= e($il) ?><span class="cm-tag cm-tag--soon">Soon</span></span><?php endif; ?></li>
+              <?php endforeach; ?>
+              <?php endforeach; ?>
+            </ul>
+            <?php endif; ?>
+          </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <button type="button" class="cm-products-btn" data-products-open aria-expanded="false" aria-controls="cm-products"><span class="cm-lines"><span></span><span></span><span></span></span>Products</button>
+    </div>
+  </div>
+  <div class="cm-products" id="cm-products" role="dialog" aria-modal="true" aria-label="CloudMate products" hidden>
+    <button type="button" class="cm-products__close" data-products-close aria-label="Close products"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 class="cm-products__h">Top Products</h2>
+    <div class="cm-boxes">
+      <?php foreach ($topProducts as [$pl, $ph, $pi]): ?>
+      <a href="<?= e($ph) ?>" class="cm-box"><span class="cm-box__frame"><svg aria-hidden="true"><use href="#<?= e($pi) ?>"/></svg></span><span class="cm-box__t"><?= e($pl) ?></span></a>
+      <?php endforeach; ?>
+    </div>
+    <h2 class="cm-products__h">Recommended</h2>
+    <div class="cm-items">
+      <?php foreach ($recommended as [$rl, $rdsc, $rh, $ri]): ?>
+      <?php if ($rh): ?><a href="<?= e($rh) ?>" class="cm-item"><?php else: ?><span class="cm-item is-soon" aria-disabled="true"><?php endif; ?>
+        <svg class="cm-item__icon" aria-hidden="true"><use href="#<?= e($ri) ?>"/></svg>
+        <span><span class="cm-item__n"><?= e($rl) ?><?php if (!$rh): ?><span class="cm-tag cm-tag--soon">Soon</span><?php endif; ?></span><span class="cm-item__d"><?= e($rdsc) ?></span></span>
+      <?= $rh ? '</a>' : '</span>' ?>
+      <?php endforeach; ?>
+    </div>
+  </div>
+  <div class="cm-overlay" data-nav-overlay hidden></div>
+</nav>
 
-<main id="main" tabindex="-1">
+<main id="main">
 
 <!-- 1. HERO -->
 <section class="hero">
@@ -636,75 +748,85 @@ $reviews = [
 <!-- 13. FOOTER -->
 <?php
 $footerCols = [
-    'Products' => [
-        ['VPS Servers', 'https://www.cloudmate.in/vps'],
-        ['VPS India', 'https://www.cloudmate.in/vps-india'],
-        ['Dedicated Servers', 'https://www.cloudmate.in/dedi-servers'],
-        ['Shared Hosting', 'https://www.cloudmate.in/shared-hosting'],
-        ['Reseller Hosting', 'https://www.cloudmate.in/reseller-hosting'],
-        ['Server Colocation', 'https://www.cloudmate.in/colocation'],
-        ['Domains', 'https://www.cloudmate.in/domains'],
+    'About CloudMate' => [
+        ['About Us', 'https://www.cloudmate.in/about'],
+        ['Newsroom', 'https://community.lhytechnologies.com/tags/newsroom-cloudmate'],
+        ['Careers', 'https://lhytechnologies.com/careers/'],
+        ['Legal', 'https://lhytechnologies.com/legal-notice/'],
+    ],
+    'Help Center' => [
+        ['Help Center', 'https://host.cloudmate.in/index.php/knowledgebase'],
+        ['Community', 'https://community.lhytechnologies.com/'],
+        ['CloudMate Blog', 'https://www.cloudmate.in/blog/'],
+        ['Contact Us', 'https://www.cloudmate.in/contact'],
+        ['Report Abuse', 'https://www.cloudmate.in/abuse'],
     ],
     'Resources' => [
-        ['Help Center', 'https://host.cloudmate.in/index.php/knowledgebase'],
-        ['CloudMate Blog', 'https://www.cloudmate.in/blog/'],
-        ['Community', 'https://community.lhytechnologies.com/'],
-        ['Network Status', 'https://status.cloudmate.in'],
+        ['WHOIS', 'https://host.cloudmate.in/index.php?m=whois'],
+        ['Internet Speed Test', 'https://host.cloudmate.in/internetspeed.php'],
+        ['Status', 'https://status.cloudmate.in'],
     ],
-    'Company' => [
-        ['About Us', 'https://www.cloudmate.in/about'],
+    'Partner Programs' => [
+        ['Affiliates', 'https://host.cloudmate.in/affiliates.php'],
+        ['Reseller Programs', 'https://host.cloudmate.in/reseller-pricing.php'],
+    ],
+    'Account' => [
+        ['My Products', 'https://host.cloudmate.in/clientarea.php?action=services'],
+        ['Renewals & Billing', 'https://host.cloudmate.in/clientarea.php?action=invoices'],
+        ['Create Account', 'https://accounts.lhytechnologies.com/register.php'],
+    ],
+    'Services' => [
+        ['Domains', 'https://www.cloudmate.in/domains'],
+        ['VPS', 'https://www.cloudmate.in/vps'],
+        ['VPS India', 'https://www.cloudmate.in/vps-india'],
+        ['Shared Hosting', 'https://www.cloudmate.in/shared-hosting'],
+        ['Reseller Hosting', 'https://www.cloudmate.in/reseller-hosting'],
+        ['Dedicated Server', 'https://www.cloudmate.in/dedi-servers'],
+        ['Server Colocation', 'https://www.cloudmate.in/colocation'],
+        ['Investor Relations', 'https://www.cloudmate.in/investor'],
         ['Data Center', 'https://www.cloudmate.in/data-center'],
-        ['Careers', 'https://lhytechnologies.com/careers/'],
-        ['Contact Us', 'https://www.cloudmate.in/contact'],
-    ],
-    'Policy' => [
-        ['Terms of Use', 'https://lhytechnologies.com/terms-and-conditions/'],
-        ['Privacy Policy', 'https://lhytechnologies.com/privacy-policy/'],
-        ['Refund Policy', 'https://lhytechnologies.com/legal-refund-policy/'],
-        ['Legal', 'https://lhytechnologies.com/legal-notice/'],
     ],
 ];
 ?>
-<footer class="footer">
-  <div class="container footer__main">
-    <div class="footer__brand">
-      <div class="footer__logo">
-        <img src="images/favicon.png" alt="" width="40" height="40" loading="lazy" decoding="async">
-        <p class="footer__logo-text">CloudMate</p>
-      </div>
-      <p class="footer__desc">VPS, dedicated servers, colocation and domains from CloudMate, a brand of LHY Technologies, backed by 24×7 ticket support.</p>
-    </div>
+<!-- FOOTER: mirrors the footer of www.cloudmate.in -->
+<footer class="cm-footer">
+  <div class="cm-wrap cm-footer__top">
     <?php foreach ($footerCols as $title => $links): ?>
-    <div class="footer__col">
-      <h2 class="footer__title"><?= e($title) ?></h2>
-      <ul class="footer__links">
+    <div class="cm-footer__col">
+      <h2 class="cm-footer__title"><?= e($title) ?></h2>
+      <ul>
         <?php foreach ($links as [$label, $href]): ?>
-        <li><a href="<?= e($href) ?>" target="_blank" rel="noopener"><?= e($label) ?></a></li>
+        <li><a href="<?= e($href) ?>"><?= e($label) ?></a></li>
         <?php endforeach; ?>
       </ul>
     </div>
     <?php endforeach; ?>
-    <div class="footer__col">
-      <h2 class="footer__title">Contact Us</h2>
-      <address class="footer__contact">
-        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>31-A Govindpuri-H, Swej Farm, Jaipur 302019, India</span>
-        <a href="tel:+919461043473" data-contact-intent><svg aria-hidden="true"><use href="#i-support"/></svg>+91 94610 43473</a>
-        <a href="mailto:support@cloudmate.in"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@cloudmate.in</a>
-      </address>
-      <div class="footer__social">
-        <a href="https://www.facebook.com/cloudmatesoftwares/" target="_blank" rel="noopener noreferrer" aria-label="CloudMate on Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
-        <a href="https://www.linkedin.com/company/cloudmate-softwares/" target="_blank" rel="noopener noreferrer" aria-label="CloudMate on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9h3.5v11H5zM6.7 3.5a2 2 0 110 4 2 2 0 010-4zM10.5 9H14v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4 2.3 4 5.3V20H18v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20h-3.6z"/></svg></a>
+  </div>
+  <div class="cm-wrap cm-footer__bottom">
+    <div class="cm-footer__row">
+      <img class="cm-footer__logo" src="images/lhy-logo.png" alt="LHY Technologies" width="120" height="23" loading="lazy" decoding="async">
+      <div class="cm-footer__copy">
+        <ul class="cm-footer__legal">
+          <li><a href="https://lhytechnologies.com/terms-and-conditions/">Terms of Use</a></li>
+          <li><a href="https://lhytechnologies.com/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="https://lhytechnologies.com/system-policies/">License Agreements</a></li>
+          <?php if ($showCookie): ?><li><button type="button" class="cm-footer__btn" data-cookie-settings>Cookie Settings</button></li><?php endif; ?>
+        </ul>
+        <p>Copyright © <?= e(date('Y')) ?>, LHY Technologies. All Rights Reserved.</p>
+      </div>
+      <ul class="cm-footer__social">
+        <li><a href="https://www.facebook.com/cloudmatesoftwares/" aria-label="CloudMate on Facebook"><img src="images/social-facebook.png" alt="" width="28" height="28" loading="lazy"></a></li>
+        <li><a href="https://www.linkedin.com/company/cloudmate-softwares/" aria-label="CloudMate on LinkedIn"><img src="images/social-linkedin.png" alt="" width="28" height="28" loading="lazy"></a></li>
+      </ul>
+    </div>
+    <div class="cm-footer__row cm-footer__row--end">
+      <p>Use of this Site is subject to express terms of use.<br>By using this site, you signify that you agree to be bound by these <a href="https://lhytechnologies.com/terms-and-conditions/">Universal Terms of Service</a>.</p>
+      <div class="cm-footer__pay">
+        <img src="images/pay-stripe.png" alt="Accepting Stripe" height="60" loading="lazy">
+        <img src="images/pay-rupay.png" alt="Accepting RuPay" height="60" loading="lazy">
+        <img src="images/pay-upi.svg" alt="Accepting UPI" height="45" loading="lazy">
       </div>
     </div>
-  </div>
-  <div class="container footer__inner">
-    <p>© <?= e(date('Y')) ?> LHY Technologies Pvt. Ltd. All rights reserved. CloudMate is a registered trademark of LHY Technologies.</p>
-    <nav aria-label="Legal">
-      <a href="https://lhytechnologies.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
-      <a href="https://lhytechnologies.com/terms-and-conditions/" target="_blank" rel="noopener">Terms of Service</a>
-      <a href="https://lhytechnologies.com/legal-refund-policy/" target="_blank" rel="noopener">Refund Policy</a>
-      <?php if ($showCookie): ?><button type="button" class="footer__btn" data-cookie-settings>Cookie Settings</button><?php endif; ?>
-    </nav>
   </div>
 </footer>
 

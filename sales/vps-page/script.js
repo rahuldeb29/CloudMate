@@ -186,40 +186,63 @@
     });
   });
 
-  /* Sticky header: publish its height (anchor offsets, stacking cards) and highlight the section in view. */
+  /* Navbar (cloudmate.in style): notice bar, dropdowns, mobile drawer, Products panel. */
   (function () {
-    var header = document.getElementById('site-header');
-    if (!header) { return; }
-    var setH = function () { document.documentElement.style.setProperty('--hdr', Math.round(header.getBoundingClientRect().height) + 'px'); };
-    setH();
-    if ('ResizeObserver' in window) { new ResizeObserver(setH).observe(header); } else { window.addEventListener('resize', setH); }
+    var nav = $('.cm-nav');
+    if (!nav) { return; }
+    var overlay = $('[data-nav-overlay]', nav);
+    var drawer = $('#cm-links');
+    var burger = $('[data-menu-open]', nav);
+    var panel = $('#cm-products');
+    var prodBtn = $('[data-products-open]', nav);
+    var ddBtns = $$('[data-dd]', nav);
+    var wide = window.matchMedia('(min-width: 1200px)');
+    var lastFocus = null;
 
-    var tabs = $$('.site-header__tabs a');
-    var strip = $('.site-header__tabs');
-    var sections = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    var current = null;
-    var mark = function (i) {
-      if (i === current) { return; }
-      current = i;
-      tabs.forEach(function (a, k) { if (k === i) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
-      // keep the active tab visible in the scrollable strip on small screens
-      if (i !== null && strip && strip.scrollWidth > strip.clientWidth) {
-        var a = tabs[i];
-        strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: 'auto' });
+    var setDd = function (b, open) {
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var m = document.getElementById(b.getAttribute('aria-controls'));
+      if (m) { m.hidden = !open; }
+    };
+    var closeDd = function (except) { ddBtns.forEach(function (b) { if (b !== except) { setDd(b, false); } }); };
+    ddBtns.forEach(function (b) {
+      var li = b.parentElement;
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); var open = b.getAttribute('aria-expanded') !== 'true'; closeDd(b); setDd(b, open); });
+      if (li.classList.contains('cm-link')) { // desktop menus also open on hover, like the main site
+        li.addEventListener('mouseenter', function () { if (wide.matches) { closeDd(b); setDd(b, true); } });
+        li.addEventListener('mouseleave', function () { if (wide.matches) { setDd(b, false); } });
       }
-    };
-    var spy = function () {
-      var line = header.getBoundingClientRect().height + window.innerHeight * 0.3;
-      var found = null;
-      sections.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) { found = i; } });
-      if (found !== null && sections[found].getBoundingClientRect().bottom < header.getBoundingClientRect().height) { found = null; }
-      mark(found);
-    };
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(function () { ticking = false; spy(); }); }
-    }, { passive: true });
-    spy();
+    });
+    document.addEventListener('click', function (ev) { if (!ev.target.closest('.cm-link, .cm-user')) { closeDd(); } });
+
+    var anyOpen = function () { return (drawer && drawer.classList.contains('is-open')) || (panel && !panel.hidden); };
+    var sync = function () { overlay.hidden = !anyOpen(); document.documentElement.classList.toggle('nav-locked', anyOpen()); };
+    var openDrawer = function () { lastFocus = document.activeElement; drawer.classList.add('is-open'); burger.setAttribute('aria-expanded', 'true'); sync(); var f = $('a, button', drawer); if (f) { window.setTimeout(function () { f.focus(); }, 30); } };
+    var closeDrawer = function () { if (!drawer.classList.contains('is-open')) { return false; } drawer.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); closeDd(); sync(); if (lastFocus) { lastFocus.focus(); } return true; };
+    var openPanel = function () { lastFocus = document.activeElement; panel.hidden = false; prodBtn.setAttribute('aria-expanded', 'true'); sync(); $('[data-products-close]', panel).focus(); };
+    var closePanel = function () { if (panel.hidden) { return false; } panel.hidden = true; prodBtn.setAttribute('aria-expanded', 'false'); sync(); if (lastFocus) { lastFocus.focus(); } return true; };
+
+    if (burger) { burger.addEventListener('click', openDrawer); }
+    $$('[data-menu-close]', nav).forEach(function (b) { b.addEventListener('click', closeDrawer); });
+    if (prodBtn) { prodBtn.addEventListener('click', openPanel); }
+    $$('[data-products-close]', nav).forEach(function (b) { b.addEventListener('click', closePanel); });
+    overlay.addEventListener('click', function () { closeDrawer(); closePanel(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') { return; }
+      var openBtn = ddBtns.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+      if (openBtn) { closeDd(); openBtn.focus(); return; }
+      if (!closePanel()) { closeDrawer(); }
+    });
+    var onWide = function () { closeDd(); if (wide.matches) { closeDrawer(); } };
+    if (wide.addEventListener) { wide.addEventListener('change', onWide); } else if (wide.addListener) { wide.addListener(onWide); }
+
+    // Notice bar: closing it hides it for the rest of this browser session.
+    var notice = $('[data-notice]', nav);
+    var noticeClose = $('[data-notice-close]', nav);
+    try { if (notice && sessionStorage.getItem('vo_notice_closed') === '1') { notice.hidden = true; } } catch (e) { /* storage blocked */ }
+    if (noticeClose) {
+      noticeClose.addEventListener('click', function () { notice.hidden = true; try { sessionStorage.setItem('vo_notice_closed', '1'); } catch (e) { /* ignore */ } });
+    }
   })();
 
   /* Contact intent (phone link) */
